@@ -27,7 +27,7 @@
             <label for="periode" class="form-label">Période</label>
             <select id="periode" name="periode" class="form-select" onchange="this.form.submit()">
                 @foreach ([7 => '7 derniers jours', 30 => '30 derniers jours', 90 => '90 derniers jours', 365 => '12 derniers mois'] as $v => $l)
-                    <option value="{{ $v }}" @selected($days === $v)>{{ $l }}</option>
+                    <option value="{{ $v }}" {{ ($days === $v) ? 'selected' : '' }}>{{ $l }}</option>
                 @endforeach
             </select>
         </div>
@@ -36,7 +36,7 @@
             <select id="type" name="type" class="form-select" onchange="this.form.submit()">
                 <option value="">Tous</option>
                 @foreach ($types as $t)
-                    <option value="{{ $t }}" @selected($type === $t)>{{ $labels[$t] }}</option>
+                    <option value="{{ $t }}" {{ ($type === $t) ? 'selected' : '' }}>{{ $labels[$t] }}</option>
                 @endforeach
             </select>
         </div>

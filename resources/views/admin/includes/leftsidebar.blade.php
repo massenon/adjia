@@ -17,6 +17,36 @@
                 <span>{{ __('Dashboard') }}</span>
             </a>
         </li>
+        @canany(['crm-dashboard', 'crm-client-list', 'crm-opportunite-list', 'crm-relance-list'])
+            <li class="{{ isset($menu) && $menu == 'crm' ? 'mm-active' : '' }}">
+                <a class="has-arrow" href="#">
+                    <i class="fas fa-handshake"></i>
+                    <span>CRM</span>
+                </a>
+                <ul>
+                    @can('crm-dashboard')
+                        <li class="{{ isset($submenu) && $submenu == 'crm_dashboard' ? 'mm-active' : '' }}">
+                            <a href="{{ route('admin.crm.dashboard') }}"><i class="fa fa-circle"></i><span>Tableau de bord</span></a>
+                        </li>
+                    @endcan
+                    @can('crm-client-list')
+                        <li class="{{ isset($submenu) && $submenu == 'crm_clients' ? 'mm-active' : '' }}">
+                            <a href="{{ route('admin.crm.clients.index') }}"><i class="fa fa-circle"></i><span>Clients</span></a>
+                        </li>
+                    @endcan
+                    @can('crm-opportunite-list')
+                        <li class="{{ isset($submenu) && $submenu == 'crm_opportunites' ? 'mm-active' : '' }}">
+                            <a href="{{ route('admin.crm.opportunites.index') }}"><i class="fa fa-circle"></i><span>Opportunités</span></a>
+                        </li>
+                    @endcan
+                    @can('crm-relance-list')
+                        <li class="{{ isset($submenu) && $submenu == 'crm_relances' ? 'mm-active' : '' }}">
+                            <a href="{{ route('admin.crm.relances.index') }}"><i class="fa fa-circle"></i><span>Relances</span></a>
+                        </li>
+                    @endcan
+                </ul>
+            </li>
+        @endcanany
         @canany(['user-list'])
             <li class="{{ isset($menu) && $menu == 'admins' ? 'mm-active' : '' }}">
                 <a class="has-arrow" href="#">
