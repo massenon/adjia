@@ -14,6 +14,8 @@
         $subtotalValue = (float) str_replace(',', '', subtotal());
         $couponValue = (float) Session::get('CouponAmount', 0);
         $grandValue = max($subtotalValue - $couponValue, 0);
+        $whatsapp = app(\App\Http\Services\WhatsappOrderService::class);
+        $waLink = $whatsapp->isConfigured() ? $whatsapp->cartLink($content) : null;
     @endphp
 
     <section class="section-shoping-cart each-list-prd flat-spacing-2">
@@ -68,6 +70,9 @@
                             </p>
                             <div class="d-grid gap-2">
                                 <a href="{{ route('checkout') }}" class="tf-btn animate-btn w-100">{{ __('Passer la commande') }}</a>
+                                @if ($waLink)
+                                    <a href="{{ $waLink }}" target="_blank" rel="noopener" class="tf-btn btn-white w-100">{{ __('Commander via WhatsApp') }}</a>
+                                @endif
                                 <a href="{{ route('all.product') }}" class="tf-btn btn-stroke w-100">{{ __('Continuer mes achats') }}</a>
                             </div>
                         </div>

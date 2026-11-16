@@ -41,6 +41,7 @@ class DatabaseSeeder extends Seeder
         $this->call(SettingsTableSeeder::class);
         $this->call(CurrenciesTableSeeder::class);
         $this->call(PaymentPlatformsTableSeeder::class);
+        $this->call(LocalPaymentPlatformsSeeder::class);
         $this->call(FaqsTableSeeder::class);
         $this->call(PagesTableSeeder::class);
         $this->call(MenusTableSeeder::class);

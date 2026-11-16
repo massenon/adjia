@@ -9,6 +9,7 @@
         "bumbummen99/shoppingcart": "^4.0",
         "cviebrock/eloquent-sluggable": "^8.0",
         "doctrine/dbal": "^3.3",
+        "fedapay/fedapay-php": "^0.4.9",
         "fruitcake/laravel-cors": "^2.0",
         "guzzlehttp/guzzle": "^7.0.1",
         "intervention/image": "^2.7",
@@ -20,7 +21,6 @@
         "mews/purifier": "^3.3",
         "mollie/laravel-mollie": "^2.20",
         "omnipay/mollie": "^5.5",
-        "unicodeveloper/laravel-paystack": "^1.0",
         "razorpay/razorpay": "2.*",
         "realrashid/sweet-alert": "^4.1",
         "spatie/laravel-cookie-consent": "^2.12",
@@ -28,6 +28,7 @@
         "spatie/laravel-sitemap": "^5.8.0",
         "stripe/stripe-php": "^7.110",
         "tsakib360/zai-installer": "^1.2",
+        "unicodeveloper/laravel-paystack": "^1.0",
         "yajra/laravel-datatables-oracle": "~9.0"
     },
     "require-dev": {

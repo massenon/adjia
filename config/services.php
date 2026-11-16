@@ -50,6 +50,28 @@ return [
         'secret' => env('RAZORPAY_SECRET'),
         'class' => App\Http\Services\StripeService::class,
     ],
+
+    'fedapay' => [
+        'public_key' => env('FEDAPAY_PUBLIC_KEY'),
+        'secret_key' => env('FEDAPAY_SECRET_KEY'),
+        'environment' => env('FEDAPAY_ENV', 'sandbox'),
+        'webhook_secret' => env('FEDAPAY_WEBHOOK_SECRET'),
+        'class' => App\Http\Services\FedapayService::class,
+    ],
+
+    'kkiapay' => [
+        'public_key' => env('KKIAPAY_PUBLIC_KEY'),
+        'private_key' => env('KKIAPAY_PRIVATE_KEY'),
+        'secret' => env('KKIAPAY_SECRET'),
+        'sandbox' => filter_var(env('KKIAPAY_SANDBOX', true), FILTER_VALIDATE_BOOLEAN),
+        'class' => App\Http\Services\KkiapayService::class,
+    ],
+
+    // Commande par WhatsApp : aucune clé requise, le numéro vient du réglage « whatsapp ».
+    'whatsapp' => [
+        'class' => App\Http\Services\WhatsappOrderService::class,
+    ],
+
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),

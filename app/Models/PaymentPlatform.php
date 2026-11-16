@@ -16,6 +16,7 @@ class PaymentPlatform extends Model
      */
     protected $fillable = [
         'name',
+        'slug',
         'image',
         'status',
     ];

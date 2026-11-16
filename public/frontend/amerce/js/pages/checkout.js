@@ -56,18 +56,17 @@
 
     function onPaymentChange() {
         var val = $('input[name="payment"]:checked').val();
-        $("#stripe-area, #bank-area").addClass("d-none");
+        $(".pay-extra").addClass("d-none");
+        $('input[name="payment"]:checked').closest(".payment_accordion").find(".pay-extra").removeClass("d-none");
         $("#payButton").removeClass("d-none");
         $("#payButtonN").addClass("d-none");
         $("#payment-error").text("");
         if (val === "creditcard") {
-            $("#stripe-area").removeClass("d-none");
             $("#payment_platform").val(2);
             ensureStripe();
         } else {
             $("#payment_platform").val("");
         }
-        if (val === "bank") { $("#bank-area").removeClass("d-none"); }
         if (val === "razorpay") {
             $("#payButton").addClass("d-none");
             $("#payButtonN").removeClass("d-none");

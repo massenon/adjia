@@ -33,6 +33,19 @@ class Order extends Model
         'txn',
     ];
 
+    /**
+     * Montant à encaisser en FCFA (entier), toujours relu depuis la commande enregistrée.
+     */
+    public function payableAmount(): int
+    {
+        return (int) round((float) $this->Grand_Total);
+    }
+
+    public function isPaid(): bool
+    {
+        return (int) $this->Payment_Status === PAYMENT_SUCCESS;
+    }
+
     public function order_details()
     {
         return $this->hasMany(OrderDetails::class, 'Order_Id');

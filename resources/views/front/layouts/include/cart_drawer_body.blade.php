@@ -1,4 +1,8 @@
-@php $subtotal = 0; @endphp
+@php
+    $subtotal = 0;
+    $whatsapp = app(\App\Http\Services\WhatsappOrderService::class);
+    $waLink = $whatsapp->isConfigured() ? $whatsapp->cartLink($content) : null;
+@endphp
 @if ($content->count())
     <div class="tf-mini-cart-wrap">
         <div class="tf-mini-cart-main">
@@ -43,6 +47,9 @@
             <div class="d-grid gap-2">
                 <a href="{{ route('cart.content') }}" class="tf-btn btn-stroke w-100">{{ __('Voir le panier') }}</a>
                 <a href="{{ route('checkout') }}" class="tf-btn animate-btn w-100">{{ __('Commander') }}</a>
+                @if ($waLink)
+                    <a href="{{ $waLink }}" target="_blank" rel="noopener" class="tf-btn btn-white w-100">{{ __('Commander via WhatsApp') }}</a>
+                @endif
             </div>
         </div>
     </div>

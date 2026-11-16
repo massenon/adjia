@@ -37,6 +37,9 @@ const MOLLIE = 'mollie';
 const BANK = 'bank';
 const INSTAMOJO = 'instamojo';
 const PAYSTACK = 'paystack';
+const FEDAPAY = 'FEDAPAY';
+const KKIAPAY = 'KKIAPAY';
+const WHATSAPP = 'WHATSAPP';
 
 function getPaymentMethodName($input = null)
 {

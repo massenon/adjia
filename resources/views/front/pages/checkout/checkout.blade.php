@@ -19,6 +19,12 @@
         $sField = fn($k) => old('shipping_' . $k, isset($shipping) && $shipping ? ($shipping->{ucfirst($k)} ?? '') : '');
         // Valeur du bouton radio pour chaque passerelle (Stripe = "creditcard")
         $radioValue = fn($slug) => $slug === 'stripe' ? 'creditcard' : $slug;
+        $payLabels = ['whatsapp' => __('Commande par WhatsApp')];
+        $payHints = [
+            'fedapay' => __('Paiement sécurisé par Mobile Money (MTN, Moov) ou carte bancaire.'),
+            'kkiapay' => __('Paiement sécurisé par Mobile Money ou carte bancaire.'),
+            'whatsapp' => __('Votre commande est enregistrée, puis vous êtes redirigé vers WhatsApp avec le récapitulatif pré-rempli pour la finaliser avec notre équipe.'),
+        ];
         $razorpayOnly = session()->get('razorpay-tansaction') == true;
     @endphp
 
@@ -54,6 +60,11 @@
                                             <input type="email" id="billing_email" name="billing_email" value="{{ $bField('email', 'email') }}" autocomplete="email" required aria-invalid="{{ $errors->has('billing_email') ? 'true' : 'false' }}">
                                             @include('front.partials.field_error', ['name' => 'billing_email'])
                                         </div>
+                                    </div>
+                                    <div class="tf-field">
+                                        <label for="billing_phone" class="tf-lable fw-medium">{{ __('Téléphone') }} <span class="text-primary">*</span></label>
+                                        <input type="tel" id="billing_phone" name="billing_phone" value="{{ old('billing_phone', auth()->check() ? auth()->user()->Number : '') }}" autocomplete="tel" placeholder="+229 ..." required aria-invalid="{{ $errors->has('billing_phone') ? 'true' : 'false' }}">
+                                        @include('front.partials.field_error', ['name' => 'billing_phone'])
                                     </div>
                                     <div class="tf-field">
                                         <label for="billing_street_address" class="tf-lable fw-medium">{{ __('Adresse') }} <span class="text-primary">*</span></label>
@@ -151,11 +162,11 @@
                                     @else
                                         @foreach ($paymentPlatforms as $payment)
                                             @php $val = $radioValue($payment->slug); @endphp
-                                            @if (in_array($payment->slug, ['stripe', 'sslcommerz', 'mollie', 'paystack', 'instamojo', 'paypal', 'razorpay', 'bank']))
+                                            @if (in_array($payment->slug, ['fedapay', 'kkiapay', 'whatsapp', 'stripe', 'sslcommerz', 'mollie', 'paystack', 'instamojo', 'paypal', 'razorpay', 'bank']))
                                                 <div class="payment_accordion">
                                                     <label for="pay-{{ $val }}" class="payment_check checkbox-wrap pay-option">
                                                         <input type="radio" name="payment" class="tf-check-rounded style-2" id="pay-{{ $val }}" value="{{ $val }}" @checked(old('payment') === $val)>
-                                                        <span class="pay-title fw-medium">{{ $payment->name }}</span>
+                                                        <span class="pay-title fw-medium">{{ $payLabels[$payment->slug] ?? $payment->name }}</span>
                                                         @if ($payment->image)
                                                             <img loading="lazy" width="60" height="24" src="{{ asset(IMG_PAYMENT_GATEWAY . $payment->image) }}" alt="{{ $payment->name }}" title="{{ $payment->name }}">
                                                         @endif
@@ -177,6 +188,12 @@
                                                         <input type="hidden" name="razorpay_key" id="razorpay-key" value="{{ env('RAZORPAY_KEY') }}">
                                                         <input type="hidden" name="razorpay_payment_id" id="razorpay-payment-id">
                                                     @endif
+
+                                                    @isset($payHints[$payment->slug])
+                                                        <div class="pay-extra d-none">
+                                                            <p class="text-caption-01 cl-text-2">{{ $payHints[$payment->slug] }}</p>
+                                                        </div>
+                                                    @endisset
 
                                                     @if ($payment->slug === 'bank')
                                                         <div class="pay-extra d-none" id="bank-area">

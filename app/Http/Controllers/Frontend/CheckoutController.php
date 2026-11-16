@@ -7,6 +7,7 @@ use App\Http\Requests\CheckoutOrderRequest;
 use App\Http\Services\BasePaymentService;
 use App\Http\Services\InstamojoService;
 use App\Http\Services\PaymentService;
+use App\Http\Services\Payments\OrderPaymentGateway;
 use App\Jobs\OrderConfirmMail;
 use App\Library\SslCommerz\SslCommerzNotification;
 use App\Models\Admin\Billing;
@@ -22,12 +23,16 @@ use App\Resolvers\PaymentPlatformResolver;
 use Illuminate\Http\Request;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Session;
 use Razorpay\Api\Api;
 
 class CheckoutController extends Controller
 {
+    /** Modes de commande rattachés à une commande enregistrée : slug de la plateforme => mode de paiement. */
+    private const ORDER_GATEWAYS = ['fedapay' => FEDAPAY, 'kkiapay' => KKIAPAY, 'whatsapp' => WHATSAPP];
+
     private $grand_total;
     private $discount;
     protected $paymentPlatformResolver;
@@ -68,6 +73,7 @@ class CheckoutController extends Controller
             $request->validate([
                 'billing_name' => 'required',
                 'billing_email' => 'required|email',
+                'billing_phone' => 'required|string|max:30',
                 'billing_street_address' => 'required',
                 'billing_zipcode' => 'required',
                 'billing_country' => 'required',
@@ -79,6 +85,7 @@ class CheckoutController extends Controller
                 'shipping_zipcode' => 'required',
                 'shipping_country' => 'required',
             ], [
+                'billing_phone.required' => 'Le numéro de téléphone est obligatoire.',
                 'shipping_name.required' => 'Le nom de livraison est obligatoire.',
                 'shipping_email.required' => "L'e-mail de livraison est obligatoire.",
                 'shipping_street_address.required' => "L'adresse de livraison est obligatoire.",
@@ -109,6 +116,7 @@ class CheckoutController extends Controller
                 $billing_address = [
                     'name' => $billing_create->Name,
                     'email' => $billing_create->Email,
+                    'phone' => $request->billing_phone,
                     'street' => $billing_create->Street,
                     'state' => $billing_create->State,
                     'zipcode' => $billing_create->Zipcode,
@@ -275,6 +283,8 @@ class CheckoutController extends Controller
                     } catch (\Exception $e) {
                         return redirect()->back()->with('error', 'something went wrong in razorpay.');
                     }
+                } elseif (isset(self::ORDER_GATEWAYS[$request->payment])) {
+                    return $this->placeGatewayOrder($request->payment, $order_number, $shipping_charge, $tax, $subtotal);
                 } else {
                     return redirect()->back()->with('error', 'Payment method is required');
                 }
@@ -442,6 +452,33 @@ class CheckoutController extends Controller
         }
     }
 
+    /**
+     * Enregistre la commande (en attente, montant recalculé depuis le panier) puis redirige
+     * vers le moyen choisi : FedaPay, KKiaPay ou WhatsApp.
+     */
+    private function placeGatewayOrder(string $slug, $order_number, $shipping_charge, $tax, $subtotal)
+    {
+        $platform = PaymentPlatform::where('slug', $slug)->where('status', ACTIVE)->first();
+        $gateway = $platform ? $this->paymentPlatformResolver->resolveService($platform->id) : null;
+        if (!$gateway instanceof OrderPaymentGateway || !$gateway->isConfigured()) {
+            return redirect()->back()->withInput()->with('error', __("Ce mode de paiement n'est pas disponible pour le moment. Choisissez un autre mode ou commandez via WhatsApp."));
+        }
+
+        $result = $this->orederCreate($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, self::ORDER_GATEWAYS[$slug], PAYMENT_PENDING);
+        if (!$result['success']) {
+            return redirect()->back()->with('error', __('Votre commande n’a pas pu être enregistrée.'));
+        }
+        session()->forget('Coupon_Id');
+        Cart::destroy();
+
+        try {
+            return redirect()->away($gateway->initiate($result['order']));
+        } catch (\Throwable $e) {
+            Log::error('paiement.initialisation_impossible', ['commande' => $order_number, 'mode' => $slug, 'erreur' => get_class($e)]);
+            return redirect()->route('front')->with('error', __('Votre commande :number est enregistrée, mais le paiement n’a pas pu démarrer. Contactez-nous pour la finaliser.', ['number' => $order_number]));
+        }
+    }
+
     public function pay($amount, $discount, $currency, $payment_platform, $payment_method)
     {
         $value = $amount - $discount;
@@ -560,6 +597,7 @@ class CheckoutController extends Controller
                 ]);
             }
             $data['success'] = true;
+            $data['order'] = $order;
         }
         // mail
         $this->orderConfirmMail($order);

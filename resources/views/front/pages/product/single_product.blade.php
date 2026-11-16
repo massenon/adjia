@@ -21,7 +21,7 @@
     $reviewCount = $reviews->count();
     $rating = $reviewCount ? round($reviews->avg('rating'), 1) : 0;
     $productUrl = route('single.product', $p->en_Product_Slug);
-    $waNumber = preg_replace('/\D+/', '', $allsettings['call_us'] ?? '');
+    $waNumber = app(\App\Http\Services\WhatsappOrderService::class)->number();
     $waText = rawurlencode(__('Bonjour, je souhaite commander') . ' « ' . $name . ' » : ' . $productUrl);
 
     $crumbs = [[__('Accueil'), route('front')], [__('Boutique'), route('all.product')]];
@@ -243,8 +243,8 @@
                                     </button>
                                     @if ($waNumber)
                                         <a href="https://wa.me/{{ $waNumber }}?text={{ $waText }}" target="_blank" rel="noopener"
-                                            class="tf-btn type-xl btn-white animate-btn w-100" title="{{ __('Commander sur WhatsApp') }}">
-                                            {{ __('Commander sur WhatsApp') }}
+                                            class="tf-btn type-xl btn-white animate-btn w-100" title="{{ __('Commander via WhatsApp') }}">
+                                            {{ __('Commander via WhatsApp') }}
                                         </a>
                                     @endif
                                 </div>
