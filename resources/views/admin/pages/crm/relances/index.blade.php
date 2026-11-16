@@ -39,7 +39,7 @@
                                 <div class="crm-actions">
                                     @if ($r->statut === 'a_faire')
                                         @if ($r->client->lienWhatsapp())
-                                            <a class="btn btn-sm btn-success" href="{{ $r->client->lienWhatsapp($r->messageEffectif()) }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Relancer par WhatsApp</a>
+                                            <a class="btn btn-sm btn-success" title="Relancer sur WhatsApp" href="{{ $r->client->lienWhatsapp($r->messageEffectif()) }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Relancer</a>
                                         @endif
                                         @if ($r->client->lienTelephone())
                                             <a class="btn btn-sm btn-outline-secondary" href="{{ $r->client->lienTelephone() }}"><i class="fas fa-phone"></i> Appeler</a>

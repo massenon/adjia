@@ -173,7 +173,7 @@
                                     @endif
                                 </div>
                                 <div class="product-infor-price mb-12">
-                                    <p class="product-price-now">{{ currencyConverter($unitPrice) }}</p>
+                                    <p class="product-price-now">@if ($p->price_from)<span class="text-caption-01 cl-text-2 fw-normal">À partir de </span>@endif{{ currencyConverter($unitPrice) }}</p>
                                     @if ($hasDiscount)
                                         <div class="br-line type-vertical"></div>
                                         <p class="cl-text-3 text-decoration-line-through">{{ currencyConverter($p->Price) }}</p>
@@ -329,18 +329,18 @@
             <div class="tab-content">
                 <div class="tab-pane active show" id="tab-description" role="tabpanel">
                     <h2 class="h5 desc_title mb-16">{{ __('Description du produit') }}</h2>
-                    <div class="product-rich-text cl-text-2">{!! langConverter($p->en_Description, $p->fr_Description) ?: e($about) !!}</div>
+                    <div class="product-rich-text cl-text-2">{!! clean(langConverter($p->en_Description, $p->fr_Description)) ?: e($about) !!}</div>
                 </div>
                 <div class="tab-pane" id="tab-delivery" role="tabpanel">
                     <h2 class="h5 desc_title mb-16">{{ __('Livraison et retours') }}</h2>
                     <div class="product-rich-text cl-text-2">
-                        {!! langConverter($p->en_ShippingReturn, $p->fr_ShippingReturn) !!}
+                        {!! clean(langConverter($p->en_ShippingReturn, $p->fr_ShippingReturn)) !!}
                         <p><a href="{{ route('shipping.return') }}" class="link" title="{{ __('Livraison & retours') }}">{{ __('Consulter notre politique de livraison et de retour') }}</a></p>
                     </div>
                 </div>
                 <div class="tab-pane" id="tab-info" role="tabpanel">
                     <h2 class="h5 desc_title mb-16">{{ __('Informations complémentaires') }}</h2>
-                    <div class="product-rich-text cl-text-2">{!! langConverter($p->en_AdditionalInformation, $p->fr_AdditionalInformation) !!}</div>
+                    <div class="product-rich-text cl-text-2">{!! clean(langConverter($p->en_AdditionalInformation, $p->fr_AdditionalInformation)) !!}</div>
                 </div>
                 <div class="tab-pane" id="tab-reviews" role="tabpanel">
                     <h2 class="h5 desc_title mb-16">{{ __('Avis clients') }}</h2>

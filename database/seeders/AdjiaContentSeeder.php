@@ -34,7 +34,7 @@ class AdjiaContentSeeder extends Seeder
             'whatsapp' => '+229 63 77 87 79',
             'email' => 'contact@adjiacompany.com',
             'address' => 'Atelier ADJIA',
-            'state' => 'Cotonou',
+            'state' => 'Abomey-Calavi',
             'country' => 'Bénin',
             'news_letter' => "Recevez en avant-première nos nouvelles créations,<br>nos offres et nos conseils de personnalisation.",
             'news_letter_title' => 'Paiement sécurisé : FedaPay, KKiaPay, Mobile Money et WhatsApp',
@@ -106,6 +106,9 @@ class AdjiaContentSeeder extends Seeder
         foreach ($names as $slug => [$en, $fr]) {
             DB::table('menus')->where('slug', $slug)->update(['en_name' => $en, 'fr_name' => $fr]);
         }
+        // Menus dynamiques : libellés français et liens relatifs (plus d'URL de production codée en dur)
+        DB::table('menus')->where('en_name', 'Nos Services')->update(['fr_name' => 'Nos services', 'url' => '/services']);
+        DB::table('menus')->where('en_name', 'Formations')->update(['fr_name' => 'Formations', 'url' => '/blog']);
     }
 
     private function faqs(): void
@@ -117,7 +120,7 @@ class AdjiaContentSeeder extends Seeder
             ["Quels sont vos délais de fabrication ?", "De 48 h pour un article simple à 7 jours ouvrés pour une série ou une pièce complexe. Le délai exact figure dans votre devis et dépend de la quantité et de la finition."],
             ["Puis-je commander une seule pièce ?", "Oui. L'impression à la demande permet de produire un exemplaire unique comme une série, sans minimum de commande."],
             ["Comment puis-je payer ?", "Paiement sécurisé en ligne par FedaPay ou KKiaPay (Mobile Money, cartes), ou commande confirmée via WhatsApp avec acompte. Une facture PDF vous est remise."],
-            ["Livrez-vous partout ?", "Nous livrons à Cotonou et dans tout le Bénin, avec des expéditions possibles vers d'autres pays de la sous-région. Les frais sont indiqués avant validation."],
+            ["Livrez-vous partout ?", "Nous livrons depuis Abomey-Calavi vers Cotonou et dans tout le Bénin, avec des expéditions possibles vers d'autres pays de la sous-région. Les frais sont indiqués avant validation."],
             ["Puis-je modifier ou annuler ma commande ?", "Une commande peut être modifiée ou annulée tant que la fabrication n'a pas commencé. Passé ce stade, la pièce étant personnalisée, nous étudions chaque cas avec vous."],
             ["Proposez-vous des tarifs pour les entreprises et les revendeurs ?", "Oui : remises sur volume, facturation professionnelle et suivi dédié pour les enseignes, trophées, goodies et cadeaux d'entreprise."],
         ];
