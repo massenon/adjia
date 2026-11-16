@@ -40,8 +40,8 @@ foreach ([
     Route::permanentRedirect($old, '/' . $new);
 }
 Route::get('product/single/{slug}', fn ($slug) => redirect()->route('single.product', $slug, 301));
-Route::get('product/category/{id}', fn ($id) => redirect()->route('category.product', $id, 301));
-Route::get('product/brand/{id}', fn ($id) => redirect()->route('brand.product', $id, 301));
+Route::get('product/category/{id}', fn ($id) => redirect()->route('category.product', \App\Models\Admin\Category::findOrFail($id), 301));
+Route::get('product/brand/{id}', fn ($id) => redirect()->route('brand.product', \App\Models\Admin\Brand::findOrFail($id), 301));
 Route::get('blog/blog-details/{id}', fn ($id) => redirect()->route('blog.details', $id, 301));
 Route::get('category/search', fn () => redirect()->route('category.search', request()->query(), 301));
 
@@ -144,10 +144,10 @@ Route::group(['middleware' => ['is_user']], function () {
         Route::get('boutique/filtre', [ProductController::class, 'productFiltering'])->name('product.filtering');
         Route::get('boutique/tri-lateral', [ProductController::class, 'productSortingLeftSide'])->name('product.shorting.left.side');
         Route::get('boutique/filtre-lateral', [ProductController::class, 'productFilteringLeftSide'])->name('product.filtering.left.side');
-        Route::get('categorie/{id}', [ProductController::class, 'CategoryWiseProduct'])->name('category.product');
-        Route::get('categorie/lateral/{id}', [ProductController::class, 'CategoryWiseProductLeft'])->name('category.product_left');
-        Route::get('marque/{id}', [ProductController::class, 'BrandWiseProduct'])->name('brand.product');
-        Route::get('marque/lateral/{id}', [ProductController::class, 'BrandWiseProductLeft'])->name('brand.product_left');
+        Route::get('categorie/{slug}', [ProductController::class, 'CategoryWiseProduct'])->name('category.product');
+        Route::get('categorie/lateral/{slug}', [ProductController::class, 'CategoryWiseProductLeft'])->name('category.product_left');
+        Route::get('marque/{slug}', [ProductController::class, 'BrandWiseProduct'])->name('brand.product');
+        Route::get('marque/lateral/{slug}', [ProductController::class, 'BrandWiseProductLeft'])->name('brand.product_left');
     });
 
     Route::get('conditions-generales', [ServiceCustomerController::class, 'termsConditions'])->name('terms.conditions');

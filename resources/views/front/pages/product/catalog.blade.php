@@ -47,7 +47,7 @@
 @php
     // Les variantes « barre latérale », la recherche et les listes triées/filtrées dupliquent le catalogue : on les exclut de l'index.
     $canonicalBase = $isLeft
-        ? (isset($category_m) ? route($isBrand ? 'brand.product' : 'category.product', $category_m->id) : route('all.product'))
+        ? (isset($category_m) ? route($isBrand ? 'brand.product' : 'category.product', $category_m) : route('all.product'))
         : url()->current();
     $noindex = $isLeft || isset($search) || request()->except('page');
 @endphp
@@ -149,7 +149,7 @@
                                             @foreach ($category as $cat)
                                                 @php $catName = langConverter($cat->en_Category_Name, $cat->fr_Category_Name); @endphp
                                                 <li class="list-item">
-                                                    <a href="{{ route($isLeft ? 'category.product_left' : 'category.product', $cat->id) }}" class="label link" title="{{ $catName }}">
+                                                    <a href="{{ route($isLeft ? 'category.product_left' : 'category.product', $cat) }}" class="label link" title="{{ $catName }}">
                                                         <span class="cate-text">{{ $catName }}</span>
                                                         <span class="count">({{ $cat->products_count }})</span>
                                                     </a>

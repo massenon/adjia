@@ -48,22 +48,6 @@
                                 </ul>
                             </div>
                         </div>
-                        <div class="footer-col-block type-white footer-wrap-4">
-                            <p class="footer-heading footer-heading-mobile text-white">{{ __('MON COMPTE') }}</p>
-                            <div class="tf-collapse-content">
-                                <ul class="footer-menu-list">
-                                    @guest
-                                        <li><a href="{{ route('login') }}" class="cl-text-3 link">{{ __('Connexion') }}</a></li>
-                                        <li><a href="{{ route('user.sign.up') }}" class="cl-text-3 link">{{ __('Inscription') }}</a></li>
-                                    @else
-                                        <li><a href="{{ route('user.profile') }}" class="cl-text-3 link">{{ __('Mon compte') }}</a></li>
-                                        <li><a href="{{ route('user.profile.myOrder') }}" class="cl-text-3 link">{{ __('Mes commandes') }}</a></li>
-                                    @endguest
-                                    <li><a href="{{ route('wishlist') }}" class="cl-text-3 link">{{ __('Favoris') }}</a></li>
-                                    <li><a href="#trackOrder" data-bs-toggle="modal" class="cl-text-3 link">{{ __('Suivre ma commande') }}</a></li>
-                                </ul>
-                            </div>
-                        </div>
                     </div>
                 </div>
                 <div class="br-line type-vertical"></div>

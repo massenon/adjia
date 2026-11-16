@@ -10,14 +10,14 @@
         <div class="tf-list-tag">
             @foreach ($popular as $cat)
                 @php $catName = langConverter($cat->en_Category_Name, $cat->fr_Category_Name); @endphp
-                <a href="{{ route('category.product', $cat->id) }}" class="link-tag" title="{{ $catName }}">{{ $catName }}</a>
+                <a href="{{ route('category.product', $cat) }}" class="link-tag" title="{{ $catName }}">{{ $catName }}</a>
             @endforeach
         </div>
     @else
         <ul class="footer-menu-list">
             @foreach ($popular as $cat)
                 @php $catName = langConverter($cat->en_Category_Name, $cat->fr_Category_Name); @endphp
-                <li><a href="{{ route('category.product', $cat->id) }}" class="cl-text-3 link" title="{{ $catName }}">{{ $catName }}</a></li>
+                <li><a href="{{ route('category.product', $cat) }}" class="cl-text-3 link" title="{{ $catName }}">{{ $catName }}</a></li>
             @endforeach
             <li><a href="{{ route('all.product') }}" class="cl-text-3 link">{{ __('Tous les produits') }}</a></li>
         </ul>

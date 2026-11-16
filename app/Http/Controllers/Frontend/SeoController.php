@@ -65,7 +65,7 @@ class SeoController extends Controller
         }
 
         Category::whereHas('products', fn ($q) => $q->where('status', 1))->get()
-            ->each(fn ($c) => $add(route('category.product', $c->id), $c->updated_at, Url::CHANGE_FREQUENCY_WEEKLY, 0.8));
+            ->each(fn ($c) => $add(route('category.product', $c), $c->updated_at, Url::CHANGE_FREQUENCY_WEEKLY, 0.8));
 
         Product::where('status', 1)->orderBy('id')->get(['id', 'en_Product_Slug', 'updated_at'])
             ->each(fn ($p) => $add(route('single.product', $p->en_Product_Slug), $p->updated_at, Url::CHANGE_FREQUENCY_WEEKLY, 0.7));

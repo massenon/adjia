@@ -160,7 +160,7 @@
                 <ul class="svc-cats">
                     @foreach ($categories as $cat)
                         @php $cName = langConverter($cat->en_Category_Name, $cat->fr_Category_Name) ?: $cat->en_Category_Name; @endphp
-                        <li><a href="{{ route('category.product', $cat->id) }}" class="link" title="{{ $cName }}">{{ $cName }}</a></li>
+                        <li><a href="{{ route('category.product', $cat) }}" class="link" title="{{ $cName }}">{{ $cName }}</a></li>
                     @endforeach
                     <li><a href="{{ route('all.product') }}" class="link fw-medium">{{ __('Tous les produits') }}</a></li>
                 </ul>

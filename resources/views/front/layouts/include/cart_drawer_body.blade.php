@@ -48,7 +48,7 @@
                 <a href="{{ route('cart.content') }}" class="tf-btn btn-stroke w-100">{{ __('Voir le panier') }}</a>
                 <a href="{{ route('checkout') }}" class="tf-btn animate-btn w-100">{{ __('Commander') }}</a>
                 @if ($waLink)
-                    <a href="{{ $waLink }}" target="_blank" rel="noopener" class="tf-btn btn-white w-100">{{ __('Commander via WhatsApp') }}</a>
+                    <a href="{{ $waLink }}" target="_blank" rel="noopener" class="tf-btn btn-whatsapp w-100"><i class="icon-whatsapp-brand" aria-hidden="true"></i>{{ __('Commander via WhatsApp') }}</a>
                 @endif
             </div>
         </div>

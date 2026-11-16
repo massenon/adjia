@@ -49,28 +49,38 @@ class ProductController extends Controller
         return $this->catalogPage(Product::query(), 'front.pages.product.left_sidebar');
     }
 
-    public function CategoryWiseProduct($id)
+    private function categoryBySlug($slug): Category
     {
-        $category = Category::findOrFail($id);
-        return $this->catalogPage(Product::where('Category_Id', $id), 'front.pages.product.category_wise_product', ['category_m' => $category]);
+        return Category::where('en_Category_Slug', $slug)->firstOrFail();
     }
 
-    public function CategoryWiseProductLeft($id)
+    private function brandBySlug($slug): Brand
     {
-        $category = Category::findOrFail($id);
-        return $this->catalogPage(Product::where('Category_Id', $id), 'front.pages.product.category_wise_product_left', ['category_m' => $category]);
+        return Brand::where('en_BrandSlug', $slug)->firstOrFail();
     }
 
-    public function BrandWiseProduct($id)
+    public function CategoryWiseProduct($slug)
     {
-        $brand = Brand::findOrFail($id);
-        return $this->catalogPage(Product::where('Brand_Id', $id), 'front.pages.product.brand_wise_product', ['category_m' => $brand]);
+        $category = $this->categoryBySlug($slug);
+        return $this->catalogPage(Product::where('Category_Id', $category->id), 'front.pages.product.category_wise_product', ['category_m' => $category]);
     }
 
-    public function BrandWiseProductLeft($id)
+    public function CategoryWiseProductLeft($slug)
     {
-        $brand = Brand::findOrFail($id);
-        return $this->catalogPage(Product::where('Brand_Id', $id), 'front.pages.product.brand_wise_product_left', ['category_m' => $brand]);
+        $category = $this->categoryBySlug($slug);
+        return $this->catalogPage(Product::where('Category_Id', $category->id), 'front.pages.product.category_wise_product_left', ['category_m' => $category]);
+    }
+
+    public function BrandWiseProduct($slug)
+    {
+        $brand = $this->brandBySlug($slug);
+        return $this->catalogPage(Product::where('Brand_Id', $brand->id), 'front.pages.product.brand_wise_product', ['category_m' => $brand]);
+    }
+
+    public function BrandWiseProductLeft($slug)
+    {
+        $brand = $this->brandBySlug($slug);
+        return $this->catalogPage(Product::where('Brand_Id', $brand->id), 'front.pages.product.brand_wise_product_left', ['category_m' => $brand]);
     }
 
     /** Tri AJAX : renvoie le fragment HTML de la grille. */

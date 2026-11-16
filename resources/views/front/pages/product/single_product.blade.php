@@ -5,7 +5,7 @@
     $name = langConverter($p->en_Product_Name, $p->fr_Product_Name);
     $about = langConverter($p->en_About, $p->fr_About);
     $catName = $p->category ? langConverter($p->category->en_Category_Name, $p->category->fr_Category_Name) : null;
-    $catUrl = $p->category ? route('category.product', $p->category->id) : null;
+    $catUrl = $p->category ? route('category.product', $p->category) : null;
     $brandName = $p->brand ? langConverter($p->brand->en_BrandName, $p->brand->fr_BrandName) : null;
 
     // Galerie : image principale puis images secondaires distinctes.
@@ -168,7 +168,7 @@
                                     </div>
                                     @if ($brandName)
                                         <div class="br-line type-vertical"></div>
-                                        <a href="{{ route('brand.product', $p->brand->id) }}" class="text-caption-01 link" title="{{ $brandName }}">{{ $brandName }}</a>
+                                        <a href="{{ route('brand.product', $p->brand) }}" class="text-caption-01 link" title="{{ $brandName }}">{{ $brandName }}</a>
                                     @endif
                                 </div>
                                 <div class="product-infor-price mb-12">
@@ -242,7 +242,7 @@
                                     </button>
                                     @if ($waNumber)
                                         <a href="https://wa.me/{{ $waNumber }}?text={{ $waText }}" target="_blank" rel="noopener"
-                                            class="tf-btn type-xl btn-white animate-btn w-100" title="{{ __('Commander via WhatsApp') }}">
+                                            class="tf-btn type-xl btn-whatsapp w-100" title="{{ __('Commander via WhatsApp') }}"><i class="icon-whatsapp-brand" aria-hidden="true"></i>
                                             {{ __('Commander via WhatsApp') }}
                                         </a>
                                     @endif

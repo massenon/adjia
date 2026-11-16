@@ -15,4 +15,9 @@ class Category extends Model
     {
         return $this->hasMany(Product::class,'Category_Id');
     }
+
+    public function getRouteKeyName()
+    {
+        return 'en_Category_Slug';
+    }
 }

@@ -63,7 +63,7 @@
                 <p class="h5 mb-16">{{ __('Catégories populaires') }}</p>
                 <div class="tf-list-tag">
                     @foreach (Category() as $cat)
-                        <a href="{{ route('category.product', $cat->id) }}" class="link-tag">{{ langConverter($cat->en_Category_Name, $cat->fr_Category_Name) }}</a>
+                        <a href="{{ route('category.product', $cat) }}" class="link-tag">{{ langConverter($cat->en_Category_Name, $cat->fr_Category_Name) }}</a>
                     @endforeach
                 </div>
             </div>

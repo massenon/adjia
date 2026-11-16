@@ -71,7 +71,7 @@
                             <div class="d-grid gap-2">
                                 <a href="{{ route('checkout') }}" class="tf-btn animate-btn w-100">{{ __('Passer la commande') }}</a>
                                 @if ($waLink)
-                                    <a href="{{ $waLink }}" target="_blank" rel="noopener" class="tf-btn btn-white w-100">{{ __('Commander via WhatsApp') }}</a>
+                                    <a href="{{ $waLink }}" target="_blank" rel="noopener" class="tf-btn btn-whatsapp w-100"><i class="icon-whatsapp-brand" aria-hidden="true"></i>{{ __('Commander via WhatsApp') }}</a>
                                 @endif
                                 <a href="{{ route('all.product') }}" class="tf-btn btn-stroke w-100">{{ __('Continuer mes achats') }}</a>
                             </div>

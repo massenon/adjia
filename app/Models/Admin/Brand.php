@@ -21,4 +21,9 @@ class Brand extends Model
     {
         return $this->hasMany(Product::class,'Brand_Id');
     }
+
+    public function getRouteKeyName()
+    {
+        return 'en_BrandSlug';
+    }
 }

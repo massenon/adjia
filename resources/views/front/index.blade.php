@@ -74,12 +74,12 @@
                         @php $cName = langConverter($cat->en_Category_Name, $cat->fr_Category_Name); @endphp
                         <div class="swiper-slide">
                             <div class="category-v03 hover-img4 wow fadeInUp">
-                                <a href="{{ route('category.product', $cat->id) }}" class="cate-image img-style4" title="{{ $cName }}">
+                                <a href="{{ route('category.product', $cat) }}" class="cate-image img-style4" title="{{ $cName }}">
                                     <x-front.img :path="CategoryImage() . $cat->Category_Icon" :alt="$cName" width="372" height="490"
                                         sizes="(min-width: 1200px) 20vw, (min-width: 768px) 33vw, 50vw" :widths="[320, 480, 640]" />
                                 </a>
                                 <div class="cate-content">
-                                    <a href="{{ route('category.product', $cat->id) }}" class="cate_name h6 fw-medium">
+                                    <a href="{{ route('category.product', $cat) }}" class="cate_name h6 fw-medium">
                                         {{ $cName }}
                                         <i class="icon icon-ArrowUpRight1"></i>
                                     </a>
@@ -193,11 +193,11 @@
                         @foreach ($boxes->slice($range[0], 2) as $bc)
                             @php $bName = langConverter($bc->en_Category_Name, $bc->fr_Category_Name); @endphp
                             <div class="box-image_v03 hover-img4">
-                                <a href="{{ route('category.product', $bc->id) }}" class="box-image_img img-style4" title="{{ $bName }}">
+                                <a href="{{ route('category.product', $bc) }}" class="box-image_img img-style4" title="{{ $bName }}">
                                     <x-front.img :path="CategoryImage() . $bc->Category_Icon" :alt="$bName" width="450" height="294" sizes="(min-width: 768px) 25vw, 50vw" :widths="[320, 480, 640]" />
                                 </a>
                                 <div class="box-image_content">
-                                    <a href="{{ route('category.product', $bc->id) }}" class="title h6 fw-medium link">{{ $bName }} <i class="icon icon-ArrowUpRight"></i></a>
+                                    <a href="{{ route('category.product', $bc) }}" class="title h6 fw-medium link">{{ $bName }} <i class="icon icon-ArrowUpRight"></i></a>
                                 </div>
                             </div>
                         @endforeach
@@ -329,7 +329,7 @@
                     data-mobile="1" data-space-lg="30" data-space-md="20" data-space="10" data-pagination="1"
                     data-pagination-sm="2" data-pagination-md="3" data-pagination-lg="4">
                     <div class="swiper-wrapper">
-                        @foreach ([['icon-Printer', 'Impression 3D & UV', 'Grand format, durable et haute définition.'], ['icon-Package', 'Fabrication à la demande', 'Chaque pièce est produite pour vous.'], ['icon-Headset', 'Accompagnement & devis', 'Une équipe à votre écoute, du dessin à la livraison.'], ['icon-SealPercent', 'Remises sur volumes', 'Des tarifs dégressifs pour vos séries.']] as $bi)
+                        @foreach ([['icon-GearSix', 'Impression 3D & UV', 'Grand format, durable et haute définition.'], ['icon-Package', 'Fabrication à la demande', 'Chaque pièce est produite pour vous.'], ['icon-Headset', 'Accompagnement & devis', 'Une équipe à votre écoute, du dessin à la livraison.'], ['icon-SealPercent', 'Remises sur volumes', 'Des tarifs dégressifs pour vos séries.']] as $bi)
                             <div class="swiper-slide">
                                 <div class="box-icon_V01 style-2 wow fadeInLeft">
                                     <span class="icon"><i class="{{ $bi[0] }}"></i></span>
