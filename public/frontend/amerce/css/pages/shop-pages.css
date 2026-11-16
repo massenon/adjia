@@ -1,0 +1,40 @@
+/* Adjia — pages panier / paiement / compte / authentification */
+.field-error { color: #d93025; font-size: 13px; margin: 6px 0 0; }
+.tf-field input[aria-invalid="true"], .tf-field select[aria-invalid="true"], .tf-field textarea[aria-invalid="true"] { border-color: #d93025; }
+.tf-field select, .tf-field textarea { width: 100%; }
+.form-log .form-content .tf-field + .tf-field { margin-top: 16px; }
+.auth-social { display: grid; gap: 12px; margin-top: 20px; }
+.auth-sep { text-align: center; color: var(--text-3, #888); font-size: 13px; margin: 20px 0 0; }
+.cart-line-total { white-space: nowrap; }
+.cart-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line); vertical-align: middle; }
+.tf-table-page-cart { width: 100%; }
+.tf-table-page-cart td, .tf-table-page-cart th { vertical-align: middle; }
+.summary-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.checkout-block { margin-bottom: 32px; }
+.checkout-block > .h5 { margin-bottom: 16px; }
+.checkout-block .form-content { display: grid; gap: 16px; }
+.pay-option img { height: 24px; width: auto; max-width: 80px; object-fit: contain; margin-left: auto; }
+.payment_accordion .payment_check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.pay-extra { padding: 12px 0 4px 30px; }
+#cardElement { padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.account-nav-mobile { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px; }
+.account-nav-mobile a { white-space: nowrap; }
+.account-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.order-timeline { display: flex; gap: 0; margin: 20px 0 32px; padding: 0; list-style: none; flex-wrap: wrap; }
+.order-timeline li { flex: 1 1 120px; text-align: center; padding: 10px 6px; border-top: 4px solid var(--line); font-size: 14px; color: var(--text-3, #888); }
+.order-timeline li.done { border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.order-timeline li.bad { border-color: #d93025; color: #d93025; font-weight: 600; }
+.summary-table { width: 100%; }
+.summary-table td { padding: 8px 0; }
+.summary-table tr.total td { font-weight: 600; border-top: 1px solid var(--line); padding-top: 12px; }
+.review-card { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.review-card img { width: 80px; height: 80px; object-fit: cover; border-radius: 6px; }
+.empty-state { text-align: center; padding: 48px 16px; }
+.empty-state .icon { font-size: 48px; color: var(--primary); }
+.compare-col img { max-width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .tf-table-page-cart thead { display: none; }
+  .tf-table-page-cart tr { display: block; border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .tf-table-page-cart td { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
+  .tf-table-page-cart td.cart_product { display: block; }
+}

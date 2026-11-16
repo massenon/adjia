@@ -1,32 +1,26 @@
 @extends('front.layouts.master')
-@section('title', isset($title) ? $title : 'Home')
-@section('description', isset($description) ? $description : '')
-@section('keywords', isset($keywords) ? $keywords : '')
+@section('title', $title ?? __('Aucun produit'))
+@section('description', $description ?? __('Aucun produit disponible pour le moment.'))
+@section('keywords', $keywords ?? '')
+@section('robots', 'noindex,follow')
 @section('content')
-    <!-- breadcrumb area start here  -->
-    <div class="breadcrumb-area">
+    <section class="section-page-title text-center flat-spacing-2 pb-0">
         <div class="container">
-            <div class="breadcrumb-wrap text-center">
-                <h2 class="page-title">{{__('Product Collections')}}</h2>
-                <ul class="breadcrumb-pages">
-                    <li class="page-item"><a class="page-item-link" href="{{route('front')}}">{{__('Home')}}</a></li>
-                    <li class="page-item">{{__('Product Collections')}}</li>
-                </ul>
+            <div class="main-page-title">
+                <nav class="breadcrumbs" aria-label="{{ __('Fil d\'Ariane') }}">
+                    <a href="{{ route('front') }}" class="text-caption-01 cl-text-3 link" title="{{ __('Accueil') }}">{{ __('Accueil') }}</a>
+                    <i class="icon icon-CaretRightThin cl-text-3" aria-hidden="true"></i>
+                    <span class="text-caption-01" aria-current="page">{{ __('Aucun produit') }}</span>
+                </nav>
+                <h1 class="h3">{{ isset($search) ? __('Aucun résultat pour') . ' « ' . $search . ' »' : __('Aucun produit trouvé') }}</h1>
+                <p class="text-body-1 cl-text-2">{{ __('Essayez un autre mot-clé ou parcourez toute notre boutique.') }}</p>
             </div>
         </div>
-    </div>
-    <!-- breadcrumb area end here  -->
-
-    <!-- empty-wish-list area start here  -->
-    <div class="empty-wish-list section">
-        <div class="container">
-            <div class="empty-box-wrap text-center">
-                <img class="empty-box-img" src="{{ asset('frontend/assets/images/empty-box.png')}}" alt="empty-box" />
-                <h2 class="empty-box-title">{{__('No Products Found!')}}</h2>
-                <p class="empty-box-content">{{__('Product collection is empty. There are no products in this section.')}} </p>
-                <a href="{{route('front')}}" class="primary-btn">{{__('Go To Home')}}</a>
-            </div>
+    </section>
+    <section class="flat-spacing">
+        <div class="container text-center">
+            <a href="{{ route('all.product') }}" class="tf-btn animate-btn" title="{{ __('Voir tous les produits') }}">{{ __('Voir tous les produits') }}</a>
+            <a href="{{ route('front') }}" class="tf-btn btn-white" title="{{ __('Retour à l\'accueil') }}">{{ __('Retour à l\'accueil') }}</a>
         </div>
-    </div>
-    <!-- empty-wish-list area end here  -->
+    </section>
 @endsection

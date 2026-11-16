@@ -1,0 +1,32 @@
+/* Catalogue et fiche produit — compléments au design system Amerce */
+.shop-price-box { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+.shop-price-box input { width: 100%; min-width: 0; height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 4px; }
+.shop-empty { padding: 48px 0; display: grid; gap: 16px; justify-items: center; }
+#shopResults.is-loading { opacity: .45; pointer-events: none; transition: opacity .15s; }
+.tf-dropdown-sort { cursor: pointer; }
+.tf-dropdown-sort .select-item { cursor: pointer; }
+.tf-control-layout .tf-view-layout-switch { cursor: pointer; }
+.wrapper-shop.tf-col-2 { grid-template-columns: repeat(2, 1fr); }
+.wrapper-shop.tf-col-3 { grid-template-columns: repeat(3, 1fr); }
+.wrapper-shop.tf-col-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 767.98px) { .wrapper-shop.tf-col-3, .wrapper-shop.tf-col-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 991.98px) { .wrapper-shop.tf-col-4 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767.98px) { .wrapper-shop.tf-col-4 { grid-template-columns: repeat(2, 1fr); } }
+.meta-filter-shop .remove-all-filters[hidden] { display: none; }
+
+/* Fiche produit */
+.product-extra-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tf-product-info-wrap .variant-picker-values .size-btn { cursor: pointer; }
+.product-price-now { font-size: 28px; line-height: 36px; font-weight: 600; color: var(--primary); margin: 0; }
+.product-stock { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.product-stock.in { color: #1b8a3a; }
+.product-stock.out { color: #c0392b; }
+.product-review-card { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.product-review-card .comment_info { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+.product-review-card img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.product-review-form { display: grid; gap: 16px; max-width: 560px; }
+.product-review-form select, .product-review-form textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; }
+.product-rich-text img { max-width: 100%; height: auto; }
+.tf-product-media-main .item img { width: 100%; height: auto; object-fit: cover; }
+.related-products { padding-top: 0; }
+.related-products__head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }

@@ -1,57 +1,36 @@
-<div class="product-list">
-    <div class="row">
-        @foreach ($filters as $product)
-            <div class="col-lg-4 col-md-4 col-sm-6">
-                <div class="single-grid-product">
-                    <div class="product-top">
-                        <a href="{{ route('single.product', $product->en_Product_Slug) }}"><img class="product-thumbnal"
-                                src="{{ asset(ProductImage() . $product->Primary_Image) }}"
-                                alt="{{ __('product') }}" /></a>
-                        <div class="product-flags">
-                            @if ($product->ItemTag)
-                                <span class="product-flag sale">{{ $product->ItemTag }}</span>
-                            @endif
-                            @if ($product->Discount > 0)
-                                <span
-                                    class="product-flag discount">{{ __('-') }}{{ currencyConverter($product->Discount) }}</span>
-                            @endif
-                        </div>
-                        <ul class="prdouct-btn-wrapper">
-                            <li class="single-product-btn">
-                                <a class="product-btn CompareList" data-id="{{ $product->id }}"
-                                    title="{{ __('Add To Compare') }}"><i class="icon flaticon-bar-chart"></i></a>
-                            </li>
-                            <li class="single-product-btn">
-                                <a class="product-btn MyWishList" data-id="{{ $product->id }}"
-                                    title="{{ __('Add To Wishlist') }}"><i class="icon flaticon-like"></i></a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="product-info text-center">
-                        @foreach ($product->product_tags as $ppt)
-                            <h4 class="product-catagory">{{ $ppt->tag }}</h4>
-                        @endforeach
-                        <input type="hidden" name="quantity" value="1" id="product_quantity">
-                        <h3 class="product-name"><a class="product-link"
-                                href="{{ route('single.product', $product->en_Product_Slug) }}">{{ langConverter($product->en_Product_Name, $product->fr_Product_Name) }}</a>
-                        </h3>
-                        <!-- This is server side code. User can not modify it. -->
-                        {!! productReview($product->id) !!}
-                        <div class="product-price">
-                            @if ($product->Price == $product->Discount_Price)
-                                <span class="price">{{ currencyConverter($product->Price) }}</span>
-                            @else
-                                <span class="regular-price">{{ currencyConverter($product->Price) }}</span>
-                                <span class="price">{{ currencyConverter($product->Discount_Price) }}</span>
-                            @endif
-                        </div>
-                        <a href="javascript:void(0)" title="{{ __('Add To Cart') }}" class="add-cart addCart"
-                            data-id="{{ $product->id }}">{{ __('Add To Cart') }} <i
-                                class="icon fas fa-plus-circle"></i></a>
-                    </div>
-                </div>
-            </div>
-        @endforeach
-    </div>
+{{-- Fragment HTML de la grille (rendu serveur initial et réponses AJAX). Attend $filters (paginator). --}}
+@php $cols = $cols ?? 3; @endphp
+<div id="shopResults" data-total="{{ $filters->total() }}">
+    <p class="count-text text-caption-01 mb-16">
+        {{ $filters->total() }} {{ $filters->total() > 1 ? __('produits') : __('produit') }}
+    </p>
+    @if ($filters->isEmpty())
+        <div class="shop-empty text-center">
+            <p class="h5">{{ __('Aucun produit ne correspond à vos filtres.') }}</p>
+            <button type="button" class="tf-btn animate-btn js-shop-reset">{{ __('Réinitialiser les filtres') }}</button>
+        </div>
+    @else
+        <div class="wrapper-shop tf-grid-layout tf-col-{{ $cols }}">
+            @foreach ($filters as $product)
+                <x-front.product-card :product="$product" :lazy="$loop->index > 2" />
+            @endforeach
+        </div>
+        @if ($filters->hasPages())
+            <nav class="tf-page-pagination" aria-label="{{ __('Navigation des pages') }}">
+                @if ($filters->currentPage() > 1)
+                    <a href="{{ $filters->previousPageUrl() }}" class="pag-item" data-page="{{ $filters->currentPage() - 1 }}" rel="prev" aria-label="{{ __('Précédent') }}" title="{{ __('Précédent') }}"><i class="icon icon-CaretLeft"></i></a>
+                @endif
+                @foreach (range(max(1, $filters->currentPage() - 2), min($filters->lastPage(), $filters->currentPage() + 2)) as $page)
+                    @if ($page === $filters->currentPage())
+                        <span class="pag-item active" aria-current="page">{{ $page }}</span>
+                    @else
+                        <a href="{{ $filters->url($page) }}" class="pag-item" data-page="{{ $page }}" title="{{ __('Aller à la page') }} {{ $page }}">{{ $page }}</a>
+                    @endif
+                @endforeach
+                @if ($filters->hasMorePages())
+                    <a href="{{ $filters->nextPageUrl() }}" class="pag-item" data-page="{{ $filters->currentPage() + 1 }}" rel="next" aria-label="{{ __('Suivant') }}" title="{{ __('Suivant') }}"><i class="icon icon-CaretRightThin"></i></a>
+                @endif
+            </nav>
+        @endif
+    @endif
 </div>
-<script src="{{ asset('frontend/assets/js/common.js') }}"></script>

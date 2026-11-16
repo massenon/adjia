@@ -7,280 +7,224 @@ use App\Models\Admin\Brand;
 use App\Models\Admin\Category;
 use App\Models\Admin\Color;
 use App\Models\Admin\Product;
-use App\Models\Admin\ProductTag;
 use App\Models\Admin\Size;
+use App\Models\Currency;
 use App\Models\SeoSetting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
+    private const PER_PAGE = 12;
+
     public function singleProduct($slug)
     {
-        $product = Product::where('en_Product_Slug', $slug)->with('category')->where('status', 1)->firstOrFail();
-        if (!empty($product)) {
-            $cat_id = $product->category->id;
+        $product = Product::where('en_Product_Slug', $slug)->where('status', 1)
+            ->with('brand', 'category', 'colors', 'sizes', 'product_tags', 'product_reviews', 'product_reviews.user')
+            ->firstOrFail();
 
-            $data['similar_product'] =  Product::with('brand', 'category', 'colors', 'sizes', 'product_tags')->where('status', 1)
-                ->where('Category_Id', $cat_id)
-                ->where('id', '!=', $product->id)
-                ->latest()->take(4)->get();
+        $data['similar_product'] = Product::where('status', 1)
+            ->where('Category_Id', $product->Category_Id)
+            ->where('id', '!=', $product->id)
+            ->latest()->take(4)->get();
+        $data['products'] = $product;
+        $data['schema_currency'] = session('currency', 'USD');
+        $data['schema_rate'] = $this->currencyRate();
 
-            $products = Product::where('id', $product->id)->with('brand', 'category', 'colors', 'sizes', 'product_tags', 'product_reviews', 'product_reviews.user')->latest()->first();
-            $data['products'] = $products;
-            $data['title'] = $products->en_Product_Name;
-            $data['description'] = $products->en_Product_Nam;
-            $data['keywords'] = $products->en_Product_Nam;
-            return view('front.pages.product.single_product', $data);
-        }
-        return redirect()->back()->with('error', __('Product Not Found!'));
+        $name = langConverter($product->en_Product_Name, $product->fr_Product_Name);
+        $about = trim(strip_tags(langConverter($product->en_About, $product->fr_About)));
+        $data['title'] = $name;
+        $data['description'] = Str::limit($about ?: $name, 155, '');
+        $data['keywords'] = collect([$name, optional($product->category)->en_Category_Name])
+            ->merge($product->product_tags->pluck('tag'))->filter()->implode(', ');
+
+        return view('front.pages.product.single_product', $data);
     }
+
     public function allProduct()
     {
-        $data['tags'] = ProductTag::with('product')->latest()->get();
-        $data['colors'] = Color::with('products')->latest()->get();
-        $data['sizes'] = Size::with('products')->latest()->get();
-        $data['category'] = Category::with('products')->where('en_Description', null)->orWhere('Category_Icon', null)->get();
-        $data['brands'] = Brand::with('products')->get();
-        $products = Product::with('brand', 'category', 'colors', 'sizes', 'product_tags')->where('status', 1)->latest()->paginate(9);
-        $data['products'] = $products;
-        $seo = SeoSetting::where('slug', 'all-products')->first();
-        $data['title'] = $seo->title;
-        $data['description'] = $seo->description;
-        $data['keywords'] = $seo->keywords;
-        if ($products) {
-            return view('front.pages.product.all_product', $data);
-        }
-        return view('front.pages.product.empty-product', $data);
+        return $this->catalogPage(Product::query(), 'front.pages.product.all_product');
     }
+
     public function productListLeftSidebar()
     {
-        $data['tags'] = ProductTag::with('product')->get();
-        $data['colors'] = Color::with('products')->latest()->get();
-        $data['sizes'] = Size::with('products')->latest()->get();
-        $data['category'] = Category::with('products')->where('en_Description', null)->orWhere('Category_Icon', null)->get();
-        $data['brands'] = Brand::with('products')->get();
-        $products = Product::with('brand', 'category', 'colors', 'sizes', 'product_tags')->where('status', 1)->latest()->paginate(9);
-        $data['products'] = $products;
-        $seo = SeoSetting::where('slug', 'all-products')->first();
-        $data['title'] = $seo->title;
-        $data['description'] = $seo->description;
-        $data['keywords'] = $seo->keywords;
-        if ($products) {
-            return view('front.pages.product.left_sidebar', $data);
-        }
-        return view('front.pages.product.empty-product', $data);
-    }
-
-    public function productSorting(Request $request)
-    {
-        if ($request->ajax()) {
-            $value = $request->filter;
-            if ($value == 'Categories') {
-                $filters = Product::where('Category_Id', '!=', null)->get();
-                if ($filters) {
-                    return view('front.pages.product.filter_product', compact('filters'));
-                }
-            } elseif ($value == 'Brands') {
-                $filters = Product::where('Brand_Id', '!=', null)->get();
-                if ($filters) {
-                    return view('front.pages.product.filter_product', compact('filters'));
-                }
-            } elseif ($value == 'Products') {
-                $filters = Product::get();
-                if ($filters) {
-                    return view('front.pages.product.filter_product', compact('filters'));
-                }
-            }
-        }
-        return 'something wrong';
-    }
-
-    public function productFiltering(Request $request)
-    {
-
-        if ($request->ajax()) {
-            if ($request->checkCat) {
-                $filters = Product::where('status', 1)->with('category')->whereHas('category', function ($query) use ($request) {
-                    $query->whereIn('en_Category_Name', $request->checkCat);
-                })->get();
-            } elseif ($request->checkBrand) {
-                $filters = Product::where('status', 1)->with('brand')->whereHas('brand', function ($query) use ($request) {
-                    $query->whereIn('en_BrandName', $request->checkBrand);
-                })->get();
-            } elseif ($request->checkColor) {
-                $filters = Product::where('status', 1)->with('colors')->whereHas('colors', function ($query) use ($request) {
-                    $query->whereIn('Name', $request->checkColor);
-                })->get();
-            } elseif ($request->checkSize) {
-                $filters = Product::where('status', 1)->with('sizes')->whereHas('sizes', function ($query) use ($request) {
-                    $query->whereIn('Size', $request->checkSize);
-                })->get();
-            } elseif ($request->search) {
-                $filters = Product::where('status', 1)->where('en_Product_Name', 'LIKE', "%{$request->search}%")->get();
-            } elseif ($request->min && $request->max) {
-                $filters = Product::where('status', 1)->whereBetween('Discount_Price', [$request->min, $request->max])->get();
-            } else {
-                $filters = Product::where('status', 1)->get();
-            }
-        }
-        return view('front.pages.product.filter_product', compact('filters'));
-    }
-
-    public function productSortingLeftSide(Request $request)
-    {
-        if ($request->ajax()) {
-            $value = $request->filter;
-            if ($value == 'Categories') {
-                $filters = Product::where('Category_Id', '!=', null)->get();
-                if ($filters) {
-                    return view('front.pages.product.filter_product', compact('filters'));
-                }
-            } elseif ($value == 'Brands') {
-                $filters = Product::where('Brand_Id', '!=', null)->get();
-                if ($filters) {
-                    return view('front.pages.product.filter_product', compact('filters'));
-                }
-            } elseif ($value == 'Products') {
-                $filters = Product::get();
-                if ($filters) {
-                    return view('front.pages.product.filter_leftsidebar', compact('filters'));
-                }
-            }
-        }
-        return 'something wrong';
-    }
-
-    public function  productFilteringLeftSide(Request $request)
-    {
-        if ($request->ajax()) {
-            if ($request->checkCat) {
-                $filters = Product::where('status', 1)->with('category')->whereHas('category', function ($query) use ($request) {
-                    $query->whereIn('en_Category_Name', $request->checkCat);
-                })->get();
-            } elseif ($request->checkBrand) {
-                $filters = Product::where('status', 1)->with('brand')->whereHas('brand', function ($query) use ($request) {
-                    $query->whereIn('en_BrandName', $request->checkBrand);
-                })->get();
-            } elseif ($request->checkColor) {
-                $filters = Product::where('status', 1)->with('colors')->whereHas('colors', function ($query) use ($request) {
-                    $query->whereIn('Name', $request->checkColor);
-                })->get();
-            } elseif ($request->checkSize) {
-                $filters = Product::where('status', 1)->with('sizes')->whereHas('sizes', function ($query) use ($request) {
-                    $query->whereIn('Size', $request->checkSize);
-                })->get();
-            } elseif ($request->search) {
-                $filters = Product::where('status', 1)->where('en_Product_Name', 'LIKE', "%{$request->search}%")->get();
-            } elseif ($request->min && $request->max) {
-                $filters = Product::where('status', 1)->whereBetween('Discount_Price', [$request->min, $request->max])->get();
-            } else {
-                $filters = Product::where('status', 1)->get();
-            }
-        }
-        return view('front.pages.product.filter_leftsidebar', compact('filters'));
+        return $this->catalogPage(Product::query(), 'front.pages.product.left_sidebar');
     }
 
     public function CategoryWiseProduct($id)
     {
-        $data['category_m'] = Category::whereId($id)->firstOrFail();
-        $data['tags'] = ProductTag::with('product')->latest()->get();
-        $data['colors'] = Color::with('products')->latest()->get();
-        $data['sizes'] = Size::with('products')->latest()->get();
-        $data['category'] = Category::with('products')->where('en_Description', null)->orWhere('Category_Icon', null)->get();
-        $data['brands'] = Brand::with('products')->get();
-        $products = Product::with('brand', 'category', 'colors', 'sizes', 'product_tags')->where('status', 1)->where('Category_Id', $id)->latest()->paginate(9);
-        $data['products'] = $products;
-        $seo = SeoSetting::where('slug', 'all-products')->first();
-        $data['title'] = $seo->title;
-        $data['description'] = $seo->description;
-        $data['keywords'] = $seo->keywords;
-        if ($products) {
-            return view('front.pages.product.category_wise_product', $data);
-        }
-        return view('front.pages.product.empty-product', $data);
+        $category = Category::findOrFail($id);
+        return $this->catalogPage(Product::where('Category_Id', $id), 'front.pages.product.category_wise_product', ['category_m' => $category]);
     }
 
     public function CategoryWiseProductLeft($id)
     {
-        $data['category_m'] = Category::whereId($id)->first();
-        $data['tags'] = ProductTag::with('product')->latest()->get();
-        $data['colors'] = Color::with('products')->latest()->get();
-        $data['sizes'] = Size::with('products')->latest()->get();
-        $data['category'] = Category::with('products')->where('en_Description', null)->orWhere('Category_Icon', null)->get();
-        $data['brands'] = Brand::with('products')->get();
-        $products = Product::with('brand', 'category', 'colors', 'sizes', 'product_tags')->where('status', 1)->where('Category_Id', $id)->latest()->paginate(9);
-        $data['products'] = $products;
-        $seo = SeoSetting::where('slug', 'all-products')->first();
-        $data['title'] = $seo->title;
-        $data['description'] = $seo->description;
-        $data['keywords'] = $seo->keywords;
-        if ($products) {
-            return view('front.pages.product.category_wise_product_left', $data);
-        }
-        return view('front.pages.product.empty-product', $data);
+        $category = Category::findOrFail($id);
+        return $this->catalogPage(Product::where('Category_Id', $id), 'front.pages.product.category_wise_product_left', ['category_m' => $category]);
     }
+
     public function BrandWiseProduct($id)
     {
-        $data['category_m'] = Brand::whereId($id)->first();
-        $data['tags'] = ProductTag::with('product')->latest()->get();
-        $data['colors'] = Color::with('products')->latest()->get();
-        $data['sizes'] = Size::with('products')->latest()->get();
-        $data['category'] = Category::with('products')->where('en_Description', null)->orWhere('Category_Icon', null)->get();
-        $data['brands'] = Brand::with('products')->get();
-        $products = Product::with('brand', 'category', 'colors', 'sizes', 'product_tags')->where('status', 1)->where('Brand_Id', $id)->latest()->paginate(9);
-        $data['products'] = $products;
-        $seo = SeoSetting::where('slug', 'all-products')->first();
-        $data['title'] = $seo->title;
-        $data['description'] = $seo->description;
-        $data['keywords'] = $seo->keywords;
-        if ($products) {
-            return view('front.pages.product.brand_wise_product', $data);
-        }
-        return view('front.pages.product.empty-product', $data);
+        $brand = Brand::findOrFail($id);
+        return $this->catalogPage(Product::where('Brand_Id', $id), 'front.pages.product.brand_wise_product', ['category_m' => $brand]);
     }
+
     public function BrandWiseProductLeft($id)
     {
-        $data['category_m'] = Brand::whereId($id)->first();
-        $data['tags'] = ProductTag::with('product')->latest()->get();
-        $data['colors'] = Color::with('products')->latest()->get();
-        $data['sizes'] = Size::with('products')->latest()->get();
-        $data['category'] = Category::with('products')->where('en_Description', null)->orWhere('Category_Icon', null)->get();
-        $data['brands'] = Brand::with('products')->get();
-        $products = Product::with('brand', 'category', 'colors', 'sizes', 'product_tags')->where('status', 1)->where('Brand_Id', $id)->latest()->paginate(9);
-        $data['products'] = $products;
-        $seo = SeoSetting::where('slug', 'all-products')->first();
-        $data['title'] = $seo->title;
-        $data['description'] = $seo->description;
-        $data['keywords'] = $seo->keywords;
-        if ($products) {
-            return view('front.pages.product.brand_wise_product_left', $data);
-        }
-        return view('front.pages.product.empty-product', $data);
+        $brand = Brand::findOrFail($id);
+        return $this->catalogPage(Product::where('Brand_Id', $id), 'front.pages.product.brand_wise_product_left', ['category_m' => $brand]);
+    }
+
+    /** Tri AJAX : renvoie le fragment HTML de la grille. */
+    public function productSorting(Request $request)
+    {
+        return $this->catalogFragment($request, 'front.pages.product.filter_product');
+    }
+
+    /** Filtrage AJAX : renvoie le fragment HTML de la grille. */
+    public function productFiltering(Request $request)
+    {
+        return $this->catalogFragment($request, 'front.pages.product.filter_product');
+    }
+
+    public function productSortingLeftSide(Request $request)
+    {
+        return $this->catalogFragment($request, 'front.pages.product.filter_leftsidebar');
+    }
+
+    public function productFilteringLeftSide(Request $request)
+    {
+        return $this->catalogFragment($request, 'front.pages.product.filter_leftsidebar');
     }
 
     public function CategorySearchProduct(Request $request)
     {
-        $cat = $request->category;
-        $search = $request->search;
-        $tags = ProductTag::with('product')->latest()->get();
-        $colors = Color::with('products')->latest()->get();
-        $sizes = Size::with('products')->latest()->get();
-        $category = Category::with('products')->where('en_Description', null)->orWhere('Category_Icon', null)->get();
-        $brands = Brand::with('products')->get();
-        $products = Product::query();
-        $products = $products->with('brand', 'category', 'colors', 'sizes', 'product_tags')->where('status', 1);
-
-        $products = $products->where(function($q) use ($search){
+        $search = trim((string) $request->search);
+        $query = Product::where(function ($q) use ($search) {
             $q->where('en_Product_Name', 'LIKE', "%{$search}%")
-            ->orWhere('fr_Product_Name', 'LIKE', "%{$search}%");
+                ->orWhere('fr_Product_Name', 'LIKE', "%{$search}%");
         });
-        if ($cat) {
-            $products = $products->where('Category_Id', $cat);
+        if ($request->category) {
+            $query->where('Category_Id', $request->category);
         }
-        $products = $products->latest()->paginate(9);
-        if (count($products) > 0) {
-            return view('front.pages.product.search-result', compact('products', 'category', 'colors', 'sizes', 'brands'));
+
+        $products = $this->applyListing($query, $request)->paginate(self::PER_PAGE)->withQueryString();
+        if ($products->isEmpty()) {
+            return view('front.pages.product.empty-product', [
+                'title' => __('Aucun résultat'),
+                'description' => __('Aucun produit ne correspond à votre recherche.'),
+                'keywords' => '',
+                'search' => $search,
+            ]);
         }
-        return view('front.pages.product.empty-product');
+
+        return view('front.pages.product.search-result', $this->sidebarData() + [
+            'products' => $products,
+            'search' => $search,
+            'title' => __('Résultats pour') . ' « ' . $search . ' »',
+            'description' => __('Résultats de recherche pour') . ' « ' . $search . ' »',
+            'keywords' => $search,
+        ]);
+    }
+
+    /** Page catalogue complète (première page rendue côté serveur). */
+    private function catalogPage($query, string $view, array $extra = [])
+    {
+        $products = $this->applyListing($query, request())->paginate(self::PER_PAGE)->withQueryString();
+        $seo = SeoSetting::where('slug', 'all-products')->first();
+        $name = null;
+        if (isset($extra['category_m'])) {
+            $m = $extra['category_m'];
+            $name = $m instanceof Brand
+                ? langConverter($m->en_BrandName, $m->fr_BrandName)
+                : langConverter($m->en_Category_Name, $m->fr_Category_Name);
+        }
+
+        return view($view, $this->sidebarData() + $extra + [
+            'products' => $products,
+            'title' => $name ?: ($seo->title ?? __('Tous les produits')),
+            'description' => $name ? __('Découvrez notre sélection') . ' ' . $name . ' ' . __('chez Adjia Company.') : ($seo->description ?? ''),
+            'keywords' => $name ?: ($seo->keywords ?? ''),
+        ]);
+    }
+
+    /** Réponse AJAX : grille filtrée + pagination. */
+    private function catalogFragment(Request $request, string $view)
+    {
+        abort_unless($request->ajax(), 404);
+
+        $query = Product::query();
+        if ($request->category_id) {
+            $query->where('Category_Id', $request->category_id);
+        }
+        if ($request->brand_id) {
+            $query->where('Brand_Id', $request->brand_id);
+        }
+        if ($request->filled('search')) {
+            $s = trim($request->search);
+            $query->where(function ($q) use ($s) {
+                $q->where('en_Product_Name', 'LIKE', "%{$s}%")->orWhere('fr_Product_Name', 'LIKE', "%{$s}%");
+            });
+        }
+
+        $filters = $this->applyListing($query, $request)->paginate(self::PER_PAGE)->withQueryString();
+
+        return view($view, compact('filters'));
+    }
+
+    /** Filtres (marques, couleurs, tailles, prix) et tri communs. */
+    private function applyListing($query, Request $request)
+    {
+        $query->with('brand', 'category')->where('status', 1);
+
+        if ($ids = array_filter((array) $request->input('brands'))) {
+            $query->whereIn('Brand_Id', $ids);
+        }
+        if ($ids = array_filter((array) $request->input('colors'))) {
+            $query->whereHas('colors', fn ($q) => $q->whereIn('colors.id', $ids));
+        }
+        if ($ids = array_filter((array) $request->input('sizes'))) {
+            $query->whereHas('sizes', fn ($q) => $q->whereIn('sizes.id', $ids));
+        }
+
+        // Les prix saisis sont dans la devise affichée ; la base est en USD.
+        $rate = $this->currencyRate();
+        $effective = 'COALESCE(NULLIF(Discount_Price, 0), Price)';
+        if ($request->filled('min') && is_numeric($request->min)) {
+            $query->whereRaw("$effective >= ?", [$request->min / $rate]);
+        }
+        if ($request->filled('max') && is_numeric($request->max)) {
+            $query->whereRaw("$effective <= ?", [$request->max / $rate]);
+        }
+
+        switch ($request->input('sort')) {
+            case 'a-z':
+                return $query->orderBy('en_Product_Name');
+            case 'z-a':
+                return $query->orderByDesc('en_Product_Name');
+            case 'price-asc':
+                return $query->orderByRaw("$effective ASC");
+            case 'price-desc':
+                return $query->orderByRaw("$effective DESC");
+            default:
+                return $query->latest();
+        }
+    }
+
+    private function currencyRate(): float
+    {
+        $currency = session()->has('currency') ? Currency::where('currency', session('currency'))->first() : null;
+        return ($currency && $currency->convert_from_usd > 0) ? (float) $currency->convert_from_usd : 1.0;
+    }
+
+    /** Données du panneau de filtres (avec effectifs). */
+    private function sidebarData(): array
+    {
+        return [
+            'category' => Category::withCount('products')->where(fn ($q) => $q->whereNull('en_Description')->orWhereNull('Category_Icon'))->get(),
+            'colors' => Color::withCount('products')->get(),
+            'sizes' => Size::withCount('products')->get(),
+            'brands' => Brand::withCount('products')->get(),
+        ];
     }
 }
