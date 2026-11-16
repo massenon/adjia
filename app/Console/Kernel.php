@@ -18,6 +18,8 @@ class Kernel extends ConsoleKernel
         // Relances de paniers abandonnés (séquence 1 h / 24 h / 72 h) et demandes d'avis après livraison.
         $schedule->command('adjia:relance-paniers')->everyFifteenMinutes()->withoutOverlapping();
         $schedule->command('adjia:demandes-avis')->hourly()->withoutOverlapping();
+        // Devis envoyés dont la validité est dépassée : passage en « expiré ».
+        $schedule->command('facturation:expirer-devis')->dailyAt('01:00')->withoutOverlapping();
     }
 
     /**

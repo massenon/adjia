@@ -2,7 +2,9 @@
 
 namespace App\Exceptions;
 
+use App\Exceptions\Facturation\FacturationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -13,7 +15,7 @@ class Handler extends ExceptionHandler
      * @var array<int, class-string<Throwable>>
      */
     protected $dontReport = [
-        //
+        FacturationException::class,
     ];
 
     /**
@@ -36,6 +38,24 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+
+        // Lien client signé expiré, falsifié ou document introuvable : page française autonome (sans la coque du site).
+        $this->renderable(function (HttpExceptionInterface $e, $request) {
+            if (! $request->routeIs('facturation.public.*') || $request->expectsJson()) {
+                return null;
+            }
+
+            return response()->view('facturation.lien-invalide', ['introuvable' => $e->getStatusCode() === 404], $e->getStatusCode() === 404 ? 404 : 403, ['X-Robots-Tag' => 'noindex, nofollow']);
+        });
+
+        // Règle métier de la facturation refusée : message français affiché en toast, sans page d'erreur.
+        $this->renderable(function (FacturationException $e, $request) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $e->getMessage()], 422);
+            }
+
+            return redirect()->back(fallback: route('admin.facturation.dashboard'))->with('error', $e->getMessage())->withInput();
         });
     }
 }
