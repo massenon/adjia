@@ -26,8 +26,8 @@ class PdfRenderer
         );
     }
 
-    /** Moteur dompdf commun (aussi utilisé par les bons de commande fournisseur) : A4, DejaVu Sans, aucune ressource distante. */
-    public function depuisHtml(string $html, string $titre, string $auteur): string
+    /** Moteur dompdf commun (bons de commande fournisseur, reçus de caisse) : A4 par défaut, DejaVu Sans, aucune ressource distante. */
+    public function depuisHtml(string $html, string $titre, string $auteur, string $papier = 'A4'): string
     {
         $dossier = storage_path('app/dompdf');
         File::ensureDirectoryExists($dossier);
@@ -43,7 +43,7 @@ class PdfRenderer
         $options->set('pdfBackend', 'CPDF');
 
         $dompdf = new Dompdf($options);
-        $dompdf->setPaper('A4');
+        $dompdf->setPaper($papier);
         $dompdf->loadHtml($html, 'UTF-8');
         $dompdf->render();
         $dompdf->addInfo('Title', $titre);

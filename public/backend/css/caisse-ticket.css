@@ -1,0 +1,38 @@
+/* Ticket de caisse thermique 80 mm / 58 mm. Noir et blanc, police à chasse fixe, largeur utile 72 mm / 48 mm.
+   Partagé par la page serveur (resources/views/caisse/ticket.blade.php) et par le ticket provisoire hors ligne (js/caisse/ticket.js). */
+.tk-page { margin: 0; background: #fff; color: #000; }
+.tk { box-sizing: border-box; width: 72mm; margin: 0 auto; padding: 2mm 0 6mm; background: #fff; color: #000;
+      font: 400 11px/1.35 "Courier New", Courier, ui-monospace, monospace; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.tk--58 { width: 48mm; font-size: 10px; }
+.tk * { box-sizing: border-box; }
+.tk-c { text-align: center; }
+.tk-logo { display: block; max-width: 44mm; max-height: 18mm; margin: 0 auto 2mm; filter: grayscale(1) contrast(1000%); }
+.tk-nom { font-weight: 700; font-size: 1.25em; text-transform: uppercase; }
+.tk-sep { margin: 1.5mm 0; border: 0; border-top: 1px dashed #000; }
+.tk-mention { margin: 1.5mm 0; padding: 1mm; border: 1px solid #000; text-align: center; font-weight: 700; text-transform: uppercase; font-size: .9em; }
+.tk-duplicata { margin: 1.5mm 0; padding: 1mm; background: #000; color: #fff; text-align: center; font-weight: 700; letter-spacing: .2em; }
+.tk-prov { margin: 1.5mm 0; padding: 1mm; border: 2px solid #000; text-align: center; font-weight: 700; }
+.tk-row { display: flex; justify-content: space-between; gap: 2mm; }
+.tk-row > span:last-child { text-align: right; white-space: nowrap; }
+.tk-ligne { margin: 1mm 0; }
+.tk-ligne .tk-des { overflow-wrap: anywhere; }
+.tk-ligne .tk-det { display: flex; justify-content: space-between; gap: 2mm; padding-left: 2mm; }
+.tk-total { font-weight: 700; font-size: 1.3em; margin: 1mm 0; }
+.tk-qr { margin: 2mm auto 0; text-align: center; }
+.tk-qr svg, .tk-qr img { width: 28mm; height: 28mm; }
+.tk-pied { margin-top: 2mm; text-align: center; overflow-wrap: anywhere; }
+.tk-pre { white-space: pre-line; }
+
+/* Aperçu à l'écran (hors impression) */
+@media screen {
+    .tk-page { background: #eceef2; padding: 16px 8px; }
+    .tk { box-shadow: 0 2px 12px rgba(0, 0, 0, .18); padding: 5mm 4mm 8mm; width: calc(72mm + 8mm); }
+    .tk--58 { width: calc(48mm + 8mm); }
+    .tk-actions { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; font-family: system-ui, sans-serif; }
+    .tk-actions a, .tk-actions button { min-height: 44px; padding: 8px 18px; border: 1px solid #2F3BA2; border-radius: 999px; background: #2F3BA2; color: #fff; font: 600 15px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .tk-actions a { background: #fff; color: #2F3BA2; }
+}
+@media print {
+    .tk-actions { display: none !important; }
+    .tk-page { background: #fff; padding: 0; }
+}

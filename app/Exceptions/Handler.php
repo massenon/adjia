@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use App\Exceptions\Caisse\CaisseException;
 use App\Exceptions\Facturation\FacturationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -16,6 +17,7 @@ class Handler extends ExceptionHandler
      */
     protected $dontReport = [
         FacturationException::class,
+        CaisseException::class,
     ];
 
     /**
@@ -56,6 +58,15 @@ class Handler extends ExceptionHandler
             }
 
             return redirect()->back(fallback: route('admin.facturation.dashboard'))->with('error', $e->getMessage())->withInput();
+        });
+
+        // Règle métier de la caisse refusée : message français en JSON (écran de caisse) ou en toast.
+        $this->renderable(function (CaisseException $e, $request) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $e->getMessage()], 422);
+            }
+
+            return redirect()->back(fallback: route('admin.caisse.dashboard'))->with('error', $e->getMessage())->withInput();
         });
     }
 }

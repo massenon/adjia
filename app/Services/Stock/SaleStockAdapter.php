@@ -56,9 +56,49 @@ class SaleStockAdapter
         }
     }
 
+    /** Article suivi (lié au produit, « suivre les ventes », actif), ou null pour un produit fabriqué sur commande. */
+    public function articleSuiviPourProduit(?int $produitId): ?Article
+    {
+        return $produitId ? Article::where('produit_id', $produitId)->where('suivre_ventes', true)->where('actif', true)->first() : null;
+    }
+
+    /**
+     * Sortie de stock d'une vente de caisse depuis l'emplacement du point de vente. Un stock insuffisant ne bloque jamais
+     * une vente déjà encaissée : l'écart est journalisé et renvoyé pour être signalé. Idempotent par $cle.
+     *
+     * @return array{article_id: ?int, avertissement: ?array<string, mixed>}
+     */
+    public function sortirPourCaisse(?int $produitId, string $quantite, ?int $emplacementId, string $cle, string $reference, ?int $userId): array
+    {
+        $article = $this->articleSuiviPourProduit($produitId);
+        if ($article === null) {
+            return ['article_id' => null, 'avertissement' => null];
+        }
+        if (! $emplacementId) {
+            Log::warning('stock.caisse_sans_emplacement', ['article' => $article->reference]);
+
+            return ['article_id' => $article->id, 'avertissement' => ['type' => 'stock_non_decompte', 'article' => $article->nom, 'detail' => 'Point de vente sans emplacement de stock.']];
+        }
+        try {
+            $this->stock->sortie($article->id, $emplacementId, $quantite, Mouvement::SORTIE_VENTE, ['reference' => $reference, 'motif' => 'Vente en caisse', 'cle' => $cle, 'user_id' => $userId]);
+        } catch (StockInsuffisantException $e) {
+            Log::warning('stock.caisse_stock_insuffisant', ['article' => $article->reference, 'disponible' => $e->disponible, 'demande' => $e->demande]);
+
+            return ['article_id' => $article->id, 'avertissement' => ['type' => 'stock_insuffisant', 'article' => $article->nom, 'disponible' => $e->disponible, 'demande' => $e->demande]];
+        }
+
+        return ['article_id' => $article->id, 'avertissement' => null];
+    }
+
+    /** Remise en stock d'un article retourné en caisse. Idempotent par $cle. */
+    public function restituerPourCaisse(int $articleId, string $quantite, int $emplacementId, string $cle, string $reference, ?int $userId): void
+    {
+        $this->stock->entree($articleId, $emplacementId, $quantite, Mouvement::RETOUR, ['reference' => $reference, 'motif' => 'Retour en caisse', 'cle' => $cle, 'user_id' => $userId]);
+    }
+
     private function articleSuivi(OrderDetails $ligne): ?Article
     {
-        return $ligne->Product_Id ? Article::where('produit_id', $ligne->Product_Id)->where('suivre_ventes', true)->where('actif', true)->first() : null;
+        return $this->articleSuiviPourProduit($ligne->Product_Id ? (int) $ligne->Product_Id : null);
     }
 
     private function emplacement(): int

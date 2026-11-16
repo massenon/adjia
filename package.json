@@ -8,7 +8,8 @@
         "hot": "mix watch --hot",
         "prod": "npm run production",
         "production": "mix --production",
-        "build:front": "node tools/build-front.js"
+        "build:front": "node tools/build-front.js",
+        "test:caisse": "node --test tests/js/*.test.js"
     },
     "devDependencies": {
         "axios": "^0.21",

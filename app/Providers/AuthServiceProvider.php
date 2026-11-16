@@ -14,6 +14,8 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         \App\Models\Facturation\Document::class => \App\Policies\DocumentPolicy::class,
+        \App\Models\Caisse\Vente::class => \App\Policies\Caisse\VentePolicy::class,
+        \App\Models\Caisse\Session::class => \App\Policies\Caisse\SessionPolicy::class,
     ];
 
     /**

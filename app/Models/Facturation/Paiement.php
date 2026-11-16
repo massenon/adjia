@@ -11,6 +11,7 @@ class Paiement extends Model
     public const MODES = [
         'especes' => 'Espèces',
         'mobile_money' => 'Mobile Money',
+        'carte' => 'Carte bancaire / TPE',
         'virement' => 'Virement bancaire',
         'fedapay' => 'FedaPay',
         'kkiapay' => 'KKiaPay',
