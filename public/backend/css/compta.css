@@ -1,0 +1,112 @@
+/* Module Comptabilité : s'appuie sur les composants de adjia-admin.css (.adm-card, .adm-kpi, .adm-badge, .tf-btn, .tf-field). */
+
+.cpt-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.cpt-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--adm-line); border-radius: var(--adm-radius-pill); background: var(--adm-surface); color: var(--adm-text); font-weight: 600; text-decoration: none; }
+.cpt-nav a:hover { border-color: var(--adm-primary); color: var(--adm-primary); }
+.cpt-nav a[aria-current="page"] { background: var(--adm-primary); border-color: var(--adm-primary); color: #fff; }
+
+.cpt-mention { margin: 0 0 16px; padding: 10px 14px; border: 1px solid #B45309; border-left-width: 5px; border-radius: var(--adm-radius); background: #FEF3C7; color: #7C2D12; font-weight: 600; }
+
+.cpt-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; padding: 0; list-style: none; border-bottom: 1px solid var(--adm-line); }
+.cpt-tabs a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-bottom: 3px solid transparent; color: var(--adm-text-2); font-weight: 600; text-decoration: none; }
+.cpt-tabs a:hover { color: var(--adm-primary); }
+.cpt-tabs a[aria-current="page"] { color: var(--adm-primary); border-bottom-color: var(--adm-primary); }
+.cpt-count { display: inline-block; min-width: 24px; padding: 1px 8px; border-radius: var(--adm-radius-pill); background: var(--adm-bg); border: 1px solid var(--adm-line); color: var(--adm-text); font-size: 13px; text-align: center; }
+
+.cpt-filtres { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 16px; }
+.cpt-filtres .tf-field { margin: 0; min-width: 150px; }
+.cpt-filtres .tf-field.grow { flex: 1 1 240px; }
+
+.cpt-resume { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-bottom: 14px; color: var(--adm-text-2); }
+.cpt-resume strong { color: var(--adm-text); }
+
+.cpt-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cpt-table th a { color: inherit; text-decoration: none; }
+.cpt-table td, .cpt-table th { vertical-align: middle; }
+.cpt-table tr.cpt-titre td { background: var(--adm-primary-soft); font-weight: 700; }
+.cpt-table tr.cpt-total td { font-weight: 700; border-top: 2px solid var(--adm-text); background: var(--adm-bg); }
+.cpt-table tfoot td { font-weight: 700; border-top: 2px solid var(--adm-text); }
+.cpt-negatif { color: var(--adm-critical); }
+.cpt-code { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.cpt-inactif { color: var(--adm-text-2); text-decoration: line-through; }
+.cpt-arbre-niveau { display: inline-block; }
+
+.cpt-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cpt-actions form { margin: 0; }
+.tf-btn.btn-sm { min-height: 40px; padding: 6px 16px; font-size: 14px; }
+.tf-btn.btn-danger { background: var(--adm-critical); border-color: var(--adm-critical); }
+.tf-btn.btn-success { background: var(--adm-success); border-color: var(--adm-success); }
+
+/* Saisie d'écriture : lignes dynamiques et équilibre en direct */
+.cpt-ligne-tete, .cpt-ligne { display: grid; gap: 10px; grid-template-columns: minmax(200px, 3fr) minmax(160px, 2fr) minmax(170px, 2fr) minmax(110px, 1.2fr) minmax(110px, 1.2fr) 44px; align-items: start; }
+.cpt-ligne-tete { padding: 0 0 8px; border-bottom: 1px solid var(--adm-line); color: var(--adm-text-2); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.cpt-ligne { padding: 10px 0; border-bottom: 1px solid var(--adm-line); }
+.cpt-ligne .tf-field { margin: 0; }
+.cpt-ligne input { width: 100%; }
+.cpt-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cpt-equilibre { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 16px; padding: 12px 16px; border: 2px solid var(--adm-line); border-radius: var(--adm-radius); background: var(--adm-surface); font-variant-numeric: tabular-nums; }
+.cpt-equilibre[data-etat="ok"] { border-color: var(--adm-success); background: var(--adm-success-soft); }
+.cpt-equilibre[data-etat="ko"] { border-color: var(--adm-critical); background: var(--adm-critical-soft); }
+.cpt-equilibre strong { font-size: 18px; }
+.cpt-bar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-top: 20px; padding: 12px 16px; border: 1px solid var(--adm-line); border-radius: var(--adm-radius); background: var(--adm-surface); box-shadow: var(--adm-shadow-lg); }
+
+.cpt-kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.cpt-kv dt { color: var(--adm-text-2); font-weight: 600; }
+.cpt-kv dd { margin: 0; }
+
+.cpt-fiche { display: grid; gap: 20px; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); align-items: start; }
+.cpt-fiche > * { min-width: 0; }
+.cpt-journal { margin: 0; padding: 0; list-style: none; }
+.cpt-journal li { padding: 8px 0; border-bottom: 1px solid var(--adm-line); font-size: 14px; }
+.cpt-journal li:last-child { border-bottom: 0; }
+.cpt-journal time { display: block; color: var(--adm-text-2); font-size: 13px; }
+
+.cpt-modal-cols { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }
+.cpt-modal-cols > section { min-width: 0; }
+.cpt-modal-resume { padding: 16px; border-radius: var(--adm-radius); background: var(--adm-bg); border: 1px solid var(--adm-line); }
+
+.cpt-chart { position: relative; height: 300px; }
+.cpt-vide { padding: 28px 12px; text-align: center; color: var(--adm-text-2); }
+.cpt-controles { margin: 0; padding: 0; list-style: none; }
+.cpt-controles li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--adm-line); }
+.cpt-controles li:last-child { border-bottom: 0; }
+.cpt-controles .cpt-pastille { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; }
+.cpt-pastille--ok { background: var(--adm-success); } .cpt-pastille--erreur { background: var(--adm-critical); } .cpt-pastille--avertissement { background: #B45309; } .cpt-pastille--info { background: var(--adm-info); }
+
+.cpt-rapports { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.cpt-rapports a.adm-card { text-decoration: none; color: inherit; display: block; }
+.cpt-rapports a.adm-card:hover { border-color: var(--adm-primary); }
+
+.cpt-selection { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 12px; padding: 10px 14px; border: 1px solid var(--adm-line); border-radius: var(--adm-radius); background: var(--adm-surface); box-shadow: var(--adm-shadow-lg); font-variant-numeric: tabular-nums; }
+.cpt-selection[data-etat="ok"] { border-color: var(--adm-success); }
+
+@media (max-width: 991.98px) {
+  .cpt-fiche { grid-template-columns: minmax(0, 1fr); }
+  .cpt-modal-cols { grid-template-columns: 1fr; }
+  .cpt-ligne-tete { display: none; }
+  .cpt-ligne { grid-template-columns: 1fr 1fr; padding: 16px 0; }
+  .cpt-ligne .cpt-col-compte, .cpt-ligne .cpt-col-libelle, .cpt-ligne .cpt-col-tiers { grid-column: span 2; }
+  .cpt-ligne .cpt-col-tiers[hidden] { display: none !important; }
+  .cpt-ligne .cpt-lbl { position: static; width: auto; height: auto; overflow: visible; clip: auto; display: block; margin-bottom: 4px; font-weight: 600; font-size: 14px; }
+  .cpt-ligne .cpt-col-suppr { grid-column: span 2; }
+  .cpt-bar { position: static; }
+}
+@media (max-width: 575.98px) {
+  .cpt-kv { grid-template-columns: 1fr; }
+  .cpt-kv dt { margin-top: 6px; }
+  .cpt-actions .tf-btn { flex: 1 1 auto; }
+}
+@media print {
+  .adm-sidebar, .adm-topbar, .adm-footer, .cpt-nav, .cpt-actions, .cpt-bar, .breadcrumb__content, .adm-skip { display: none !important; }
+  .adm-main { margin: 0 !important; }
+  .adm-card, .bg-style { box-shadow: none !important; border: 0 !important; }
+}
+
+/* Les modales passent au-dessus du menu latéral (z-index 1100). */
+body.adm .modal { z-index: 1210; }
+body.adm .modal-backdrop { z-index: 1200; }
+
+/* L'attribut hidden doit l'emporter sur les styles des champs (colonne « tiers » des lignes de saisie, lignes filtrées). */
+.cpt-table tr[hidden] { display: none !important; }
+/* La colonne « tiers » garde sa place (grille alignée) mais reste invisible et inaccessible tant que le compte n'est pas un compte de tiers. */
+.cpt-ligne .cpt-col-tiers[hidden] { display: block !important; visibility: hidden; }

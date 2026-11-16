@@ -32,11 +32,17 @@
                     <label for="emplacement_id">Livrer à</label>
                     <select id="emplacement_id" name="emplacement_id">@foreach ($emplacements as $e)<option value="{{ $e->id }}" @selected((string) $v('emplacement_id') === (string) $e->id)>{{ $e->nom }}</option>@endforeach</select>
                 </div>
-                <div class="tf-field mb-0">
+                <div class="tf-field">
                     <label for="date_livraison_prevue">Livraison souhaitée le</label>
                     <input id="date_livraison_prevue" type="date" name="date_livraison_prevue" value="{{ $livraison }}" @error('date_livraison_prevue') aria-invalid="true" aria-describedby="liv-e" @enderror>
                     @error('date_livraison_prevue')<span class="tf-error" id="liv-e">{{ $message }}</span>@enderror
                     <span class="tf-hint">Un bon dont cette date est dépassée sans réception complète est signalé « en retard ».</span>
+                </div>
+                <div class="tf-field mb-0">
+                    <label for="tva_taux">TVA sur achats (%)</label>
+                    <input id="tva_taux" type="text" inputmode="decimal" name="tva_taux" value="{{ old('tva_taux', $b->tva_taux) }}" @error('tva_taux') aria-invalid="true" aria-describedby="tva-e" @enderror>
+                    @error('tva_taux')<span class="tf-error" id="tva-e">{{ $message }}</span>@enderror
+                    <span class="tf-hint">Facultatif, pour la comptabilité : à renseigner seulement si le fournisseur facture la TVA (les prix du bon sont alors hors taxes). Vide : pas de TVA récupérable.</span>
                 </div>
             </section>
             <section class="adm-card" aria-labelledby="cond-titre">

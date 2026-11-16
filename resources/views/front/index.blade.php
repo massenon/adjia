@@ -46,10 +46,6 @@
         ];
         // Réalisations : images extraites des vidéos de l'atelier (vraies fabrications ADJIA)
         $realisations = collect(['02', '03', '05', '07', '08', '11', '12', '13'])->map(fn ($k) => config('atelier.videos.' . $k))->filter();
-        $lookbook = [
-            ['sac1', [[0, 33, 60, 'dropend'], [1, 46, 82, 'dropstart']]],
-            ['sac2', [[2, 30, 55, 'dropend'], [3, 37, 84, 'dropstart']]],
-        ];
     @endphp
 
     <h1 class="visually-hidden">{{ $allsettings['app_title'] }} — {{ __('Décoration 3D personnalisée, impression, découpe laser et gravure') }}</h1>
@@ -180,49 +176,43 @@
         </div>
     </section>
 
-    {{-- Lookbook : réalisations de l'atelier, pastilles vers de vrais produits --}}
-    <div class="themesFlat adjia-wrap adjia-lookbook">
-        <div dir="ltr" class="swiper tf-swiper" data-preview="2" data-tablet="1" data-mobile-sm="1" data-mobile="1"
-            data-space="0" data-pagination="1" data-pagination-sm="1" data-pagination-md="2" data-pagination-lg="2">
-            <div class="swiper-wrapper">
-                @foreach ($lookbook as [$lookKey, $pins])
-                    <div class="swiper-slide">
-                        <div class="banner-lookbook wrap-lookbook_hover">
-                            <x-front.img class="img-banner" :path="$ph[$lookKey]['path']" :alt="$ph[$lookKey]['alt']" width="960" height="1280" sizes="(min-width: 768px) 50vw, 100vw" :widths="[640, 960]" />
-                            @foreach ($pins as [$pi, $top, $left, $drop])
-                                @php $lp = $signProducts->get($pi); @endphp
-                                @if ($lp)
-                                    @php $lpName = langConverter($lp->en_Product_Name, $lp->fr_Product_Name); @endphp
-                                    <div class="lookbook-item" style="top: {{ $top }}%; left: {{ $left }}%">
-                                        <div class="dropdown dropup-center dropdown-custom {{ $drop }}">
-                                            <button type="button" class="tf-pin-btn bundle-pin-item" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ __('Voir :name', ['name' => $lpName]) }}" title="{{ $lpName }}"><span></span></button>
-                                            <div class="dropdown-menu">
-                                                <div class="lookbook-product">
-                                                    <a href="{{ route('single.product', $lp->en_Product_Slug) }}" class="image" title="{{ $lpName }}">
-                                                        <x-front.img :path="ProductImage() . $lp->Primary_Image" :alt="$lpName" width="88" height="88" sizes="88px" :widths="[160]" />
-                                                    </a>
-                                                    <div class="content">
-                                                        <a href="{{ route('single.product', $lp->en_Product_Slug) }}" class="name-prd link fw-medium lh-24 text-line-clamp-2">{{ $lpName }}</a>
-                                                        <div class="price-wrap">
-                                                            <span class="price-new text-primary fw-semibold">{{ currencyConverter($lp->Discount_Price ?: $lp->Price) }}</span>
-                                                            @if ($lp->Discount_Price && $lp->Discount_Price < $lp->Price)
-                                                                <span class="price-old text-caption-01 cl-text-3">{{ currencyConverter($lp->Price) }}</span>
-                                                            @endif
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+    {{-- Créations phares : modèle « Plan Care » de home-garden.html (en-tête sect-heading type-2 centré + 2 cartes produit) --}}
+    @php $phares = $signProducts->reject(fn ($x) => isset($bp) && $bp && $x->id === $bp->id)->take(2)->values(); @endphp
+    @if ($phares->count())
+        <section aria-labelledby="phares-title">
+            <div class="container">
+                <div class="sect-heading type-2 text-center wow fadeInUp">
+                    <h2 class="s-title" id="phares-title">{{ __('Nos enseignes, fabriquées pour vous') }}</h2>
+                    <p class="s-desc text-body-1 cl-text-2">{{ __('Des créations pensées pour rendre votre commerce visible, de jour comme de nuit.') }}</p>
+                </div>
+                <div class="row gap-x-40">
+                    @foreach ($phares as $ph2)
+                        @php
+                            $phName = langConverter($ph2->en_Product_Name, $ph2->fr_Product_Name);
+                            $phUrl = route('single.product', $ph2->en_Product_Slug);
+                            $phPrice = $ph2->Discount_Price ?: $ph2->Price;
+                        @endphp
+                        <div class="col-lg-6">
+                            <div class="plan-care-item hover-img4 ips-{{ $loop->iteration }}">
+                                <a href="{{ $phUrl }}" class="img-style4" title="{{ $phName }}">
+                                    <x-front.img :path="ProductImage() . $ph2->Primary_Image" :alt="$phName" width="400" height="400" sizes="(min-width: 992px) 200px, 40vw" :widths="[320, 480]" />
+                                </a>
+                                <div class="content">
+                                    <div>
+                                        <h3 class="title h5 mb-8"><a href="{{ $phUrl }}" class="link text-line-clamp-2">{{ $phName }}</a></h3>
+                                        <p class="text-body-1 cl-text-2 text-line-clamp-3">{{ \Illuminate\Support\Str::limit(strip_tags((string) langConverter($ph2->en_About, $ph2->fr_About)), 140) }}</p>
                                     </div>
-                                @endif
-                            @endforeach
+                                    <button type="button" class="tf-btn animate-btn small-2 js-add-to-cart" data-id="{{ $ph2->id }}" data-redirect="{{ route('checkout') }}">
+                                        <span class="text-caption-01">{{ __('Commander') }} — @if ($ph2->price_from){{ __('dès') }} @endif{{ currencyConverter($phPrice) }}</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
             </div>
-            <div class="sw-line-default style-2 tf-sw-pagination"></div>
-        </div>
-    </div>
+        </section>
+    @endif
 
     {{-- Vidéo de l'atelier --}}
     <section class="flat-spacing" aria-labelledby="atelier-title">

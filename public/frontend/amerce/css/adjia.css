@@ -67,7 +67,6 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 .adjia-hero-slide .bn-image img { min-height: 480px; max-height: 760px; object-position: center 30%; }
 .adjia-hero-slide .bn-content { z-index: 1; }
 .adjia-hero-slide .desc { max-width: 520px; }
-.adjia-lookbook .banner-lookbook .img-banner { aspect-ratio: 3 / 4; max-height: 760px; }
 .lookbook-item button.tf-pin-btn { border: 0; padding: 0; background: none; }
 .adjia-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px 20px; grid-template-columns: 1fr; }
 .adjia-step { position: relative; display: flex; gap: 16px; align-items: flex-start; padding: 24px 20px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; height: 100%; }
@@ -118,10 +117,7 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 @media (min-width: 1600px) { :root { --adjia-gutter: 6rem; } }
 #main-content { padding-inline: var(--adjia-gutter); max-width: 1760px; margin-inline: auto; box-sizing: border-box; }
 .adjia-wrap { width: 100%; max-width: 1400px; margin-inline: auto; box-sizing: border-box; }
-.adjia-hero .banner-image-text .bn-image, .adjia-lookbook .banner-lookbook .img-banner { border-radius: 14px; }
-.adjia-hero .swiper, .adjia-lookbook .swiper { border-radius: 14px; }
 .adjia-hero.themesFlat { margin-top: 16px; }
-.adjia-lookbook.themesFlat { margin-block: 32px; }
 /* FAQ : accordéon en cartes, icône plus / moins, focus visible */
 .faq-accessible .accordion-faq { border: 1px solid var(--line); border-radius: 12px; background: #fff; margin-bottom: 12px; padding: 0 20px; }
 .faq-accessible .accordion-title { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; background: none; border: 0; text-align: left; font-weight: 500; cursor: pointer; }

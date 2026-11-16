@@ -29,6 +29,7 @@ class AdminSmokeTest extends CrmTestCase
             'admin.crm.opportunites.index',
             'admin.crm.relances.index',
             'admin.facturation.dashboard',
+            'admin.compta.dashboard',
             'admin.general.settings',
             'admin.blog',
             'admin.pages',
@@ -39,7 +40,7 @@ class AdminSmokeTest extends CrmTestCase
     {
         $this->superAdmin();
         $this->actingAs($this->adminAvec([
-            'crm-list', 'crm-dashboard', 'facturation-dashboard', 'crm-client-list', 'crm-opportunite-list', 'crm-relance-list',
+            'crm-list', 'crm-dashboard', 'facturation-dashboard', 'compta-voir', 'crm-client-list', 'crm-opportunite-list', 'crm-relance-list',
             'product-list', 'category-list', 'brand-list', 'coupon-list', 'cms-list', 'blog-list', 'menu-list',
         ]));
 

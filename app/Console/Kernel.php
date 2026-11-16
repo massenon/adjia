@@ -22,6 +22,10 @@ class Kernel extends ConsoleKernel
         $schedule->command('facturation:expirer-devis')->dailyAt('01:00')->withoutOverlapping();
         // Alertes de stock bas, prix fournisseur expirés et bons de commande en retard (une fois par jour et par alerte).
         $schedule->command('stock:alertes')->dailyAt('07:30')->withoutOverlapping();
+        // Comptabilité : rattrape les documents non encore comptabilisés et retente les écritures en brouillon (idempotent, sans doublon).
+        $schedule->command('compta:generer')->dailyAt('02:30')->withoutOverlapping();
+        // Assistant de chat : purge des conversations anciennes (durée de conservation réglable, 90 jours par défaut).
+        $schedule->command('chat:purger')->dailyAt('03:15')->withoutOverlapping();
     }
 
     /**

@@ -1,0 +1,22 @@
+/* Administration de l'assistant de chat (design Amerce : voir adjia-admin.css pour les variables --adm-*). */
+.chat-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; padding: 0; }
+.chat-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--adm-line, #E9E9E9); border-radius: 999px; background: #fff; color: var(--adm-text, #101010); font-weight: 600; text-decoration: none; }
+.chat-nav a:hover { background: var(--adm-primary-soft, #EEF0FB); }
+.chat-nav a.active { background: var(--adm-primary, #2F3BA2); border-color: var(--adm-primary, #2F3BA2); color: #fff; }
+.chat-nav a:focus-visible { outline: 3px solid var(--adm-primary, #2F3BA2); outline-offset: 2px; }
+.chat-transcript { display: flex; flex-direction: column; gap: 10px; max-height: 65vh; overflow-y: auto; padding: 4px; }
+.chat-bulle { max-width: 85%; padding: 10px 14px; border-radius: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+.chat-bulle small { display: block; margin-top: 4px; color: var(--adm-text-2, #5B6066); }
+.chat-bulle.user { align-self: flex-end; background: var(--adm-primary, #2F3BA2); color: #fff; }
+.chat-bulle.user small { color: #DDE0F7; }
+.chat-bulle.assistant { align-self: flex-start; background: #F4F4F6; }
+.chat-apercu { padding: 12px; border: 1px dashed var(--adm-line, #E9E9E9); border-radius: 10px; background: #FAFAFB; min-height: 60px; white-space: pre-line; }
+.chat-score { display: inline-block; min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+.chat-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.chat-graphique { position: relative; height: 280px; }
+.chat-action-ligne { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr; gap: 6px; margin-bottom: 6px; }
+.chat-action-ligne .service { grid-column: 1 / -1; }
+@media (max-width: 575px) { .chat-action-ligne { grid-template-columns: 1fr; } }
+/* Les modales passent au-dessus de la barre latérale (z-index 1100 dans adjia-admin.css). */
+body.adm .modal { z-index: 1200; }
+body.adm .modal-backdrop { z-index: 1190; }

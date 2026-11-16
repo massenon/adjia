@@ -18,6 +18,7 @@ class BonCommandeRequest extends FormRequest
             'fournisseur_id' => ['required', 'integer', 'exists:stock_fournisseurs,id'],
             'emplacement_id' => ['nullable', 'integer', 'exists:stock_emplacements,id'],
             'date_livraison_prevue' => ['nullable', 'date'],
+            'tva_taux' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'conditions' => ['nullable', 'string', 'max:3000'],
             'notes' => ['nullable', 'string', 'max:3000'],
             'lignes' => ['required', 'array', 'min:1', 'max:100'],
@@ -44,7 +45,7 @@ class BonCommandeRequest extends FormRequest
 
     public function entete(): array
     {
-        return $this->safe()->only(['fournisseur_id', 'emplacement_id', 'date_livraison_prevue', 'conditions', 'notes']);
+        return $this->safe()->only(['fournisseur_id', 'emplacement_id', 'date_livraison_prevue', 'tva_taux', 'conditions', 'notes']);
     }
 
     /** @return array<int, array{article_id: int, quantite: string, prix_unitaire: int}> */

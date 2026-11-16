@@ -76,6 +76,18 @@ class Menu
                 ['label' => 'Réglages du stock', 'route' => 'admin.stock.reglages.edit', 'can' => ['stock-settings'], 'match' => ['admin.stock.reglages.*']],
             ]],
 
+            ['id' => 'comptabilite', 'label' => 'Comptabilité', 'icon' => 'fa-scale-balanced', 'items' => [
+                ['label' => 'Tableau de bord compta', 'route' => 'admin.compta.dashboard', 'can' => ['compta-voir'], 'match' => ['admin.compta.dashboard']],
+                ['label' => 'Écritures', 'route' => 'admin.compta.ecritures.index', 'can' => ['compta-voir'], 'match' => ['admin.compta.ecritures.*']],
+                ['label' => 'Dépenses', 'route' => 'admin.compta.depenses.index', 'can' => ['compta-voir'], 'match' => ['admin.compta.depenses.*', 'admin.compta.reglements.*']],
+                ['label' => 'Plan comptable', 'route' => 'admin.compta.plan.index', 'can' => ['compta-voir'], 'match' => ['admin.compta.plan.*']],
+                ['label' => 'Lettrage', 'route' => 'admin.compta.lettrage.index', 'can' => ['compta-voir'], 'match' => ['admin.compta.lettrage.*']],
+                ['label' => 'Rapprochement bancaire', 'route' => 'admin.compta.rapprochements.index', 'can' => ['compta-voir'], 'match' => ['admin.compta.rapprochements.*']],
+                ['label' => 'États et exports', 'route' => 'admin.compta.rapports.index', 'can' => ['compta-voir'], 'match' => ['admin.compta.rapports.*']],
+                ['label' => 'Exercices', 'route' => 'admin.compta.exercices.index', 'can' => ['compta-voir'], 'match' => ['admin.compta.exercices.*', 'admin.compta.periodes.*']],
+                ['label' => 'Paramètres compta', 'route' => 'admin.compta.parametres.edit', 'can' => ['compta-parametrer'], 'match' => ['admin.compta.parametres.*']],
+            ]],
+
             ['id' => 'crm', 'label' => 'CRM', 'icon' => 'fa-handshake', 'items' => [
                 ['label' => 'Tableau de bord CRM', 'route' => 'admin.crm.dashboard', 'can' => ['crm-dashboard'], 'match' => ['admin.crm.dashboard']],
                 ['label' => 'Clients', 'route' => 'admin.crm.clients.index', 'can' => ['crm-client-list'], 'match' => ['admin.crm.clients.*']],
@@ -90,6 +102,7 @@ class Menu
                 ['label' => 'Sitemap', 'route' => 'admin.sitemap_list', 'role' => 'Super Admin', 'match' => ['admin.sitemap_*']],
                 ['label' => 'Newsletter et abonnés', 'route' => 'admin.subscribe.index', 'can' => ['crm-list'], 'match' => ['admin.subscribe.*']],
                 ['label' => 'Emails et aperçu', 'route' => 'admin.emails.preview', 'can' => ['crm-list'], 'match' => ['admin.emails.*']],
+                ['label' => 'Assistant de chat', 'route' => 'admin.chat.conversations.index', 'can' => ['chat-list'], 'match' => ['admin.chat.*']],
                 ['label' => 'Demandes de devis', 'route' => 'admin.devis.index', 'can' => ['crm-list'], 'match' => ['admin.devis.*']],
                 ['label' => 'Messages de contact', 'route' => 'admin.contact.us.index', 'can' => ['crm-list'], 'match' => ['admin.contact.us.*', 'admin.user.reply']],
             ]],

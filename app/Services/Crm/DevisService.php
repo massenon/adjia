@@ -89,7 +89,8 @@ class DevisService
         return implode("\n", $lignes);
     }
 
-    private function client(string $nom, string $telephone, ?string $email): Client
+    /** Client existant (même e-mail ou même téléphone) ou nouveau prospect ; réutilisé par l'assistant de chat. */
+    public function client(string $nom, string $telephone, ?string $email): Client
     {
         $tel = PhoneNumber::normalize($telephone);
         $client = Client::where(function ($q) use ($email, $tel) {
