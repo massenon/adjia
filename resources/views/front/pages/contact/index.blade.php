@@ -1,6 +1,6 @@
 @extends('front.layouts.master')
-@section('title', __('Contact et demande de devis'))
-@section('description', __('Contactez Adjia Company pour un devis : impression grand format, découpe laser CO2, CNC, gravure et décoration 3D personnalisée. Réponse rapide par téléphone, WhatsApp ou e-mail.'))
+@section('title', seo_field('contact', 'title', __('Contact et demande de devis')))
+@section('description', seo_field('contact', 'description', __('Contactez Adjia Company pour un devis : impression grand format, découpe laser CO2, CNC, gravure et décoration 3D personnalisée. Réponse rapide par téléphone, WhatsApp ou e-mail.')))
 @section('keywords', $keywords ?? '')
 
 @php

@@ -1,6 +1,6 @@
 @extends('front.layouts.master')
-@section('title', __('Conditions générales de vente'))
-@section('description', __('Les règles qui encadrent vos commandes d’impression, de découpe et de personnalisation.'))
+@section('title', seo_field('terms-conditions', 'title', __('Conditions générales de vente')))
+@section('description', seo_field('terms-conditions', 'description', __('Les règles qui encadrent vos commandes d’impression, de découpe et de personnalisation.')))
 @section('keywords', $keywords ?? '')
 @php $crumbs = [[__('Accueil'), route('front')], [__('Service client'), route('faq')], [__('Conditions générales'), null]]; @endphp
 @section('json_ld')

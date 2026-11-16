@@ -1,6 +1,6 @@
 @extends('front.layouts.master')
-@section('title', __('Livraison et retours'))
-@section('description', __('Délais, modes de livraison et conditions de retour de vos commandes.'))
+@section('title', seo_field('shipping-return', 'title', __('Livraison et retours')))
+@section('description', seo_field('shipping-return', 'description', __('Délais, modes de livraison et conditions de retour de vos commandes.')))
 @section('keywords', $keywords ?? '')
 @php $crumbs = [[__('Accueil'), route('front')], [__('Service client'), route('faq')], [__('Livraison & retours'), null]]; @endphp
 @section('json_ld')

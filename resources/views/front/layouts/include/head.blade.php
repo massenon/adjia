@@ -1,8 +1,8 @@
 @php
-    $seoTitle = trim($__env->yieldContent('title')) ?: 'Accueil';
+    $seoTitle = html_entity_decode(trim($__env->yieldContent('title')), ENT_QUOTES) ?: 'Accueil';
     $seoSite = $allsettings['app_title'] ?? config('app.name');
     $seoFullTitle = $seoTitle . ' | ' . $seoSite;
-    $seoDesc = trim($__env->yieldContent('description')) ?: ($allsettings['meta_description'] ?? '');
+    $seoDesc = html_entity_decode(trim($__env->yieldContent('description')), ENT_QUOTES) ?: ($allsettings['meta_description'] ?? '');
     $seoImage = trim($__env->yieldContent('og_image')) ?: asset(IMG_LOGO_PATH . ($allsettings['main_logo'] ?? ''));
     $seoCanonical = trim($__env->yieldContent('canonical')) ?: url()->current();
 @endphp

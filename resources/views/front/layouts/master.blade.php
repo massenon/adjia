@@ -38,6 +38,7 @@
         data-wishlist-add="{{ route('wishlist.add') }}"
         data-compare-add="{{ route('compare.add') }}"
         data-subscribe="{{ route('admin.subscribe.store') }}"
+        data-track="{{ route('track.click') }}"
         data-login="{{ route('login') }}"
         data-checkout="{{ route('checkout') }}"></div>
 

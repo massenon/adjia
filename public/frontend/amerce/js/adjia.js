@@ -104,4 +104,30 @@
         v += $(this).hasClass("js-qty-plus") ? 1 : -1;
         $i.val(Math.max(1, v));
     });
+
+    /* ---------- Suivi des clics (WhatsApp, appel, e-mail, CTA) ---------- */
+    function trackType(a) {
+        var t = a.getAttribute("data-track");
+        if (t) { return t; }
+        var h = (a.getAttribute("href") || "").toLowerCase();
+        if (h.indexOf("wa.me") > -1 || h.indexOf("whatsapp.com") > -1) { return "whatsapp"; }
+        if (h.indexOf("tel:") === 0) { return "call"; }
+        if (h.indexOf("mailto:") === 0) { return "email"; }
+        return null;
+    }
+    document.addEventListener("click", function (e) {
+        var a = e.target.closest("a[href], [data-track]");
+        if (!a) { return; }
+        var type = trackType(a);
+        if (!type) { return; }
+        var fd = new FormData();
+        fd.append("_token", csrf);
+        fd.append("type", type);
+        fd.append("label", (a.getAttribute("data-track-label") || a.getAttribute("aria-label") || a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 150));
+        fd.append("target", (a.getAttribute("href") || "").slice(0, 500));
+        fd.append("page", location.pathname.slice(0, 255));
+        if (a.getAttribute("data-product-id")) { fd.append("product_id", a.getAttribute("data-product-id")); }
+        if (navigator.sendBeacon) { navigator.sendBeacon(url("track"), fd); }
+        else { $.ajax({ url: url("track"), method: "POST", data: fd, processData: false, contentType: false }); }
+    }, true);
 })(jQuery);

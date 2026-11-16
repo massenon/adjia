@@ -38,6 +38,7 @@ use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\EcommerceController;
 use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\ClickStatsController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SitemapController;
 
@@ -52,6 +53,7 @@ Route::group(['prefix' => 'subscribe'], function () {
 });
 
 Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'is_admin', 'en.locale'], 'as' => 'admin.'], function () {
+    Route::get('statistiques-clics', [ClickStatsController::class, 'index'])->name('click_stats');
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');

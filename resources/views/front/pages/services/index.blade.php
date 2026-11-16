@@ -1,6 +1,6 @@
 @extends('front.layouts.master')
-@section('title', __('Nos services : impression, découpe laser CO2, CNC et gravure'))
-@section('description', __('Impression grand format, 3D et UV, impression à la demande, découpe laser CO2, découpe CNC, gravure et marquage : découvrez les services d’Adjia Company et demandez votre devis.'))
+@section('title', seo_field('services', 'title', __('Nos services : impression, découpe laser CO2, CNC et gravure')))
+@section('description', seo_field('services', 'description', __('Impression grand format, 3D et UV, impression à la demande, découpe laser CO2, découpe CNC, gravure et marquage : découvrez les services d’Adjia Company et demandez votre devis.')))
 @section('keywords', __('impression grand format, impression UV, impression 3D, impression à la demande, découpe laser CO2, découpe CNC, gravure, marquage, personnalisation'))
 
 @php

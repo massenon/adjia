@@ -252,10 +252,11 @@ if (!function_exists('checkBoxValue')) {
 if (!function_exists('langConverter')) {
     function langConverter($en, $fr)
     {
-        if (app()->getLocale() == 'en') {
-            return $en;
+        // Site francophone : on privilégie le français, avec repli sur l'anglais si la colonne FR est vide.
+        if (app()->getLocale() === 'en') {
+            return $en ?: $fr;
         }
-        return $fr;
+        return trim((string) $fr) !== '' ? $fr : $en;
     }
 }
 
@@ -265,7 +266,7 @@ if (!function_exists('currency')) {
         if (session()->has('currency')) {
             return session()->get('currency');
         }
-        return 'USD';
+        return allsetting('default_currency') ?: 'XOF';
     }
 }
 
@@ -300,12 +301,14 @@ if (!function_exists('format_price')) {
     function format_price($convert_price)
     {
         $currency = Currency::where('currency', currency())->first();
-
+        $decimals = in_array($currency->currency, ['XOF', 'XAF'], true) ? 0 : 2;
+        if (is_numeric($convert_price)) {
+            $convert_price = number_format((float) $convert_price, $decimals, ',', "\u{202F}");
+        }
         if ($currency->position == 'before') {
             return currencySymbol()[currency()] . ' ' . $convert_price;
-        } else {
-            return $convert_price . ' ' . currencySymbol()[currency()];
         }
+        return $convert_price . ' ' . currencySymbol()[currency()];
     }
 }
 
@@ -819,5 +822,20 @@ if (!function_exists('validDigitalSend')) {
             array_push($order_types, $od->product->type);
         }
         return in_array(PRODUCT_DIGITAL, $order_types);
+    }
+}
+
+if (!function_exists('seo_field')) {
+    /**
+     * Méta SEO administrables : la valeur de la table seo_settings (slug) l'emporte, sinon le défaut fourni.
+     */
+    function seo_field(string $slug, string $field, ?string $default = ''): string
+    {
+        static $cache = [];
+        if (!array_key_exists($slug, $cache)) {
+            $cache[$slug] = \App\Models\SeoSetting::where('slug', $slug)->first();
+        }
+        $value = $cache[$slug]->{$field} ?? null;
+        return trim((string) $value) !== '' ? (string) $value : (string) $default;
     }
 }

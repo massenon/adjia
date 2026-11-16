@@ -1,6 +1,6 @@
 @extends('front.layouts.master')
-@section('title', __('Blog : conseils impression, découpe laser et gravure'))
-@section('description', __('Conseils, tendances et inspirations autour de l’impression grand format, de la découpe laser CO2, de la CNC, de la gravure et de la décoration 3D personnalisée.'))
+@section('title', seo_field('blog', 'title', __('Blog : conseils impression, découpe laser et gravure')))
+@section('description', seo_field('blog', 'description', __('Conseils, tendances et inspirations autour de l’impression grand format, de la découpe laser CO2, de la CNC, de la gravure et de la décoration 3D personnalisée.')))
 @section('keywords', $keywords ?? '')
 
 @php

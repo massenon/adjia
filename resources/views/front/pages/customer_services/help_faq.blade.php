@@ -1,6 +1,6 @@
 @extends('front.layouts.master')
-@section('title', __('Aide et questions fréquentes'))
-@section('description', __('Devis, formats de fichiers, délais de production, livraison et retours : toutes les réponses aux questions fréquentes sur nos services d’impression, de découpe laser et de gravure.'))
+@section('title', seo_field('faq', 'title', __('Aide et questions fréquentes')))
+@section('description', seo_field('faq', 'description', __('Devis, formats de fichiers, délais de production, livraison et retours : toutes les réponses aux questions fréquentes sur nos services d’impression, de découpe laser et de gravure.')))
 @section('keywords', $keywords ?? '')
 
 @php

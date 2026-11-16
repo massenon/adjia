@@ -252,6 +252,12 @@
                             <span>{{ __('Contact Us') }}</span>
                         </a>
                     </li>
+                    <li class="{{ isset($submenu) && $submenu == 'click_stats' ? 'mm-active' : '' }}">
+                        <a href="{{ route('admin.click_stats') }}">
+                            <i class="fa fa-circle"></i>
+                            <span>Statistiques de clics</span>
+                        </a>
+                    </li>
                     <li class="{{ isset($submenu) && $submenu == 'subscribers' ? 'mm-active' : '' }}">
                         <a href="{{ route('admin.subscribe.index') }}">
                             <i class="fa fa-circle"></i>

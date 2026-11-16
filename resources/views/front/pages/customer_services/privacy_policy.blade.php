@@ -1,6 +1,6 @@
 @extends('front.layouts.master')
-@section('title', __('Politique de confidentialité'))
-@section('description', __('Comment Adjia Company collecte, utilise et protège vos données personnelles.'))
+@section('title', seo_field('privacy-policy', 'title', __('Politique de confidentialité')))
+@section('description', seo_field('privacy-policy', 'description', __('Comment Adjia Company collecte, utilise et protège vos données personnelles.')))
 @section('keywords', $keywords ?? '')
 @php $crumbs = [[__('Accueil'), route('front')], [__('Service client'), route('faq')], [__('Politique de confidentialité'), null]]; @endphp
 @section('json_ld')

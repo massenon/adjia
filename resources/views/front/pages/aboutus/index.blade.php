@@ -1,6 +1,6 @@
 @extends('front.layouts.master')
-@section('title', __('À propos d’Adjia Company'))
-@section('description', __('Découvrez Adjia Company : impression grand format, 3D et UV, découpe laser CO2, CNC, gravure et marquage, décoration 3D personnalisée. Notre histoire, notre savoir-faire et nos engagements.'))
+@section('title', seo_field('about-us', 'title', __('À propos d’Adjia Company')))
+@section('description', seo_field('about-us', 'description', __('Découvrez Adjia Company : impression grand format, 3D et UV, découpe laser CO2, CNC, gravure et marquage, décoration 3D personnalisée. Notre histoire, notre savoir-faire et nos engagements.')))
 @section('keywords', $keywords ?? '')
 
 @php
