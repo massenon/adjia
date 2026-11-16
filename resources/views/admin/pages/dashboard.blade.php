@@ -1,545 +1,186 @@
 @extends('admin.master', ['menu' => 'dashboard'])
-@section('title', isset($title) ? $title : '')
+@section('title', $title)
+@php
+    use App\Support\Crm\Format;
+    $n = fn ($v) => number_format($v, 0, ',', ' ');
+    $periodes = [7 => '7 jours', 30 => '30 jours', 90 => '90 jours'];
+    $seoProblemes = collect($seoCouverture['pages'])->filter(fn ($p) => $p['problemes'])->count();
+    $prod = $seoCouverture['produits'];
+@endphp
 @section('content')
-    <div class="row">
-        <div class="col-md-12">
-            <div class="breadcrumb__content">
-                <div class="breadcrumb__content__left">
-                    <div class="breadcrumb__title">
-                        <h2>{{__('Dashboard')}}</h2>
-                    </div>
-                </div>
-                <div class="breadcrumb__content__right">
-                    <nav aria-label="breadcrumb">
-                        <ul class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">{{__('Home')}}</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">{{__('Dashboard')}}</li>
-                        </ul>
-                    </nav>
-                </div>
-            </div>
+    <div class="breadcrumb__content">
+        <div class="breadcrumb__content__left">
+            <div class="breadcrumb__title"><h2>{{ __('Dashboard') }}</h2></div>
         </div>
-    </div>
-    <div class="row">
-        <!-- Statistics -->
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Total Sale')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{$totalProductSale}}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-chart-bar fa-2x"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Today Order')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ $todayProductOrder }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-chart-bar fa-2x text-success"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{\Carbon\Carbon::now()->format('F').__(' Sale')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{$totalCurrentMonthProductSale}}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-chart-bar fa-2x text-info"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{ __('Yearly Sale') }}</h2>
-                    <div class="status__box__data">
-                        <h2>{{$totalLatYearProductSale}}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-chart-bar fa-2x text-warning"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Statistics -->
-
-        <!-- Orders -->
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Orders')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{$totalOrders}}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-shopping-cart fa-2x"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Pending Orders')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ $pendingOrders }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-shopping-cart fa-2x text-success"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__(' Delivered Orders')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{$deliveredOrders}}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-shopping-cart fa-2x text-info"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{ __('Returned Orders') }}</h2>
-                    <div class="status__box__data">
-                        <h2>{{$returnedOrders}}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-shopping-cart fa-2x text-warning"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Orders -->
-
-        <!-- Earnings -->
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Total Earning')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{__('$').$totalEarning}}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-money-bill-wave fa-2x"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Today Earning')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ __('$').$todayEarning }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-money-bill-wave fa-2x text-success"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{\Carbon\Carbon::now()->format('F').__(' Earning')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ __('$').$monthEarning }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-money-bill-wave fa-2x text-info"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{ __('Yearly Earning') }}</h2>
-                    <div class="status__box__data">
-                        <h2>{{__('$').$yearEarning}}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-shopping-cart fa-2x text-warning"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Earnings -->
-
-        <!-- Products -->
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Products')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ $totalProducts }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-check-circle fa-2x"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Customers')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ $totalUsers }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-check-circle fa-2x text-success"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Categories')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ $totalCategories }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-check-circle fa-2x text-info"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{ __('Brands') }}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ $totalBrands }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-check-circle fa-2x text-warning"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Products -->
-
-        <!-- Transactions -->
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Online Transactions')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ __('$').$totalOnlineTransaction }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-dollar-sign fa-2x"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Paypal Transactions')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{  __('$').$totalPaypalTransaction }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-dollar-sign fa-2x text-success"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Stripe Transactions')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ __('$').$totalStripeTransaction }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-dollar-sign fa-2x text-info"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{ __('Razorpay Transactions') }}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ __('$').$totalRazorpayTransaction }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-dollar-sign fa-2x text-warning"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Transactions -->
-
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Bank Transactions')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ __('$').$totalOnlineTransaction }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-dollar-sign fa-2x"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Reviews')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{  $getTotalReviews }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-comment-alt fa-2x text-success"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{__('Blogs')}}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ $getTotalBlogs }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-blog fa-2x text-info"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-md-6 col-sm-6">
-            <div class="status__box-3 bg-style">
-                <div class="item__left">
-                    <h2>{{ __('Subscribers') }}</h2>
-                    <div class="status__box__data">
-                        <h2>{{ $getTotalSubscribers }}</h2>
-                    </div>
-                </div>
-                <div class="item__right">
-                    <div class="status__box__img">
-                        <i class="fas fa-users fa-2x text-warning"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+        <form method="get" class="d-flex align-items-center gap-2">
+            <label for="periode" class="form-label mb-0">Période</label>
+            <select id="periode" name="periode" class="form-select" data-auto-submit>
+                @foreach ($periodes as $v => $l)
+                    <option value="{{ $v }}" {{ $days === $v ? 'selected' : '' }}>{{ $l }}</option>
+                @endforeach
+            </select>
+        </form>
     </div>
 
-    <div class="row">
-        <div class="col-md-6 mb-3">
-            <div class="card transactions-chart-card">
-                <div class="item-top card-header mb-30">
-                    <h2 class="card-title">{{ __('Transactions') }}</h2>
-                </div>
-                <div class="card-body">
-                    <div class="chart-container">
-                        <canvas id="earnSource"></canvas>
-                    </div>
-                </div>
+    <section aria-labelledby="kpis-titre">
+        <h2 id="kpis-titre" class="adm-sr-only">Indicateurs clés sur {{ $days }} jours</h2>
+        <div class="adm-kpis">
+            <div class="adm-card adm-kpi">
+                <span class="adm-kpi__label">Commandes</span>
+                <span class="adm-kpi__value">{{ $n($kpis['commandes']) }}</span>
+                <span class="adm-kpi__hint">{{ $n($kpis['commandes_en_attente']) }} en attente de traitement</span>
             </div>
-        </div>
-        <div class="col-md-6 mb-3">
-            <div class="card sales-ratio-chart-card">
-                <div class="item-top card-header mb-30">
-                    <h2 class="card-title">{{ __('Sales Ratio') }}</h2>
-                </div>
-                <div class="card-body">
-                    <div class="chart-container">
-                        <canvas id="salesRatio"></canvas>
-                    </div>
-                </div>
+            <div class="adm-card adm-kpi">
+                <span class="adm-kpi__label">Chiffre d’affaires</span>
+                <span class="adm-kpi__value">{{ Format::fcfa($kpis['chiffre_affaires']) }}</span>
+                <span class="adm-kpi__hint">Hors commandes annulées, retournées ou non payées</span>
             </div>
-        </div>
-        <div class="col-md-6 mb-3">
-            <div class="card">
-                <div class="item-top card-header mb-30">
-                    <h2 class="card-title">{{\Carbon\Carbon::now()->format('F').__(' Sales')}}</h2>
-                </div>
-                <div class="card-body">
-                    <div class="chart-container">
-                        <canvas id="multipleLineChart"></canvas>
-                    </div>
-                </div>
+            <div class="adm-card adm-kpi">
+                <span class="adm-kpi__label">Panier moyen</span>
+                <span class="adm-kpi__value">{{ Format::fcfa($kpis['panier_moyen']) }}</span>
+                <span class="adm-kpi__hint">Sur les commandes comptabilisées</span>
             </div>
-        </div>
-        <div class="col-md-6 mb-3">
-            <div class="card">
-                <div class="item-top card-header mb-30">
-                    <h2 class="card-title">{{\Carbon\Carbon::now()->format('F').__(' Earnings')}}</h2>
-                </div>
-                <div class="card-body">
-                    <div class="chart-container">
-                        <canvas id="multipleLineChart2"></canvas>
-                    </div>
-                </div>
+            <div class="adm-card adm-kpi">
+                <span class="adm-kpi__label">Nouveaux clients</span>
+                <span class="adm-kpi__value">{{ $n($kpis['nouveaux_clients']) }}</span>
+                <span class="adm-kpi__hint">Comptes créés sur la période</span>
             </div>
+            @can('crm-list')
+                <div class="adm-card adm-kpi {{ $kpis['avis_a_moderer'] ? 'adm-kpi--alert' : '' }}">
+                    <span class="adm-kpi__label">Avis à modérer</span>
+                    <span class="adm-kpi__value">{{ $n($kpis['avis_a_moderer']) }}</span>
+                    <a class="adm-kpi__hint" href="{{ route('admin.reviews.index') }}">Ouvrir la modération</a>
+                </div>
+            @endcan
+            @can('crm-relance-list')
+                <div class="adm-card adm-kpi {{ $kpis['relances_en_retard'] ? 'adm-kpi--alert' : '' }}">
+                    <span class="adm-kpi__label">Relances en retard</span>
+                    <span class="adm-kpi__value">{{ $n($kpis['relances_en_retard']) }}</span>
+                    <a class="adm-kpi__hint" href="{{ route('admin.crm.relances.index') }}">Voir les relances</a>
+                </div>
+            @endcan
         </div>
+    </section>
 
+    @if ($kpis['avis_a_moderer'] || $kpis['relances_en_retard'] || $kpis['commandes_en_attente'])
+        <section class="adm-alert-list mb-30" aria-label="Alertes">
+            @if ($kpis['commandes_en_attente'])
+                <div class="adm-alert"><i class="fas fa-box" aria-hidden="true"></i><span>{{ $n($kpis['commandes_en_attente']) }} commande(s) en attente. <a href="{{ route('admin.orders', 'pending') }}">Les traiter</a></span></div>
+            @endif
+            @if ($kpis['relances_en_retard'])
+                <div class="adm-alert adm-alert--danger"><i class="fas fa-bell" aria-hidden="true"></i><span>{{ $n($kpis['relances_en_retard']) }} relance(s) client en retard. <a href="{{ route('admin.crm.relances.index') }}">Les traiter</a></span></div>
+            @endif
+            @if ($kpis['avis_a_moderer'])
+                <div class="adm-alert"><i class="fas fa-star" aria-hidden="true"></i><span>{{ $n($kpis['avis_a_moderer']) }} avis client(s) à modérer. <a href="{{ route('admin.reviews.index') }}">Modérer</a></span></div>
+            @endif
+        </section>
+    @endif
+
+    <div class="adm-grid">
+        <section class="adm-card adm-col-8" aria-labelledby="g-ventes">
+            <h2 class="adm-card__title" id="g-ventes">Ventes sur {{ $days }} jours (FCFA)</h2>
+            <div class="adm-chart"><canvas id="chartVentes" role="img" aria-label="Chiffre d’affaires par jour en FCFA"></canvas></div>
+        </section>
+        <section class="adm-card adm-col-4" aria-labelledby="g-statuts">
+            <h2 class="adm-card__title" id="g-statuts">Commandes par statut</h2>
+            <div class="adm-chart"><canvas id="chartStatuts" role="img" aria-label="Répartition des commandes par statut"></canvas></div>
+        </section>
+        <section class="adm-card adm-col-12" aria-labelledby="g-clics">
+            <h2 class="adm-card__title" id="g-clics">Clics WhatsApp et appels par jour</h2>
+            <div class="adm-chart"><canvas id="chartClics" role="img" aria-label="Clics WhatsApp et appels par jour"></canvas></div>
+        </section>
     </div>
 
-    <div id="transaction_pie" data-dt='{!! json_encode($transactionPie) !!}'></div>
-    <div id="sales_ratio" data-dt='{!! json_encode($salesRatio) !!}'></div>
+    <section class="adm-card mb-30" aria-labelledby="g-commandes">
+        <div class="item-title">
+            <h2 class="adm-card__title mb-0" id="g-commandes">Dernières commandes</h2>
+            @can('order-list')
+                <a class="tf-btn btn-stroke" href="{{ route('admin.orders', 'all') }}">Toutes les commandes</a>
+            @endcan
+        </div>
+        <div class="customers__table">
+            <table class="table-style">
+                <caption class="adm-sr-only">Dernières commandes</caption>
+                <thead>
+                    <tr><th scope="col">Commande</th><th scope="col">Client</th><th scope="col">Date</th><th scope="col">Statut</th><th scope="col" class="text-end">Total</th></tr>
+                </thead>
+                <tbody>
+                    @forelse ($dernieresCommandes as $o)
+                        <tr>
+                            <td>{{ $o->Order_Number }}</td>
+                            <td>{{ $o->user->name ?? 'Invité' }}</td>
+                            <td>{{ $o->created_at->format('d/m/Y H:i') }}</td>
+                            <td><span class="adm-badge adm-badge--primary">{{ $statutLabels[$o->Order_Status] ?? '—' }}</span></td>
+                            <td class="text-end">{{ Format::fcfa($o->Grand_Total) }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" class="text-muted">Aucune commande pour le moment.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </section>
 
-    @push('post_scripts')
-        <script src="{{asset('backend/plugins/chart.min.js')}}"></script>
-        <script src="{{asset('backend/js/admin/dashboard.js')}}"></script>
-        <script>
-            multipleLineChart = document.getElementById('multipleLineChart').getContext('2d'),
-                multipleLineChart2 = document.getElementById('multipleLineChart2').getContext('2d')
+    <section class="adm-card mb-30" aria-labelledby="seo-titre">
+        <div class="item-title">
+            <h2 class="adm-card__title mb-0" id="seo-titre">SEO Analytics (contrôles internes)</h2>
+            @can('crm-list')
+                <a class="tf-btn btn-stroke" href="{{ route('admin.click_stats') }}">Statistiques de clics</a>
+            @endcan
+        </div>
+        <div class="adm-grid mb-0">
+            <div class="adm-col-4">
+                <h3 class="h6">Couverture des méta</h3>
+                <ul class="adm-list">
+                    <li><span>Pages principales à corriger</span><strong>{{ $seoProblemes }} / {{ count($seoCouverture['pages']) }}</strong></li>
+                    <li><span>Produits actifs</span><strong>{{ $n($prod['total']) }}</strong></li>
+                    <li><span>Description trop courte (moins de {{ \App\Support\Admin\SeoAudit::DESC_MIN }} car.)</span><strong>{{ $n($prod['sansDescription']) }}</strong></li>
+                    <li><span>Titre trop long (plus de {{ \App\Support\Admin\SeoAudit::TITLE_MAX }} car.)</span><strong>{{ $n($prod['titresLongs']) }}</strong></li>
+                </ul>
+                @foreach ($seoCouverture['pages'] as $p)
+                    @if ($p['problemes'])
+                        <p class="mb-1 mt-2"><a href="{{ route('admin.manage_seo', $p['slug']) }}">{{ $p['label'] }}</a> : {{ implode(' ; ', $p['problemes']) }}.</p>
+                    @endif
+                @endforeach
+            </div>
+            <div class="adm-col-4">
+                <h3 class="h6">Pages les plus cliquées ({{ $days }} jours)</h3>
+                @if ($seoPages->isEmpty())
+                    <p class="text-muted">Aucun clic enregistré sur la période.</p>
+                @else
+                    <ul class="adm-list">
+                        @foreach ($seoPages as $page)
+                            <li><span class="text-break">{{ $page->page }}</span><strong>{{ $n($page->total) }}</strong></li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+            <div class="adm-col-4">
+                <h3 class="h6">Indexation</h3>
+                <ul class="adm-list">
+                    <li><span>Sitemap</span>
+                        @if ($seoIndexation['sitemap_urls'] === null)
+                            <span class="adm-badge adm-badge--danger">Indisponible</span>
+                        @else
+                            <span class="adm-badge adm-badge--success">{{ $n($seoIndexation['sitemap_urls']) }} URL</span>
+                        @endif
+                    </li>
+                    <li><span>robots.txt</span>
+                        <span class="adm-badge {{ $seoIndexation['robots_ok'] && ! $seoIndexation['robots_bloque_tout'] ? 'adm-badge--success' : 'adm-badge--danger' }}">{{ $seoIndexation['robots_bloque_tout'] ? 'Bloque tout le site' : ($seoIndexation['robots_ok'] ? 'Présent' : 'Absent') }}</span>
+                    </li>
+                    <li><span>Sitemap déclaré dans robots.txt</span>
+                        <span class="adm-badge {{ $seoIndexation['robots_sitemap'] ? 'adm-badge--success' : 'adm-badge--warning' }}">{{ $seoIndexation['robots_sitemap'] ? 'Oui' : 'Non' }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <p class="adm-note mt-3 mb-0">Les positions de mots-clés et les backlinks ne sont pas affichés : ils nécessitent la connexion à Google Search Console ou à un outil externe, qui n’est pas encore configuré. Aucune donnée n’est estimée.</p>
+    </section>
 
-            var myMultipleLineChart = new Chart(multipleLineChart, {
-                type: 'bar',
-                data: {
-                    labels: [{!! $order_days !!}],
-                    datasets: [{
-                        label: "Product Sales",
-                        borderColor: "#6777ef",
-                        pointBorderColor: "#FFF",
-                        pointBackgroundColor: "#6777ef",
-                        pointBorderWidth: 2,
-                        pointHoverRadius: 4,
-                        pointHoverBorderWidth: 1,
-                        pointRadius: 4,
-                        backgroundColor: '#6777ef',
-                        fill: true,
-                        borderWidth: 2,
-                        data: [{!! $order_sales !!}]
-                    }]
-                },
-                options : {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    legend: {
-                        display: false
-                    },
-                    tooltips: {
-                        bodySpacing: 4,
-                        mode:"nearest",
-                        intersect: 0,
-                        position:"nearest",
-                        xPadding:10,
-                        yPadding:10,
-                        caretPadding:10
-                    },
-                    layout:{
-                        padding:{left:15,right:15,top:15,bottom:15}
-                    }
-                }
-            });
-
-            var myMultipleLineChart2 = new Chart(multipleLineChart2, {
-                type: 'bar',
-                data: {
-                    labels: [{!! $earning_days !!}],
-                    datasets: [ {
-                        label: "Earning $",
-                        borderColor: "#66bb6a",
-                        pointBorderColor: "#FFF",
-                        pointBackgroundColor: "#66bb6a",
-                        pointBorderWidth: 2,
-                        pointHoverRadius: 4,
-                        pointHoverBorderWidth: 1,
-                        pointRadius: 4,
-                        backgroundColor: '#66bb6a',
-                        fill: true,
-                        borderWidth: 2,
-                        data: [{!!$total_incomess!!}]
-                    }]
-                },
-                options : {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    legend: {
-                        display: false
-                    },
-                    tooltips: {
-                        bodySpacing: 4,
-                        mode:"nearest",
-                        intersect: 0,
-                        position:"nearest",
-                        xPadding:10,
-                        yPadding:10,
-                        caretPadding:10
-                    },
-                    layout:{
-                        padding:{left:15,right:15,top:15,bottom:15}
-                    }
-                }
-            });
-        </script>
-    @endpush
+    <script type="application/json" id="adm-dashboard-data">@json($charts)</script>
 @endsection
+
+@push('post_scripts')
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="{{ asset('backend/js/admin/dashboard.js') }}"></script>
+@endpush

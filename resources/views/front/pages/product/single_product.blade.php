@@ -236,16 +236,18 @@
                                             {{ __('Ajouter au panier') }}
                                         </button>
                                     </div>
-                                    <button type="button" class="js-add-to-cart tf-btn type-xl btn-primary animate-btn w-100"
-                                        data-id="{{ $p->id }}" data-qty-input="#productQty" data-redirect="{{ route('checkout') }}" {{ !$inStock ? 'disabled' : '' }}>
-                                        {{ __('Commander') }}
-                                    </button>
-                                    @if ($waNumber)
-                                        <a href="https://wa.me/{{ $waNumber }}?text={{ $waText }}" target="_blank" rel="noopener"
-                                            class="tf-btn type-xl btn-whatsapp w-100" title="{{ __('Commander via WhatsApp') }}"><i class="icon-whatsapp-brand" aria-hidden="true"></i>
-                                            {{ __('Commander via WhatsApp') }}
-                                        </a>
-                                    @endif
+                                    <div class="product-order-row">
+                                        <button type="button" class="js-add-to-cart tf-btn type-xl btn-primary animate-btn"
+                                            data-id="{{ $p->id }}" data-qty-input="#productQty" data-redirect="{{ route('checkout') }}" {{ !$inStock ? 'disabled' : '' }}>
+                                            {{ __('Commander') }}
+                                        </button>
+                                        @if ($waNumber)
+                                            <a href="https://wa.me/{{ $waNumber }}?text={{ $waText }}" target="_blank" rel="noopener"
+                                                class="tf-btn type-xl btn-whatsapp" title="{{ __('Commander via WhatsApp') }}"><i class="icon-whatsapp-brand" aria-hidden="true"></i>
+                                                {{ __('Commander via WhatsApp') }}
+                                            </a>
+                                        @endif
+                                    </div>
                                 </div>
                             </div>
 

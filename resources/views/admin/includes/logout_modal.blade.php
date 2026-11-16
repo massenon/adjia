@@ -1,18 +1,16 @@
-<!-- Modal Logout -->
-<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabelLogout"
-     aria-hidden="true">
-    <div class="modal-dialog" role="document">
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabelLogout">{{ __('Ohh No!')}}</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h2 class="modal-title h5" id="logoutModalLabel">{{ __('Ohh No!') }}</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
             </div>
             <div class="modal-body">
-                <p>{{ __('Are you sure you want to logout?')}}</p>
+                <p class="mb-0">{{ __('Are you sure you want to logout?') }}</p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-outline-primary me-2" data-bs-dismiss="modal">{{ __('Cancel')}}</button>
-                <a href="{{route('admin.logout')}}" class="btn btn-primary">{{ __('Logout')}}</a>
+                <button type="button" class="tf-btn btn-stroke" data-bs-dismiss="modal">{{ __('Cancel') }}</button>
+                <a href="{{ route('admin.logout') }}" class="tf-btn btn-primary">{{ __('Logout') }}</a>
             </div>
         </div>
     </div>

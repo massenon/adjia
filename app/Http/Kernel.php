@@ -74,7 +74,7 @@ class Kernel extends HttpKernel
         'role' => \Spatie\Permission\Middlewares\RoleMiddleware::class,
         'permission' => \Spatie\Permission\Middlewares\PermissionMiddleware::class,
         'role_or_permission' => \Spatie\Permission\Middlewares\RoleOrPermissionMiddleware::class,
-        'en.locale' => \App\Http\Middleware\SetEnLocale::class,
+        'admin.locale' => \App\Http\Middleware\SetAdminLocale::class,
         'isDemo' => \App\Http\Middleware\IsDemo::class,
     ];
 }

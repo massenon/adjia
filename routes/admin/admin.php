@@ -52,7 +52,7 @@ Route::group(['prefix' => 'subscribe'], function () {
     Route::post('promote', [SubscribeController::class, 'promote'])->name('admin.subscribe.promote')->middleware(['isDemo']);;
 });
 
-Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'is_admin', 'en.locale'], 'as' => 'admin.'], function () {
+Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'is_admin', 'admin.locale'], 'as' => 'admin.'], function () {
     Route::get('statistiques-clics', [ClickStatsController::class, 'index'])->name('click_stats');
 
     Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');

@@ -27,7 +27,18 @@
 .product-review-form { display: grid; gap: 16px; max-width: 560px; }
 .product-review-form select, .product-review-form textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; }
 .product-rich-text img { max-width: 100%; height: auto; }
-.tf-product-media-main .item img { width: 100%; height: auto; object-fit: cover; }
+
 .related-products { padding-top: 0; }
 .related-products__head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
 .badge-verified { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #e6f4ea; color: #137333; font-size: 12px; font-weight: 600; vertical-align: middle; }
+
+/* Fiche produit : boutons Commander + WhatsApp sur une seule ligne */
+.product-order-row { display: flex; gap: 12px; flex-wrap: nowrap; }
+.product-order-row > .tf-btn { flex: 1 1 0; min-width: 0; padding-inline: 12px; white-space: nowrap; text-align: center; justify-content: center; }
+@media (max-width: 400px) { .product-order-row > .tf-btn { font-size: 14px; gap: 6px; } .product-order-row .icon-whatsapp-brand { width: 18px; height: 18px; } }
+
+/* Galerie : cadres carrés uniformes, plus de débordement en hauteur */
+.tf-product-media-main .item { display: block; aspect-ratio: 1 / 1; background: var(--surface, #f6f6f6); overflow: hidden; border-radius: 8px; }
+.tf-product-media-main .item img { width: 100%; height: 100%; object-fit: contain; }
+.tf-product-media-thumbs .item { display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 6px; background: var(--surface, #f6f6f6); }
+.tf-product-media-thumbs .item img { width: 100%; height: 100%; object-fit: cover; }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -16,10 +16,12 @@
     <link rel="stylesheet" href="{{asset('admin/css/all.min.css')}}">
     <link rel="stylesheet" href="{{asset('admin/css/bootstrap.min.css')}}">
     <link rel="stylesheet" href="{{asset('admin/styles/main.css')}}">
+    <link rel="stylesheet" href="{{asset('frontend/amerce/fonts/fonts.css')}}">
+    <link rel="stylesheet" href="{{asset('backend/css/adjia-admin.css')}}">
 
 </head>
 
-<body>
+<body class="adm">
 <!-- Login Content -->
 <div class="main-content__area bg-img">
     <div class="container">
@@ -38,7 +40,7 @@
                         <form action="{{ route('login.post') }}" method="post">
                             @csrf
                             <div class="input__group mb-25">
-                                <label>{{__('Email Address')}}</label>
+                                <label for="email">{{__('Email Address')}}</label>
                                 <div class="input-overlay">
                                     <input type="text" name="email" id="email" value="{{ env('APP_DEMO') == true ? 'admin@gmail.com' : old('email') }}" placeholder="{{__('Enter email address')}}">
                                     <div class="overlay">
@@ -47,7 +49,7 @@
                                 </div>
                             </div>
                             <div class="input__group mb-20">
-                                <label>{{__('Password')}}</label>
+                                <label for="pass">{{__('Password')}}</label>
                                 <div class="input-overlay">
                                     <input type="password" name="password" id="pass" value="{{ env('APP_DEMO') == true ? '123456' : '' }}" placeholder="{{__('Enter password')}}">
                                     <div class="overlay">

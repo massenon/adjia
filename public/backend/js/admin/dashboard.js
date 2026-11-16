@@ -1,65 +1,63 @@
-(function ($) {
-    "use strict";
+/* Tableau de bord ADJIA : graphiques Chart.js (données injectées dans #adm-dashboard-data). */
+(function () {
+    'use strict';
 
-    var ctx = document.getElementById("earnSource");
-    var myPieChart = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-            labels: ["Cash On Deliver", "Paypal", "Stripe", 'Razorpay', 'Bank Transfer'],
-            datasets: [{
-                data: $('#transaction_pie').data("dt"),
-                backgroundColor: ['#33C4FF', '#2AD3C3', '#54B1FF', '#FF6E2B', '#D931FF'],
-                hoverBackgroundColor: ['#1C7193', '#1C8279', '#31638C', '#A2461C', '#812196'],
-                hoverBorderColor: "rgba(234, 236, 244, 1)",
-            }],
-        },
-        options: {
-            maintainAspectRatio: false,
-            tooltips: {
-                backgroundColor: "rgb(255,255,255)",
-                bodyFontColor: "#858796",
-                borderColor: '#dddfeb',
-                borderWidth: 1,
-                xPadding: 15,
-                yPadding: 15,
-                displayColors: false,
-                caretPadding: 10,
-            },
-            legend: {
-                display: false
-            },
-            cutoutPercentage: 80,
-        },
-    });
+    var node = document.getElementById('adm-dashboard-data');
+    if (!node || !window.Chart) { return; }
+    var data;
+    try { data = JSON.parse(node.textContent); } catch (e) { return; }
 
-    var ctxS = document.getElementById("salesRatio");
-    var myPieChartS = new Chart(ctxS, {
-        type: 'doughnut',
-        data: {
-            labels: ["Delivered", "Returned"],
-            datasets: [{
-                data: $('#sales_ratio').data("dt"),
-                backgroundColor: ['#30DCA3', '#D94932'],
-                hoverBackgroundColor: ['#218A67', '#903122'],
-                hoverBorderColor: "rgba(234, 236, 244, 1)",
-            }],
-        },
-        options: {
-            maintainAspectRatio: false,
-            tooltips: {
-                backgroundColor: "rgb(255,255,255)",
-                bodyFontColor: "#858796",
-                borderColor: '#dddfeb',
-                borderWidth: 1,
-                xPadding: 15,
-                yPadding: 15,
-                displayColors: false,
-                caretPadding: 10,
+    var PRIMARY = '#2F3BA2';
+    var PALETTE = ['#2F3BA2', '#7E5331', '#2B7A1A', '#C62828', '#F0A750', '#1B5E8C', '#EC749D', '#5B6066'];
+    var nf = new Intl.NumberFormat('fr-FR');
+    Chart.defaults.font.family = '"DM Sans", system-ui, sans-serif';
+    Chart.defaults.color = '#5B6066';
+
+    function canvas(id) { var c = document.getElementById(id); return c ? c.getContext('2d') : null; }
+
+    var ventes = canvas('chartVentes');
+    if (ventes) {
+        new Chart(ventes, {
+            data: {
+                labels: data.ventes.labels,
+                datasets: [
+                    { type: 'bar', label: 'Chiffre d’affaires (FCFA)', data: data.ventes.ca, backgroundColor: PRIMARY, borderRadius: 4, yAxisID: 'y' },
+                    { type: 'line', label: 'Commandes', data: data.ventes.commandes, borderColor: '#7E5331', backgroundColor: '#7E5331', tension: .3, yAxisID: 'y1' }
+                ]
             },
-            legend: {
-                display: false
+            options: {
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    y: { beginAtZero: true, ticks: { callback: function (v) { return nf.format(v); } } },
+                    y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { precision: 0 } }
+                },
+                plugins: { tooltip: { callbacks: { label: function (c) { return c.dataset.label + ' : ' + nf.format(c.parsed.y); } } } }
+            }
+        });
+    }
+
+    var statuts = canvas('chartStatuts');
+    if (statuts) {
+        new Chart(statuts, {
+            type: 'doughnut',
+            data: { labels: data.statuts.labels, datasets: [{ data: data.statuts.values, backgroundColor: PALETTE, borderWidth: 2 }] },
+            options: { maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
+        });
+    }
+
+    var clics = canvas('chartClics');
+    if (clics) {
+        new Chart(clics, {
+            type: 'line',
+            data: {
+                labels: data.clics.labels,
+                datasets: [
+                    { label: 'WhatsApp', data: data.clics.whatsapp, borderColor: '#2B7A1A', backgroundColor: '#2B7A1A', tension: .3 },
+                    { label: 'Appels', data: data.clics.appel, borderColor: PRIMARY, backgroundColor: PRIMARY, tension: .3 }
+                ]
             },
-            cutoutPercentage: 80,
-        },
-    });
-})(jQuery);
+            options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+        });
+    }
+})();

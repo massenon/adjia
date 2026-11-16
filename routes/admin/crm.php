@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 | Module CRM (clients, opportunités, relances). Chaque route est protégée par une permission spatie
 | (voir database/seeders/CrmPermissionsSeeder.php).
 */
-Route::prefix('admin/crm')->middleware(['auth', 'is_admin', 'en.locale'])->as('admin.crm.')->group(function () {
+Route::prefix('admin/crm')->middleware(['auth', 'is_admin', 'admin.locale'])->as('admin.crm.')->group(function () {
     Route::get('tableau-de-bord', [DashboardController::class, 'index'])
         ->name('dashboard')->middleware('permission:crm-dashboard');
 
