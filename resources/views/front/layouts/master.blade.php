@@ -1,126 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ session('lang_dir') == 'rtl' ? 'rtl' : 'ltr' }}">
 @include('front.layouts.include.head')
-@stack('post_css')
 
-<body
-    class="{{ session()->has('lang_dir') && session()->get('lang_dir') == 'rtl' ? 'direction-rtl' : 'direction-ltr' }}">
-    <!-- 
-    <div id="preloader">
-        <div id="status">
-            <img src="{{ asset(IMG_PRELOADER_PATH . $allsettings['preloader']) }}" alt="img" />
-        </div>
+<body>
+    <a href="#main-content" class="skip-link">{{ __('Aller au contenu') }}</a>
+
+    <button id="goTop" aria-label="{{ __('Haut de page') }}">
+        <span class="border-progress"></span>
+        <span class="ic-wrap"><span class="icon icon-CaretTopThin"></span></span>
+    </button>
+
+    <div class="preload preload-container" id="preload">
+        <div class="preload-logo"><div class="spinner"></div></div>
     </div>
-     -->
 
-    @include('front.layouts.include.desktop_header')
+    <main id="wrapper">
+        @include('front.layouts.include.header')
 
-    @include('front.layouts.include.mobile_header')
+        <div id="main-content">
+            @yield('content')
+        </div>
 
-    @include('front.layouts.include.mobile_menu')
+        @include('front.layouts.include.footer')
+    </main>
 
-    @include('front.layouts.include.cart_sidebar_menu')
-
-    @yield('content')
-    <div id="AddToCompareItemUrl" data-url="{{ route('compare.add') }}"></div>
-    <div id="AddToCartIntoSession" data-url="{{ route('add.to.cart') }}"></div>
-    <div id="productWishlistUrl" data-url="{{ route('wishlist.add') }}"></div>
-    <div id="currency-price-url" data-url="{{ route('currency_price') }}"></div>
-    <div id="currency-symbol-url" data-url="{{ route('currency_symbol') }}"></div>
-    <div id="productImgAsset" data-url="{{ asset(ProductImage()) }}"></div>
-
-    @include('front.layouts.include.footer')
-
+    @include('front.layouts.include.offcanvas')
+    @include('front.layouts.include.toolbar')
     @yield('subscribe_pop_up_modal')
 
-    <div class="modal fade common-modal" id="trackOrderModal" tabindex="-1" aria-labelledby="trackOrderModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 class="modal-title" id="exampleModalLabel">{{ __('Track Order') }}</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ route('checkout.order_track') }}" method="POST">
-                        @csrf
-                        <div class="mb-3">
-                            <label for="exampleFormControlInput1" class="form-label">{{ __('Order Number') }}</label>
-                            <input type="text" class="form-control" id="exampleFormControlInput1" name="order_number"
-                                placeholder="{{ __('Enter order number') }}">
-                        </div>
-                        <div class="modal-btn-wrap text-end">
-                            <button type="submit" class="primary-btn">{{ __('Track') }}</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="modal fade common-modal" id="trackOrderModal" tabindex="-1" aria-labelledby="trackOrderModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 class="modal-title" id="exampleModalLabel">{{ __('Track Order') }}</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ route('checkout.order_track') }}" method="POST">
-                        @csrf
-                        <div class="mb-3">
-                            <label for="exampleFormControlInput2" class="form-label">{{ __('Order Number') }}</label>
-                            <input type="text" class="form-control" id="exampleFormControlInput2" name="order_number"
-                                placeholder="{{ __('Enter order number') }}">
-                        </div>
-                        <div class="modal-btn-wrap text-end">
-                            <button type="submit" class="primary-btn">{{ __('Track') }}</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Modal -->
-    <div class="modal fade common-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 class="modal-title" id="">{{ __('Login') }}</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ route('user.sign.modal') }}" method="POST">
-                        @csrf
-                        <div class="mb-3">
-                            <label for="email" class="form-label">{{ __('Email') }}</label>
-                            <input type="email" class="form-control" id="email" name="email"
-                                placeholder="{{ __('Email') }}">
-                        </div>
-                        <div class="mb-3">
-                            <label for="password" class="form-label">{{ __('Password') }}</label>
-                            <input type="password" class="form-control" id="password" name="password"
-                                placeholder="{{ __('Password') }}">
-                        </div>
+    {{-- URLs consommées par adjia.js (aucune requête synchrone) --}}
+    <div id="adjia-config" hidden
+        data-cart-add="{{ route('add.to.cart') }}"
+        data-cart-drawer="{{ route('cart.drawer') }}"
+        data-cart-delete="{{ route('cart.delete') }}"
+        data-cart-increase="{{ route('cart.increase') }}"
+        data-cart-decrease="{{ route('cart.decrease') }}"
+        data-wishlist-add="{{ route('wishlist.add') }}"
+        data-compare-add="{{ route('compare.add') }}"
+        data-subscribe="{{ route('admin.subscribe.store') }}"
+        data-login="{{ route('login') }}"
+        data-checkout="{{ route('checkout') }}"></div>
 
-                        <div class="modal-btn-wrap text-end">
-                            <button type="submit" class="primary-btn">{{ __('Submit') }}</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {{-- route url --}}
-    <div id="DoNotSubscribe" data-url="{{ route('do.not.subscribe') }}"></div>
-    <div id="SubscribeStore" data-url="{{ route('admin.subscribe.store') }}"></div>
-    {{-- include file --}}
     @include('front.layouts.include.script')
     @stack('post_script')
-    {{-- @include('sweetalert::alert') --}}
-
 </body>
 
 </html>

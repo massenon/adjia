@@ -1,0 +1,53 @@
+@props(['product', 'lazy' => true])
+@php
+    $name = langConverter($product->en_Product_Name, $product->fr_Product_Name);
+    $link = route('single.product', $product->en_Product_Slug);
+    $img = asset(ProductImage() . $product->Primary_Image);
+    $hover = $product->Image2 ? asset(ProductImage() . $product->Image2) : $img;
+    $rating = (int) round(\App\Models\ProductReview::where('product_id', $product->id)->avg('rating'));
+    $hasDiscount = $product->Discount_Price && $product->Price && $product->Discount_Price < $product->Price;
+@endphp
+<div class="card-product wow fadeInUp">
+    <div class="card-product_wrapper square">
+        <a href="{{ $link }}" class="product-img" title="{{ $name }}">
+            <img class="img-product" @if ($lazy) loading="lazy" @endif width="330" height="330" src="{{ $img }}" alt="{{ $name }}" title="{{ $name }}">
+            <img class="img-hover" loading="lazy" width="330" height="330" src="{{ $hover }}" alt="{{ $name }} — vue 2" title="{{ $name }}">
+        </a>
+        @if ($product->ItemTag || $hasDiscount)
+            <ul class="product-badge_list">
+                @if ($hasDiscount)
+                    <li class="product-badge_item sale">-{{ round((1 - $product->Discount_Price / $product->Price) * 100) }}%</li>
+                @endif
+            </ul>
+        @endif
+        <ul class="product-action_list">
+            <li class="wishlist">
+                <a href="#" class="hover-tooltip tooltip-left box-icon js-wishlist" data-id="{{ $product->id }}" aria-label="{{ __('Ajouter aux favoris') }}">
+                    <span class="icon icon-heart"></span><span class="tooltip">{{ __('Favoris') }}</span>
+                </a>
+            </li>
+            <li class="compare">
+                <a href="#" class="hover-tooltip tooltip-left box-icon js-compare" data-id="{{ $product->id }}" aria-label="{{ __('Comparer') }}">
+                    <span class="icon icon-ArrowsLeftRight"></span><span class="tooltip">{{ __('Comparer') }}</span>
+                </a>
+            </li>
+        </ul>
+        <div class="product-action_bot">
+            <a href="{{ $link }}" class="tf-btn btn-white small w-100" title="{{ __('Commander') }} {{ $name }}">{{ __('Commander') }}</a>
+        </div>
+    </div>
+    <div class="card-product_info">
+        <a href="{{ $link }}" class="name-product lh-24 fw-medium link-underline-text">{{ $name }}</a>
+        @if ($rating > 0)
+            <div class="star-wrap d-flex align-items-center" role="img" aria-label="{{ $rating }}/5">
+                @for ($i = 1; $i <= 5; $i++)<i class="icon icon-Star {{ $i <= $rating ? '' : 'opacity-25' }}"></i>@endfor
+            </div>
+        @endif
+        <div class="price-wrap">
+            <span class="price-new text-primary fw-semibold">{{ format_price(currencyConverter($product->Discount_Price ?: $product->Price)) }}</span>
+            @if ($hasDiscount)
+                <span class="price-old text-caption-01 cl-text-3">{{ format_price(currencyConverter($product->Price)) }}</span>
+            @endif
+        </div>
+    </div>
+</div>

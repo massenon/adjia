@@ -75,6 +75,17 @@ class CartController extends Controller
             }
         }
     }
+    /**
+     * Fragment HTML du tiroir panier (offcanvas) + compteur, consommé par adjia.js.
+     */
+    public function drawer()
+    {
+        return response()->json([
+            'count' => Cart::count(),
+            'html' => view('front.layouts.include.cart_drawer_body', ['content' => Cart::content()])->render(),
+        ]);
+    }
+
     public function cartContent()
     {
         $content = Cart::content();
