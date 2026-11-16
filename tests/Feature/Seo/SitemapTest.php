@@ -21,7 +21,7 @@ class SitemapTest extends SeoTestCase
 
         $this->assertArrayHasKey(route('single.product', $actif->en_Product_Slug), $locs);
         $this->assertArrayNotHasKey(route('single.product', $inactif->en_Product_Slug), $locs);
-        $this->assertArrayHasKey(route('category.product', AppModelsAdminCategory::findOrFail($actif->Category_Id)), $locs);
+        $this->assertArrayHasKey(route('category.product', \App\Models\Admin\Category::findOrFail($actif->Category_Id)), $locs);
         foreach (['front', 'all.product', 'contact.us', 'services', 'faq'] as $name) {
             $this->assertArrayHasKey(route($name), $locs);
         }
