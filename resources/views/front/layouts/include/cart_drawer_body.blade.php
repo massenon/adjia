@@ -18,7 +18,7 @@
                                     <p class="text-caption-01 cl-text-3 mb-4">{{ __('Taille') }} : {{ $item->options->size }}</p>
                                 @endif
                                 <div class="price-wrap mb-8">
-                                    <span class="price-new text-primary fw-semibold">{{ format_price(currencyConverter($item->price)) }}</span>
+                                    <span class="price-new text-primary fw-semibold">{{ currencyConverter($item->price) }}</span>
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="wg-quantity small" data-row="{{ $item->rowId }}">
@@ -37,7 +37,7 @@
         <div class="tf-mini-cart-bottom">
             <div class="tf-cart-totals-discounts d-flex justify-content-between mb-16">
                 <h3 class="h5 fw-medium">{{ __('Sous-total') }}</h3>
-                <span class="h5 fw-medium text-primary">{{ format_price(currencyConverter($subtotal)) }}</span>
+                <span class="h5 fw-medium text-primary">{{ currencyConverter($subtotal) }}</span>
             </div>
             <p class="text-caption-01 cl-text-3 mb-16">{{ __('Taxes et frais de livraison calculés à la validation.') }}</p>
             <div class="d-grid gap-2">

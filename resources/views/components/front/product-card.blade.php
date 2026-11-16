@@ -44,9 +44,9 @@
             </div>
         @endif
         <div class="price-wrap">
-            <span class="price-new text-primary fw-semibold">{{ format_price(currencyConverter($product->Discount_Price ?: $product->Price)) }}</span>
+            <span class="price-new text-primary fw-semibold">{{ currencyConverter($product->Discount_Price ?: $product->Price) }}</span>
             @if ($hasDiscount)
-                <span class="price-old text-caption-01 cl-text-3">{{ format_price(currencyConverter($product->Price)) }}</span>
+                <span class="price-old text-caption-01 cl-text-3">{{ currencyConverter($product->Price) }}</span>
             @endif
         </div>
     </div>
