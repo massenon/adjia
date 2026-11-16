@@ -13,6 +13,16 @@
     @include('admin.pages.crm._nav', ['titre' => 'Opportunités', 'actif' => 'opportunites'])
 
     <div class="bg-style p-3 mb-30">
+        <details class="mb-3 p-3 border rounded">
+            <summary class="fw-semibold"><i class="fas fa-info-circle"></i> Comment ça marche ?</summary>
+            <div class="mt-2 small">
+                <p class="mb-2">Une <strong>opportunité</strong> est une vente ou un devis en cours avec un client, de la demande à la décision.</p>
+                <p class="mb-2"><strong>Étapes :</strong> Nouveau (demande reçue) → Devis envoyé → Négociation → Gagné ou Perdu. Glissez la carte ou utilisez la liste déroulante pour changer d’étape.</p>
+                <p class="mb-2"><strong>À remplir :</strong> un titre précis (objet et quantité), le montant proposé en FCFA (laissez 0 tant que le devis n’est pas chiffré) et la date de clôture prévue (date de réponse attendue du client).</p>
+                <p class="mb-2"><strong>Relances :</strong> chaque opportunité peut avoir un rappel WhatsApp, appel ou e-mail (menu Relances). Cliquez « Fait » après le contact pour l’inscrire à l’historique.</p>
+                <p class="mb-0"><strong>Tableau de bord :</strong> le pipeline en FCFA additionne les opportunités encore ouvertes ; le taux de conversion = gagnées ÷ (gagnées + perdues) sur la période.</p>
+            </div>
+        </details>
         <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
             <div class="btn-group" role="group" aria-label="Type de vue">
                 <a class="btn btn-outline-primary {{ $vue === 'kanban' ? 'active' : '' }}" href="{{ route('admin.crm.opportunites.index') }}"><i class="fas fa-columns"></i> Pipeline</a>

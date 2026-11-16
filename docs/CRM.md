@@ -29,6 +29,39 @@ Règles métier :
 - Changer l'étape applique la probabilité par défaut de l'étape (20 / 40 / 70 / 100 / 0 %). Passer à `gagne` ou `perdu` renseigne `cloture_le` ; rouvrir l'opportunité l'efface. Une opportunité gagnée passe un prospect en `actif` et recalcule `valeur_totale`.
 - Taux de conversion = opportunités gagnées / (gagnées + perdues) clôturées sur la période. Pipeline = étapes ouvertes (nouveau, devis envoyé, négociation) ; le montant pondéré multiplie par la probabilité.
 
+## Opportunités
+
+**À quoi ça sert.** Une opportunité est une vente ou un devis en cours avec un client : elle suit le dossier depuis la première demande jusqu'à la décision (accepté ou refusé). Elle évite d'oublier un devis envoyé et permet de savoir combien d'argent est « en jeu ».
+
+**Les étapes.** `Nouveau` (demande reçue, rien envoyé) → `Devis envoyé` (le client a reçu votre prix) → `Négociation` (il discute prix, délais ou quantités) → `Gagné` (il commande) ou `Perdu` (il renonce). Changez l'étape par glisser-déposer dans le pipeline, ou avec la liste déroulante de la carte. Chaque étape a une chance de réussite par défaut (20 %, 40 %, 70 %, 100 %, 0 %).
+
+**Comment en créer une.** Menu CRM, Opportunités, bouton « Nouvelle opportunité », puis choisir le client. Les demandes de devis reçues par le formulaire du site sont créées automatiquement à l'étape `Nouveau` par la commande d'import (voir plus bas).
+
+**Quoi remplir.**
+- Titre : court et précis, avec l'objet et la quantité. Exemple fictif : « 20 trophées en verre pour tournoi de football ».
+- Montant : le prix proposé au client, en FCFA, sans espaces. Laissez 0 tant que le devis n'est pas chiffré (aucun montant n'est inventé à l'import) ; mettez-le à jour à l'envoi du devis.
+- Date de clôture prévue : la date à laquelle vous pensez avoir la réponse du client. Elle sert à repérer les dossiers qui traînent.
+
+**Lien avec les relances.** Une relance est un rappel daté (WhatsApp, appel ou e-mail) rattaché à l'opportunité. Dans l'écran Relances, « Relancer par WhatsApp » ouvre la conversation avec un message déjà rédigé, « Appeler » lance l'appel ; après le contact, cliquez « Fait » : l'échange est noté dans l'historique du client. Après l'envoi d'un devis, planifiez une relance quelques jours plus tard.
+
+**Lire le tableau de bord.**
+- Pipeline (FCFA) : somme des montants des opportunités encore ouvertes (nouveau, devis envoyé, négociation). Le montant pondéré tient compte de la chance de réussite de chaque étape : c'est une estimation réaliste de ce que vous pouvez espérer encaisser.
+- Taux de conversion : parmi les dossiers clôturés sur la période, la part de « Gagné » (gagnés ÷ (gagnés + perdus)). Les dossiers encore ouverts ne comptent pas.
+- Relances en retard : rappels dont la date est passée et non faits ; à traiter en priorité.
+
+Le même texte d'aide est affiché dans l'écran Opportunités (encart « Comment ça marche ? »).
+
+## Import des contacts existants
+
+`php artisan crm:importer-contacts [--dry-run] [--limit=N]` transforme les messages du formulaire de contact (`contactuses`), les abonnés newsletter (`subscribes`) et les comptes inscrits non administrateurs en clients CRM. Détail :
+
+- Clé de dédoublonnage : e-mail en minuscules, sinon téléphone normalisé au format international (`+229…`, un numéro local de 8 ou 10 chiffres reçoit `+229`). Les doublons sont fusionnés (nom, e-mail, téléphone complétés, étiquettes `contact` / `newsletter` / `inscription`, date de dernière interaction = message le plus récent). Source `site`, statut `prospect` (`actif` si le compte a une commande).
+- Consentement newsletter : uniquement pour les abonnés explicites.
+- Chaque message devient une interaction (`email`, ou `note` sans e-mail), résumé tronqué à 300 caractères, daté du message d'origine. Si le texte ressemble à une demande de devis (mots-clés : devis, prix, tarif, enseigne, trophée, plaque, impression, commande, etc.), une opportunité `nouveau` (montant 0) et une relance `a_faire` (WhatsApp si téléphone, sinon e-mail, lendemain 9 h, message modèle en français) sont créées.
+- Spam ignoré et compté : au moins deux liens, un lien sans demande de devis, mots publicitaires/SEO, texte majoritairement non latin.
+- Idempotent : chaque message importé est repéré par le marqueur « Formulaire de contact n°… » dans l'interaction ; relancer la commande ne crée rien. `--dry-run` simule dans une transaction annulée. Seuls des compteurs sont affichés, jamais de données personnelles.
+- Limite : l'heuristique est volontairement simple ; un message légitime avec liens et sans mot-clé de devis peut être ignoré à tort, et un spam sans lien ni mot-clé peut passer.
+
 ## Flux
 
 - Marquer une relance « Fait » (`RelanceService`) : verrouille la ligne, passe le statut à `fait`, crée une interaction du type du canal et met à jour la dernière interaction du client. Idempotent (un second clic ne crée rien).
