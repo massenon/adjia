@@ -4,7 +4,7 @@ namespace App\Support\Crm;
 
 /**
  * Messages de validation en français pour le module CRM
- * (la langue du panneau admin étant forcée en anglais par le middleware en.locale).
+ * (la langue du panneau admin étant forcée par le middleware admin.locale).
  */
 class MessagesValidation
 {

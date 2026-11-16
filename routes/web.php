@@ -42,7 +42,7 @@ foreach ([
 Route::get('product/single/{slug}', fn ($slug) => redirect()->route('single.product', $slug, 301));
 Route::get('product/category/{id}', fn ($id) => redirect()->route('category.product', \App\Models\Admin\Category::findOrFail($id), 301));
 Route::get('product/brand/{id}', fn ($id) => redirect()->route('brand.product', \App\Models\Admin\Brand::findOrFail($id), 301));
-Route::get('blog/blog-details/{id}', fn ($id) => redirect()->route('blog.details', $id, 301));
+Route::get('blog/blog-details/{id}', [BlogController::class, 'legacy']);
 Route::get('category/search', fn () => redirect()->route('category.search', request()->query(), 301));
 
 Route::get('media/{width}/{path}', [MediaController::class, 'show'])->where(['width' => '[0-9]+', 'path' => '.+\.webp'])->name('media');
@@ -69,7 +69,8 @@ Route::group(['middleware' => ['is_user']], function () {
     });
     Route::group(['prefix' => 'blog'], function () {
         Route::get('/', [BlogController::class, 'index'])->name('blog');
-        Route::get('/article/{id}', [BlogController::class, 'blogDetails'])->name('blog.details');
+        Route::get('/article/{id}', [BlogController::class, 'legacy'])->whereNumber('id');
+        Route::get('/{slug}', [BlogController::class, 'blogDetails'])->name('blog.details');
         Route::post('/commentaire', [BlogCommentController::class, 'blogComment'])->name('user.blog.comment')->middleware(['isDemo']);
     });
 

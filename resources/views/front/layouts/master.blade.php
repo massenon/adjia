@@ -26,6 +26,7 @@
 
     @include('front.layouts.include.offcanvas')
     @include('front.layouts.include.toolbar')
+    <x-front.quote-modal />
     @yield('subscribe_pop_up_modal')
 
     {{-- URLs consommées par adjia.js (aucune requête synchrone) --}}

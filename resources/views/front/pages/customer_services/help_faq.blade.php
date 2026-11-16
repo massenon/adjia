@@ -75,7 +75,7 @@
                     <div class="cs-cta mt-5">
                         <h2 class="h5 mb-8">{{ __('Vous n’avez pas trouvé votre réponse ?') }}</h2>
                         <p class="cl-text-2 mb-16">{{ __('Notre équipe vous répond rapidement par e-mail, téléphone ou WhatsApp.') }}</p>
-                        <a href="{{ route('contact.us') }}" class="tf-btn animate-btn">{{ __('Demander un devis') }}</a>
+                        <a href="{{ route('contact.us') }}" class="tf-btn animate-btn" data-quote-open>{{ __('Demander un devis') }}</a>
                         <a href="{{ route('services') }}" class="tf-btn btn-stroke">{{ __('Voir nos services') }}</a>
                     </div>
                 </div>

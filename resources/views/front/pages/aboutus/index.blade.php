@@ -234,7 +234,7 @@
             <div class="cs-cta cs-cta-lg text-center">
                 <h2 class="h3 mb-8">{{ __('Un projet à réaliser ?') }}</h2>
                 <p class="text-body-1 cl-text-2 mb-24">{{ __('Parlez-nous de votre idée, nous vous proposons la meilleure technique et un devis clair.') }}</p>
-                <a href="{{ route('contact.us') }}#contact-form" class="tf-btn animate-btn">{{ __('Demander un devis') }}</a>
+                <a href="{{ route('contact.us') }}#contact-form" class="tf-btn animate-btn" data-quote-open>{{ __('Demander un devis') }}</a>
                 <a href="{{ route('faq') }}" class="tf-btn btn-stroke">{{ __('Consulter la FAQ') }}</a>
             </div>
         </div>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Admin\Blog;
 use App\Models\Admin\Category;
 use App\Models\Admin\Product;
+use App\Models\Formation;
 use App\Models\Page;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -60,7 +61,7 @@ class SeoController extends Controller
 
         $add(route('front'), now(), Url::CHANGE_FREQUENCY_DAILY, 1.0);
         $add(route('all.product'), Product::where('status', 1)->max('updated_at'), Url::CHANGE_FREQUENCY_DAILY, 0.9);
-        foreach (['services', 'about.us', 'contact.us', 'blog', 'faq', 'shipping.return', 'terms.conditions', 'privacy.policy', 'refund.policy'] as $route) {
+        foreach (['services', 'realisations.index', 'formations.index', 'about.us', 'contact.us', 'blog', 'faq', 'shipping.return', 'terms.conditions', 'privacy.policy', 'refund.policy'] as $route) {
             $add(route($route), null, Url::CHANGE_FREQUENCY_MONTHLY, 0.5);
         }
 
@@ -70,8 +71,11 @@ class SeoController extends Controller
         Product::where('status', 1)->orderBy('id')->get(['id', 'en_Product_Slug', 'updated_at'])
             ->each(fn ($p) => $add(route('single.product', $p->en_Product_Slug), $p->updated_at, Url::CHANGE_FREQUENCY_WEEKLY, 0.7));
 
-        Blog::orderBy('id')->get(['id', 'updated_at'])
-            ->each(fn ($b) => $add(route('blog.details', $b->id), $b->updated_at, Url::CHANGE_FREQUENCY_MONTHLY, 0.6));
+        Blog::orderBy('id')->get(['id', 'slug', 'updated_at'])
+            ->each(fn ($b) => $add(route('blog.details', $b->slug), $b->updated_at, Url::CHANGE_FREQUENCY_MONTHLY, 0.6));
+
+        Formation::publiees()->get(['slug', 'updated_at'])
+            ->each(fn ($f) => $add(route('formations.show', $f->slug), $f->updated_at, Url::CHANGE_FREQUENCY_MONTHLY, 0.6));
 
         Page::orderBy('id')->get(['slug', 'updated_at'])
             ->each(fn ($p) => $add(route('page.single', $p->slug), $p->updated_at, Url::CHANGE_FREQUENCY_YEARLY, 0.3));

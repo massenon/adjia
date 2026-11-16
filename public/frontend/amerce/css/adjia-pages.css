@@ -43,17 +43,8 @@
 .faq-accessible .accordion-body { padding: 0 0 18px; }
 
 /* Page services */
-.services-hero-img img { width: 100%; height: auto; border-radius: 12px; object-fit: cover; max-height: 520px; }
-.services-list { display: grid; gap: 24px; }
-.service-row { display: grid; grid-template-columns: 120px 1fr; gap: 24px; border: 1px solid var(--line, #e5e5e5); border-radius: 12px; padding: 28px; scroll-margin-top: 110px; }
-.service-row-head { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .service-num { font-size: 40px; font-weight: 600; line-height: 1; color: var(--primary); opacity: .35; }
-.service-ico { font-size: 36px; color: var(--primary); }
-.service-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.service-points li { display: flex; gap: 10px; align-items: flex-start; }
-.service-points .icon { color: var(--primary); margin-top: 3px; flex: none; }
 .gap-12 { gap: 12px; }
-@media (max-width: 767px) { .service-row { grid-template-columns: 1fr; padding: 20px; } .service-row-head { flex-direction: row; align-items: center; } }
 .services-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .services-steps li { border-top: 2px solid var(--primary); padding-top: 16px; }
 .step-num { color: var(--primary); display: block; margin-bottom: 6px; }

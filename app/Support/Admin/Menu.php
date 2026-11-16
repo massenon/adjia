@@ -74,6 +74,7 @@ class Menu
                 ['label' => 'Sitemap', 'route' => 'admin.sitemap_list', 'role' => 'Super Admin', 'match' => ['admin.sitemap_*']],
                 ['label' => 'Newsletter et abonnés', 'route' => 'admin.subscribe.index', 'can' => ['crm-list'], 'match' => ['admin.subscribe.*']],
                 ['label' => 'Emails et aperçu', 'route' => 'admin.emails.preview', 'can' => ['crm-list'], 'match' => ['admin.emails.*']],
+                ['label' => 'Demandes de devis', 'route' => 'admin.devis.index', 'can' => ['crm-list'], 'match' => ['admin.devis.*']],
                 ['label' => 'Messages de contact', 'route' => 'admin.contact.us.index', 'can' => ['crm-list'], 'match' => ['admin.contact.us.*', 'admin.user.reply']],
             ]],
 
@@ -81,6 +82,7 @@ class Menu
                 ['label' => 'Blog', 'route' => 'admin.blog', 'can' => ['blog-list'], 'match' => ['admin.blog', 'admin.blog.*']],
                 ['label' => 'Pages', 'route' => 'admin.pages', 'can' => ['menu-list'], 'match' => ['admin.pages', 'admin.page.*']],
                 ['label' => 'Menus du site', 'route' => 'admin.static_menus', 'can' => ['menu-list'], 'match' => ['admin.static_menus', 'admin.dynamic_menus', 'admin.submenus', 'admin.*_menu', 'admin.*_submenu', 'admin.edit_static_menu']],
+                ['label' => 'Réalisations', 'route' => 'admin.realisations.index', 'can' => ['cms-list'], 'match' => ['admin.realisations.*']],
                 ['label' => 'Formations', 'route' => 'admin.formations.index', 'can' => ['cms-list'], 'match' => ['admin.formations.*']],
                 ['label' => 'FAQ', 'route' => 'admin.faq_list', 'can' => ['cms-list'], 'match' => ['admin.faq_*']],
                 ['label' => 'Témoignages', 'route' => 'admin.testimonial', 'can' => ['cms-list'], 'match' => ['admin.testimonial', 'admin.testimonial.*']],

@@ -22,13 +22,13 @@ Route::middleware(['signed', 'throttle:30,1'])->prefix('emails/desinscription')-
     Route::post('/', [EmailUnsubscribeController::class, 'confirm'])->name('emails.unsubscribe.confirm');
 });
 
-Route::prefix('admin/emails')->middleware(['auth', 'is_admin', 'en.locale'])->as('admin.emails.')->group(function () {
+Route::prefix('admin/emails')->middleware(['auth', 'is_admin', 'admin.locale'])->as('admin.emails.')->group(function () {
     Route::get('apercu', [EmailPreviewController::class, 'index'])->name('preview');
     Route::get('apercu/{type}', [EmailPreviewController::class, 'show'])->name('preview.show');
 });
 
 // Modération des avis clients (voir docs/AVIS.md)
-Route::prefix('admin/avis')->middleware(['auth', 'is_admin', 'en.locale'])->as('admin.reviews.')->group(function () {
+Route::prefix('admin/avis')->middleware(['auth', 'is_admin', 'admin.locale'])->as('admin.reviews.')->group(function () {
     Route::get('/', [ReviewController::class, 'index'])->name('index');
     Route::post('{review}/valider', [ReviewController::class, 'approve'])->name('approve');
     Route::post('{review}/rejeter', [ReviewController::class, 'reject'])->name('reject');

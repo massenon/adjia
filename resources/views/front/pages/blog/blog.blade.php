@@ -133,7 +133,7 @@
                         <div class="sidebar-item cs-cta">
                             <h2 class="sb-title h5">{{ __('Un projet en tête ?') }}</h2>
                             <p class="cl-text-2 mb-16">{{ __('Décrivez-nous votre besoin et recevez un devis personnalisé.') }}</p>
-                            <a href="{{ route('contact.us') }}" class="tf-btn animate-btn">{{ __('Demander un devis') }}</a>
+                            <a href="{{ route('contact.us') }}" class="tf-btn animate-btn" data-quote-open>{{ __('Demander un devis') }}</a>
                         </div>
                     </div>
                 </aside>

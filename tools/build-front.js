@@ -34,6 +34,7 @@ const js = [
     'js/carousel.js',
     'js/main.js',
     'js/adjia.js',
+    'js/quote.js',
     'js/a11y.js',
 ];
 

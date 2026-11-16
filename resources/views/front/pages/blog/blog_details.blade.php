@@ -119,7 +119,7 @@
                             <div class="blog-cta cs-cta">
                                 <h2 class="h5 mb-8">{{ __('Un projet similaire ?') }}</h2>
                                 <p class="cl-text-2 mb-16">{{ __('Découvrez nos services d’impression, de découpe laser et de gravure, ou demandez directement un devis.') }}</p>
-                                <a href="{{ route('contact.us') }}" class="tf-btn animate-btn">{{ __('Demander un devis') }}</a>
+                                <a href="{{ route('contact.us') }}" class="tf-btn animate-btn" data-quote-open>{{ __('Demander un devis') }}</a>
                                 <a href="{{ route('services') }}" class="tf-btn btn-stroke">{{ __('Nos services') }}</a>
                                 <a href="{{ route('all.product') }}" class="tf-btn btn-stroke">{{ __('Nos produits') }}</a>
                             </div>

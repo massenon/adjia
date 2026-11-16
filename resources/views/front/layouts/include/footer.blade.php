@@ -40,6 +40,8 @@
                             <div class="tf-collapse-content">
                                 <ul class="footer-menu-list">
                                     <li><a href="{{ route('services') }}" class="cl-text-3 link">{{ __('Nos services') }}</a></li>
+                                    <li><a href="{{ route('realisations.index') }}" class="cl-text-3 link">{{ __('Nos réalisations') }}</a></li>
+                                    <li><a href="{{ route('contact.us') }}#contact-form" class="cl-text-3 link" data-quote-open>{{ __('Demander un devis gratuit') }}</a></li>
                                     <li><a href="{{ route('about.us') }}" class="cl-text-3 link">{{ __('À propos') }}</a></li>
                                     <li><a href="{{ route('faq') }}" class="cl-text-3 link">{{ __('FAQ') }}</a></li>
                                     <li><a href="{{ route('shipping.return') }}" class="cl-text-3 link">{{ __('Livraison & retours') }}</a></li>

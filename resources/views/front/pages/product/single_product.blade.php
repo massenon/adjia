@@ -247,6 +247,8 @@
                                                 {{ __('Commander via WhatsApp') }}
                                             </a>
                                         @endif
+                                        <a href="{{ route('contact.us') }}#contact-form" class="tf-btn type-xl btn-stroke" data-quote-open data-quote-service="autre" data-quote-product="{{ $name }}"
+                                            title="{{ __('Demander un devis gratuit pour ce produit') }}">{{ __('Demander un devis') }}</a>
                                     </div>
                                 </div>
                             </div>
