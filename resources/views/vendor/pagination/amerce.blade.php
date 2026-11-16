@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    <nav class="tf-page-pagination" role="navigation" aria-label="{{ __('Pagination') }}">
+    <nav class="tf-page-pagination" role="navigation" aria-label="{{ __('Navigation entre les pages') }}">
         @if ($paginator->onFirstPage())
             <span class="pag-item disabled" aria-disabled="true"><i class="icon icon-CaretLeft" aria-hidden="true"></i><span class="visually-hidden">{{ __('Page précédente') }}</span></span>
         @else
@@ -14,7 +14,7 @@
                     @if ($page == $paginator->currentPage())
                         <p class="pag-item active" aria-current="page">{{ $page }}</p>
                     @else
-                        <a href="{{ $url }}" class="pag-item" title="{{ __('Page') }} {{ $page }}">{{ $page }}</a>
+                        <a href="{{ $url }}" class="pag-item" title="{{ __('Aller à la page') }} {{ $page }}">{{ $page }}</a>
                     @endif
                 @endforeach
             @endif

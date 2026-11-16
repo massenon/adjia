@@ -18,6 +18,8 @@ class AdjiaContentSeeder extends Seeder
         $this->seo();
         $this->menus();
         $this->faqs();
+        $this->call(FormationsSeeder::class);
+        $this->call(RealisationsSeeder::class);
     }
 
     private function settings(): void
@@ -84,6 +86,8 @@ class AdjiaContentSeeder extends Seeder
             'shipping-return' => ['Livraison et retours', "Délais, zones de livraison et conditions de retour pour vos commandes personnalisées.", $kw . ', livraison'],
             'faq' => ['Questions fréquentes : devis, fichiers, délais et livraison', "Toutes les réponses sur la personnalisation, les formats de fichiers, les délais de fabrication, les paiements et la livraison.", $kw . ', FAQ'],
             'refund-policy' => ['Politique de remboursement', "Dans quels cas et comment obtenir un remboursement ou un échange chez ADJIA.", $kw],
+            'formations' => ['Formations : apprenez la découpe laser, la CNC, la gravure et l’impression grand format', "Formez-vous dans un vrai atelier de fabrication à Abomey-Calavi : impression grand format 3D et UV, découpe laser CO2, CNC, gravure et conception d'enseignes. Programme détaillé, durée et prix indiqués pour chaque formation.", $kw . ', formation, apprentissage, atelier'],
+            'realisations' => ['Nos réalisations : enseignes, trophées, plaques et décoration fabriqués par ADJIA', "Photos et vidéos de réalisations sorties de l'atelier ADJIA à Abomey-Calavi : enseignes lumineuses, trophées en acrylique, plaques professionnelles et décoration sur mesure.", $kw . ', réalisations, enseignes, trophées, plaques'],
             'services' => ['Nos services : impression grand format, découpe laser CO2, CNC, gravure', "Cinq savoir-faire industriels au service de vos projets : impression grand format 3D et UV, impression à la demande, découpe laser CO2, découpe CNC, gravure et marquage.", $kw . ', services'],
         ];
         foreach ($rows as $slug => [$title, $desc, $keywords]) {
@@ -108,7 +112,11 @@ class AdjiaContentSeeder extends Seeder
         }
         // Menus dynamiques : libellés français et liens relatifs (plus d'URL de production codée en dur)
         DB::table('menus')->where('en_name', 'Nos Services')->update(['fr_name' => 'Nos services', 'url' => '/services']);
-        DB::table('menus')->where('en_name', 'Formations')->update(['fr_name' => 'Formations', 'url' => '/blog']);
+        DB::table('menus')->where('en_name', 'Formations')->update(['fr_name' => 'Formations', 'url' => '/formations']);
+        // Le blog figure dans le menu principal (entrée statique « Blog », affichée par l'en-tête) : on garde son lien relatif.
+        DB::table('menus')->where('slug', 'blog')->update(['url' => '/blog']);
+        // Entrée « Réalisations » du menu dynamique (idempotent : retrouvée par son nom anglais).
+        DB::table('menus')->updateOrInsert(['en_name' => 'Realisations', 'is_static' => 0], ['fr_name' => 'Réalisations', 'url' => '/nos-realisations', 'status' => 1, 'updated_at' => now(), 'created_at' => now()]);
     }
 
     private function faqs(): void

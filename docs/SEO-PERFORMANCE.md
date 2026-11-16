@@ -78,7 +78,28 @@ Pour des mesures représentatives en local, activer OPcache et désactiver le d�
 - [ ] Contrôler un produit et une catégorie dans le test des résultats enrichis de Google (Product, FAQ, fil d'Ariane).
 - [ ] Relancer Lighthouse sur accueil, `/boutique`, une fiche produit et `/contact`.
 
+## Accueil, formations, blog et médias de l'atelier
+
+- **Médias réels** : photos de l'atelier (`uploaded_files/atelier/*.jpg`) et vidéos (`uploaded_files/atelier/videos`), décrites une seule fois dans `config/atelier.php` (alt, légende, dimensions). Les affiches des vidéos sont des images JPEG extraites des vidéos (`videos/posters`) ; elles passent par `<x-front.img>` (WebP responsive). Les vidéos `01` et `09` sont identiques (même affiche) : seule `09` n'est pas utilisée dans les pages.
+- **Vidéos** : balise `<video controls preload="none" playsinline poster=...>` (partial `front/partials/atelier-video`), lecture au clic uniquement, jamais d'autoplay ni de précharge ; la description textuelle sous la vidéo sert d'alternative. Aucun sous-titre n'est fourni : si une vidéo contient de la parole, ajouter une piste `<track kind="captions">`.
+- **Lightbox** : `js/pages/lightbox.js` ne charge PhotoSwipe (CSS + 2 scripts) qu'au premier clic sur une image d'une galerie `.js-lightbox` ; sans JavaScript le lien ouvre l'image en grand.
+- **Accueil** : sections ajoutées (diaporama atelier, comment ça marche, vidéo, réalisations, FAQ alimentée par la table `faqs` avec JSON-LD `FAQPage`, bandeaux Formation et WhatsApp). Les avis (`ProductReview` publiés) et témoignages ne s'affichent que s'il en existe ; aucune promotion ni compte à rebours. Gouttière du contenu : classe `.adjia-wrap` (16, 24, 32, 48 px selon la largeur, 1400 px maximum).
+- **Formations** : `/formations` (JSON-LD `Course` pour les formations publiées, sinon `WebPage`), `/formations/{slug}`, voir `docs/FORMATIONS.md`.
+- **Blog** : URL par slug (`/blog/{slug}`), `/blog/article/{id}` et `/blog/blog-details/{id}` redirigent en 301 ; recherche (`?q=`), filtre par mot-clé (`?tag=`), temps de lecture, JSON-LD `Article`, contenu assaini par `clean()`.
+- Piège Windows : sur un système de fichiers insensible à la casse, `__('Page')` ou `__('Pagination')` chargent les fichiers `lang/fr/page.php` et `pagination.php` et renvoient un tableau ; les libellés de la pagination Amerce ont été renommés en conséquence.
+
+### Scores Lighthouse après cette refonte (serveur de développement `php artisan serve`, sans OPcache ni compression)
+
+Performance / Accessibilité / Bonnes pratiques / SEO.
+
+| Page | Mobile | Bureau |
+|---|---|---|
+| Accueil | 56 / 100 / 100 / 100 | 87 / 100 / 100 / 100 |
+| /formations | 69 / 96 / 100 / 100 | 96 / 97 / 100 / 100 |
+
+Le temps de réponse du document (1,2 à 1,5 s) domine : il correspond à la mesure « serveur de développement » du tableau du haut (accueil mobile 56 avant cette refonte). Les mesures « comme en production » (OPcache, gzip) sont à refaire sur l'hébergement final. L'accessibilité de /formations à 96-97 provenait d'un contraste insuffisant (texte blanc sur le vert WhatsApp, gris sur encart teinté) corrigé ensuite dans `adjia.css` (texte foncé sur #25D366) ; à confirmer par une nouvelle mesure.
+
 ## Limites connues
 
 - Le score de performance mobile de l'accueil dépend du travail JavaScript du thème (jQuery, Bootstrap, Swiper, plusieurs carrousels) : un gain supplémentaire demanderait de remplacer ces bibliothèques ou de réduire le nombre de carrousels de la page.
-- La page `/services` référence une image du dossier `uploaded_files/about_us_page` absente de la base locale (dossier non versionné) : à téléverser ou remplacer.
+- La page `/services` utilisait une image du dossier `uploaded_files/about_us_page` absente de la base locale : elle est remplacée par une photo de l'atelier (`config/atelier.php`).

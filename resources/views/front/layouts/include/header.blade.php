@@ -120,6 +120,9 @@
                             <a href="{{ route('all.product') }}" class="item-link {{ Route::is('all.product*') ? 'active' : '' }}"><span class="text cus-text">{{ staticMenuName('shop') }}</span></a>
                         </li>
                         <li class="menu-item">
+                            <a href="{{ route('blog') }}" class="item-link {{ Route::is('blog*') ? 'active' : '' }}"><span class="text cus-text">{{ __('Blog') }}</span></a>
+                        </li>
+                        <li class="menu-item">
                             <a href="{{ route('contact.us') }}" class="item-link {{ Route::is('contact.us') ? 'active' : '' }}"><span class="text cus-text">{{ staticMenuName('contact') }}</span></a>
                         </li>
                     </ul>

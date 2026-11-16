@@ -7,17 +7,19 @@
     $bDesc = \Illuminate\Support\Str::limit($bIntro ?: $bPlain, 160, '');
     $bImage = asset(BlogImage() . $blog->Big_Image);
     $bAuthor = optional($blog->author)->name ?: ($allsettings['app_title'] ?? config('app.name'));
+    $bWords = str_word_count($bPlain);
+    $bRead = max(1, (int) ceil($bWords / 200));
     $bDate = $blog->created_at->locale(app()->getLocale())->translatedFormat('j F Y');
     $bTags = $blog->tags->pluck('Tag')->flatten()->filter()->unique()->values();
     $crumbs = [[__('Accueil'), route('front')], [__('Blog'), route('blog')], [\Illuminate\Support\Str::limit($bTitle, 60), null]];
-    $shareUrl = urlencode(route('blog.details', $blog->id));
+    $shareUrl = urlencode(route('blog.details', $blog->slug));
 @endphp
 @section('title', $bTitle)
 @section('description', $bDesc)
 @section('keywords', $keywords ?? '')
 @section('og_type', 'article')
 @section('og_image', $bImage)
-@section('canonical', route('blog.details', $blog->id))
+@section('canonical', route('blog.details', $blog->slug))
 
 @section('json_ld')
     @include('front.pages.partials.breadcrumb_ld', ['crumbs' => $crumbs])
@@ -25,7 +27,7 @@
     {!! json_encode([
         '@context' => 'https://schema.org',
         '@type' => 'Article',
-        'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => route('blog.details', $blog->id)],
+        'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => route('blog.details', $blog->slug)],
         'headline' => \Illuminate\Support\Str::limit($bTitle, 110, ''),
         'description' => $bDesc,
         'image' => [$bImage],
@@ -34,6 +36,7 @@
         'inLanguage' => app()->getLocale() == 'en' ? 'en' : 'fr-FR',
         'author' => ['@type' => 'Person', 'name' => $bAuthor],
         'publisher' => ['@id' => url('/') . '#organization'],
+        'wordCount' => $bWords,
         'commentCount' => $comment,
         'keywords' => $bTags->implode(', ') ?: null,
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
@@ -57,7 +60,7 @@
                 </nav>
                 <div class="nav-post-list">
                     @if ($previous_blog)
-                        <a href="{{ route('blog.details', $previous_blog->id) }}" class="link nav-post-item nav-post-prev" title="{{ __('Article précédent') }}" aria-label="{{ __('Article précédent') }}">
+                        <a href="{{ route('blog.details', $previous_blog->slug) }}" class="link nav-post-item nav-post-prev" title="{{ __('Article précédent') }}" aria-label="{{ __('Article précédent') }}">
                             <i class="icon icon-CaretLeft" aria-hidden="true"></i>
                         </a>
                     @endif
@@ -65,7 +68,7 @@
                         <i class="icon icon-SquaresFour" aria-hidden="true"></i>
                     </a>
                     @if ($next_blog)
-                        <a href="{{ route('blog.details', $next_blog->id) }}" class="link nav-post-item nav-post-next" title="{{ __('Article suivant') }}" aria-label="{{ __('Article suivant') }}">
+                        <a href="{{ route('blog.details', $next_blog->slug) }}" class="link nav-post-item nav-post-next" title="{{ __('Article suivant') }}" aria-label="{{ __('Article suivant') }}">
                             <i class="icon icon-CaretRightThin" aria-hidden="true"></i>
                         </a>
                     @endif
@@ -80,7 +83,7 @@
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="blog-image">
-                            <img width="1410" height="600" src="{{ $bImage }}" alt="{{ $bTitle }}" title="{{ $bTitle }}" fetchpriority="high">
+                            <x-front.img :path="BlogImage() . $blog->Big_Image" :alt="$bTitle" width="1410" height="600" sizes="(min-width: 1440px) 1410px, 100vw" :widths="[640, 960, 1280]" :priority="true" />
                         </div>
                     </div>
                     <div class="col-lg-8 mx-auto">
@@ -99,6 +102,11 @@
                                     <div class="meta-item meta-author">
                                         <i class="icon icon-User" aria-hidden="true"></i>
                                         <span class="text-body-1">{{ __('par') }} {{ $bAuthor }}</span>
+                                    </div>
+                                    <div class="br-line type-vertical"></div>
+                                    <div class="meta-item meta-read">
+                                        <i class="icon icon-HourglassMedium" aria-hidden="true"></i>
+                                        <span class="text-body-1">{{ $bRead }} {{ __('min de lecture') }}</span>
                                     </div>
                                 </div>
                             </header>
@@ -130,7 +138,7 @@
                                     <ul class="tf-social-icon-2">
                                         <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" rel="noopener" title="{{ __('Partager sur Facebook') }}" aria-label="{{ __('Partager sur Facebook') }}"><i class="icon icon-FacebookLogo" aria-hidden="true"></i></a></li>
                                         <li><a href="https://twitter.com/intent/tweet?url={{ $shareUrl }}&text={{ urlencode($bTitle) }}" target="_blank" rel="noopener" title="{{ __('Partager sur X') }}" aria-label="{{ __('Partager sur X') }}"><i class="icon icon-XLogo" aria-hidden="true"></i></a></li>
-                                        <li><a href="https://wa.me/?text={{ urlencode($bTitle . ' ' . route('blog.details', $blog->id)) }}" target="_blank" rel="noopener" title="{{ __('Partager sur WhatsApp') }}" aria-label="{{ __('Partager sur WhatsApp') }}"><i class="icon icon-ShareNetwork" aria-hidden="true"></i></a></li>
+                                        <li><a href="https://wa.me/?text={{ urlencode($bTitle . ' ' . route('blog.details', $blog->slug)) }}" target="_blank" rel="noopener" title="{{ __('Partager sur WhatsApp') }}" aria-label="{{ __('Partager sur WhatsApp') }}"><i class="icon icon-ShareNetwork" aria-hidden="true"></i></a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -138,14 +146,14 @@
                             @if ($previous_blog || $next_blog)
                                 <nav class="group-direc" aria-label="{{ __('Articles voisins') }}">
                                     @if ($previous_blog)
-                                        <a href="{{ route('blog.details', $previous_blog->id) }}" class="btn-direc prev link">
+                                        <a href="{{ route('blog.details', $previous_blog->slug) }}" class="btn-direc prev link">
                                             <p class="fw-semibold text-decoration-underline">{{ __('Précédent') }}</p>
                                             <p class="name-post h6 fw-medium">{{ langConverter($previous_blog->en_Title, $previous_blog->fr_Title) ?: $previous_blog->en_Title }}</p>
                                         </a>
                                     @endif
                                     @if ($previous_blog && $next_blog)<span class="br-line type-vertical"></span>@endif
                                     @if ($next_blog)
-                                        <a href="{{ route('blog.details', $next_blog->id) }}" class="btn-direc next link">
+                                        <a href="{{ route('blog.details', $next_blog->slug) }}" class="btn-direc next link">
                                             <p class="fw-semibold text-decoration-underline">{{ __('Suivant') }}</p>
                                             <p class="name-post h6 fw-medium">{{ langConverter($next_blog->en_Title, $next_blog->fr_Title) ?: $next_blog->en_Title }}</p>
                                         </a>
@@ -232,22 +240,22 @@
         </div>
     </article>
 
-    @if ($recent_blogs->count())
+    @if ($related_blogs->count())
         <section class="section-related flat-spacing" aria-labelledby="related-title">
             <div class="container">
                 <div class="sect-heading type-2 text-center">
                     <h2 class="s-title h3" id="related-title">{{ __('À lire aussi') }}</h2>
                 </div>
                 <div class="tf-grid-layout sm-col-2 lg-col-3 md-col-3">
-                    @foreach ($recent_blogs->take(3) as $rb)
+                    @foreach ($related_blogs as $rb)
                         @php $rbTitle = langConverter($rb->en_Title, $rb->fr_Title) ?: $rb->en_Title; @endphp
                         <article class="article-blog hover-img">
-                            <a href="{{ route('blog.details', $rb->id) }}" class="blog-image img-style" title="{{ $rbTitle }}">
-                                <img loading="lazy" width="450" height="307" src="{{ asset(BlogImage() . $rb->Small_Image) }}" alt="{{ $rbTitle }}" title="{{ $rbTitle }}">
+                            <a href="{{ route('blog.details', $rb->slug) }}" class="blog-image img-style" title="{{ $rbTitle }}">
+                                <x-front.img :path="BlogImage() . $rb->Small_Image" :alt="$rbTitle" width="450" height="307" sizes="(min-width: 992px) 30vw, 100vw" :widths="[320, 480, 640]" />
                             </a>
                             <div class="blog-content">
                                 <p class="entry-date text-caption-01 fw-semibold cl-text-3">{{ $rb->created_at->locale(app()->getLocale())->translatedFormat('j F Y') }}</p>
-                                <h3 class="entry-title h5"><a href="{{ route('blog.details', $rb->id) }}" class="link-underline link">{{ $rbTitle }}</a></h3>
+                                <h3 class="entry-title h5"><a href="{{ route('blog.details', $rb->slug) }}" class="link-underline link">{{ $rbTitle }}</a></h3>
                             </div>
                         </article>
                     @endforeach

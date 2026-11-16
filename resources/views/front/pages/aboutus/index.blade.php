@@ -10,6 +10,7 @@
     $pick = fn ($en, $fr) => trim((string) (langConverter($en, $fr) ?: $en));
     $aboutTitle = $about ? $pick($about->en_Title_One, $about->fr_Title_One) : '';
     $aboutText = $about ? $pick($about->en_Description_One, $about->fr_Description_One) : '';
+    $ph = config('atelier.photos');
     $aboutImg = ($about && $about->Image && file_exists(public_path(aboutUsPage() . $about->Image))) ? asset(aboutUsPage() . $about->Image) : null;
     $features = [];
     if ($feat) {
@@ -58,14 +59,16 @@
     <section class="section-main-about flat-spacing">
         <div class="container">
             <div class="row align-items-center gy-4">
-                @if ($aboutImg)
-                    <div class="col-md-6">
-                        <div class="hero-image about-img">
+                <div class="col-md-6">
+                    <div class="hero-image about-img">
+                        @if ($aboutImg)
                             <img loading="lazy" width="630" height="520" src="{{ $aboutImg }}" alt="{{ __('L’atelier et l’équipe d’Adjia Company') }}" title="{{ __('L’atelier et l’équipe d’Adjia Company') }}">
-                        </div>
+                        @else
+                            <x-front.img :path="$ph['equipe']['path']" :alt="$ph['equipe']['alt']" width="960" height="1280" sizes="(min-width: 768px) 45vw, 100vw" :widths="[480, 640, 960]" :priority="true" />
+                        @endif
                     </div>
-                @endif
-                <div class="{{ $aboutImg ? 'col-md-6' : 'col-lg-10 mx-auto' }}">
+                </div>
+                <div class="col-md-6">
                     <h2 class="text-capitalize h3 mb-16">{!! $aboutTitle !== '' ? strip_tags($aboutTitle, '<br>') : __('Précision, créativité et exigence au service de vos projets') !!}</h2>
                     @if ($aboutText !== '')
                         <div class="text-body-1 about-text">{!! clean($aboutText) !!}</div>
@@ -98,6 +101,31 @@
                     </li>
                 @endforeach
             </ul>
+        </div>
+    </section>
+
+    <section class="flat-spacing pt-0" aria-labelledby="about-atelier">
+        <div class="container">
+            <div class="sect-heading type-2 text-center">
+                <h2 class="s-title h3" id="about-atelier">{{ __('L’atelier en images') }}</h2>
+                <p class="s-desc text-body-1 cl-text-2">{{ __('Notre équipe au travail : découpe, assemblage et finition de vos enseignes. Cliquez sur une photo pour l’agrandir.') }}</p>
+            </div>
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-8">
+                    <ul class="adjia-gallery adjia-gallery-3 js-lightbox">
+                        @foreach ($ph as $photo)
+                            <li>
+                                <a href="{{ asset($photo['path']) }}" data-pswp-width="{{ $photo['width'] }}" data-pswp-height="{{ $photo['height'] }}" title="{{ $photo['alt'] }}" aria-label="{{ __('Agrandir : :label', ['label' => $photo['alt']]) }}">
+                                    <x-front.img :path="$photo['path']" :alt="$photo['alt']" width="{{ $photo['width'] }}" height="{{ $photo['height'] }}" sizes="(min-width: 992px) 22vw, 31vw" :widths="[320, 480]" />
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    @include('front.partials.atelier-video', ['key' => '07'])
+                </div>
+            </div>
         </div>
     </section>
 
@@ -212,3 +240,8 @@
         </div>
     </section>
 @endsection
+
+@push('post_script')
+    <script src="{{ asset('frontend/amerce/js/pages/lightbox.js') }}" defer data-css="{{ asset('frontend/amerce/css/photoswipe.css') }}"
+        data-lightbox="{{ asset('frontend/amerce/js/plugin/photoswipe-lightbox.umd.min.js') }}" data-pswp="{{ asset('frontend/amerce/js/plugin/photoswipe.umd.min.js') }}"></script>
+@endpush

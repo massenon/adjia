@@ -12,6 +12,8 @@ use App\Models\Admin\Product;
 use App\Models\Admin\Slider;
 use App\Models\Admin\Testimonial;
 use App\Models\Banner;
+use App\Models\Faq;
+use App\Models\ProductReview;
 use App\Models\Currency;
 use App\Models\Language;
 use App\Models\SeoSetting;
@@ -42,7 +44,31 @@ class HomeController extends Controller
             $data['best_sellings'] = $base()->where('Best_Selling', ACTIVE)->take($perPage)->get();
             $data['on_sales'] = $base()->where('On_Sale', ACTIVE)->take($perPage)->get();
             $data['featured_products'] = $base()->where('Featured_Product', ACTIVE)->take($perPage)->get();
+            // Onglets d'accueil : 8 produits actifs chacun, jamais les mêmes d'un onglet à l'autre.
+            // Nouveautés = les plus récents ; Tendance = produits « mis en avant » puis les plus récents ;
+            // Coups de cœur = sélection éditoriale (meilleures ventes cochées, promotions) : aucune donnée de vente réelle n'est utilisée.
+            $nouveautes = $base()->take(8)->get();
+            $vus = $nouveautes->pluck('id');
+            $completer = function ($prioritaires) use ($base, &$vus) {
+                $liste = $prioritaires->reject(fn ($p) => $vus->contains($p->id))->take(8);
+                if ($liste->count() < 8) {
+                    $liste = $liste->concat($base()->whereNotIn('id', $vus->concat($liste->pluck('id')))->take(8 - $liste->count())->get());
+                }
+                $vus = $vus->concat($liste->pluck('id'));
+
+                return $liste->values();
+            };
+            $data['tab_trend'] = $completer($base()->where('Featured_Product', ACTIVE)->take(30)->get());
+            $data['tab_hearts'] = $completer($base()->where('Best_Selling', ACTIVE)->take(30)->get()->concat($base()->where('On_Sale', ACTIVE)->take(30)->get())->unique('id'));
+            $data['tab_new'] = $nouveautes;
+            $data['sign_products'] = $base()->where('en_Product_Slug', 'like', 'enseigne%')->take(4)->get();
             $data['testimonial'] = Testimonial::get();
+            // Avis publiés uniquement (modérés) : la section n'apparaît que s'il y en a.
+            $data['reviews'] = ProductReview::approved()->with('product', 'user')->latest()->take(6)->get()->filter(fn ($r) => $r->product && $r->product->status == 1)->values();
+            $data['faqItems'] = Faq::orderBy('id')->take(6)->get()->map(fn ($f) => [
+                trim(langConverter($f->question, $f->question_fr) ?: $f->question),
+                trim(langConverter($f->answer, $f->answer_fr) ?: $f->answer),
+            ])->filter(fn ($f) => $f[0] !== '' && $f[1] !== '')->values()->all();
             $seo = SeoSetting::where('slug', 'home')->first();
             $data['title'] = optional($seo)->title;
             $data['description'] = optional($seo)->description;
