@@ -19,7 +19,7 @@
 .tf-product-info-wrap .variant-picker-values .size-btn { cursor: pointer; }
 .product-price-now { font-size: 28px; line-height: 36px; font-weight: 600; color: var(--primary); margin: 0; }
 .product-stock { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
-.product-stock.in { color: #1b8a3a; }
+.product-stock.in { color: #167a32; }
 .product-stock.out { color: #c0392b; }
 .product-review-card { padding: 20px 0; border-bottom: 1px solid var(--line); }
 .product-review-card .comment_info { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }

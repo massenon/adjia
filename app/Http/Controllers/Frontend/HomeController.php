@@ -35,7 +35,7 @@ class HomeController extends Controller
             $data['blogs'] = Blog::with('tags')->latest()->get();
             $data['brands'] = Brand::latest()->get();
             $data['story'] = CompanyStory::latest()->get();
-            $base = fn () => Product::with('brand', 'category', 'colors', 'sizes', 'product_tags')->latest();
+            $base = fn () => Product::with('brand', 'category', 'colors', 'sizes', 'product_tags')->where('status', 1)->latest();
             $perPage = allsetting('home_trending_page');
             $data['products'] = $base()->take(12)->get();
             $data['new_arrivals'] = $base()->where('New_Arrival', ACTIVE)->take($perPage)->get();

@@ -20,8 +20,7 @@
 /* Accessibilité (WCAG 2.2 AA) : focus visible, contraste, cibles tactiles */
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
 .bg-dark :focus-visible, .bg-primary :focus-visible, .offcanvas-footer :focus-visible { outline-color: #fff; }
-#main-content .cl-text-3, #main-content .price-old { color: #6b7075; }
-.product-stock.in { color: #167a32; }
+#main-content .cl-text-3, #main-content .price-old { color: #6b7075 !important; }
 .breadcrumbs a, .nav-icon-item, .tf-toolbar-bottom a, .footer-menu-list a { display: inline-flex; align-items: center; min-height: 24px; }
 .footer-menu-list a { padding: 3px 0; }
 .btn-open-menu, .nav-icon-item { min-width: 24px; }
@@ -43,8 +42,13 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 
 /* Carrousels : disposition avant initialisation de Swiper (supprime le décalage de mise en page) */
 .tf-swiper:not(.swiper-initialized) .swiper-wrapper { display: flex; overflow: hidden; }
-.tf-swiper:not(.swiper-initialized) .swiper-slide { flex: 0 0 calc(100% / var(--sw-n, 1)); min-width: 0; }
+.tf-swiper:not(.swiper-initialized) .swiper-slide { flex: 0 0 calc((100% - (var(--sw-n, 1) - 1) * var(--sw-gap, 0px)) / var(--sw-n, 1)); min-width: 0; margin-right: var(--sw-gap, 0px); }
 .tf-swiper[data-mobile="2"] { --sw-n: 2; }
+.tf-swiper[data-space="10"] { --sw-gap: 10px; }
+.tf-swiper[data-space="12"] { --sw-gap: 12px; }
+.tf-swiper[data-space="15"] { --sw-gap: 15px; }
+@media (min-width: 768px) { .tf-swiper[data-space-md="15"] { --sw-gap: 15px; } .tf-swiper[data-space-md="20"] { --sw-gap: 20px; } .tf-swiper[data-space-md="30"] { --sw-gap: 30px; } }
+@media (min-width: 1200px) { .tf-swiper[data-space-lg="30"] { --sw-gap: 30px; } .tf-swiper[data-space-lg="60"] { --sw-gap: 60px; } }
 @media (min-width: 576px) { .tf-swiper[data-mobile-sm="1"] { --sw-n: 1; } .tf-swiper[data-mobile-sm="2"] { --sw-n: 2; } .tf-swiper[data-mobile-sm="3"] { --sw-n: 3; } }
 @media (min-width: 768px) { .tf-swiper[data-tablet="1"] { --sw-n: 1; } .tf-swiper[data-tablet="2"] { --sw-n: 2; } .tf-swiper[data-tablet="3"] { --sw-n: 3; } .tf-swiper[data-tablet="4"] { --sw-n: 4; } }
 @media (min-width: 1200px) { .tf-swiper[data-preview="2"] { --sw-n: 2; } .tf-swiper[data-preview="4"] { --sw-n: 4; } .tf-swiper[data-preview="5"] { --sw-n: 5; } }

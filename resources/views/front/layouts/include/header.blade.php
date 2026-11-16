@@ -71,9 +71,10 @@
                             <a href="{{ route('wishlist') }}" class="nav-icon-item link" aria-label="{{ __('Favoris') }}" title="{{ __('Favoris') }}"><i class="icon icon-HeartStraight"></i></a>
                         </li>
                         <li>
-                            <a href="#shoppingCart" data-bs-toggle="offcanvas" class="nav-icon-item link shop-cart" aria-label="{{ __('Panier') }}" title="{{ __('Panier') }}">
-                                <i class="icon icon-Handbag"></i>
-                                <span class="count js-cart-count" aria-hidden="true">{{ $count }}</span>
+                            <a href="#shoppingCart" data-bs-toggle="offcanvas" class="nav-icon-item link shop-cart" title="{{ __('Panier') }}">
+                                <i class="icon icon-Handbag" aria-hidden="true"></i>
+                                <span class="visually-hidden">{{ __('Panier') }}</span>
+                                <span class="count js-cart-count">{{ $count }}</span>
                             </a>
                         </li>
                     </ul>

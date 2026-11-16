@@ -1,5 +1,6 @@
 $(window).on("load", function () {
-    $(".tf-swiper").each(function (index, element) {
+    // Les carrousels sont initialisés à l'approche du viewport (réduit le travail JavaScript au chargement).
+    function setupSwiper(element) {
         var $this = $(element);
         var laptop = $this.data("laptop") || 1;
         var preview = $this.data("preview") || 1;
@@ -154,6 +155,18 @@ $(window).on("load", function () {
                 var slideIndex = $(this).data("slide");
                 $(".tf-swiper .card-product").eq(slideIndex).toggleClass("clicked");
             });
+    }
+
+    var lazySwiper = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                lazySwiper.unobserve(entry.target);
+                setupSwiper(entry.target);
+            }
+        });
+    }, { rootMargin: "400px" }) : null;
+    $(".tf-swiper").each(function (index, element) {
+        lazySwiper ? lazySwiper.observe(element) : setupSwiper(element);
     });
 });
 
