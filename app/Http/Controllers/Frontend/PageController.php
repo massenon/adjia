@@ -13,7 +13,7 @@ class PageController extends Controller
         $page = Page::where('slug', $slug)->first();
         if(!is_null($page)) {
             $data['page'] = $page;
-            $data['title'] = $page->en_title;
+            $data['title'] = langConverter($page->en_title, $page->fr_title) ?: $page->en_title;
             $data['description'] = $page->en_title;
             $data['keywords'] = $page->en_title;
             return view('front.pages.page.index', $data);

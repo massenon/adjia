@@ -51,15 +51,15 @@ class CheckoutController extends Controller
             $data['keywords'] = $seo->keywords;
             return view('front.pages.checkout.checkout', $data);
         } else {
-            return redirect()->route('front')->with('toast_warning', 'Cart is Empty');
+            return redirect()->route('front')->with('warning', __('Votre panier est vide'));
         }
     }
 
     public function thankyouPage()
     {
-        $data['title'] = __('Order Confirmed');
-        $data['description'] = __('Order Confirmed');
-        $data['keywords'] = __('Order Confirmed');
+        $data['title'] = __('Commande confirmée');
+        $data['description'] = __('Votre commande a bien été enregistrée.');
+        $data['keywords'] = __('Commande confirmée');
         return view('front.pages.checkout.thankyou', $data);
     }
     public function checkoutOrder(Request $request)
@@ -79,12 +79,12 @@ class CheckoutController extends Controller
                 'shipping_zipcode' => 'required',
                 'shipping_country' => 'required',
             ], [
-                'shipping_name.required' => 'The name field is required.',
-                'shipping_email.required' => 'The email field is required.',
-                'shipping_street_address.required' => 'The address field is required.',
-                'shipping_state.required' => 'The state field is required.',
-                'shipping_zipcode.required' => 'The zip code field is required.',
-                'shipping_country.required' => 'The country field is required.',
+                'shipping_name.required' => 'Le nom de livraison est obligatoire.',
+                'shipping_email.required' => "L'e-mail de livraison est obligatoire.",
+                'shipping_street_address.required' => "L'adresse de livraison est obligatoire.",
+                'shipping_state.required' => 'La région de livraison est obligatoire.',
+                'shipping_zipcode.required' => 'Le code postal de livraison est obligatoire.',
+                'shipping_country.required' => 'Le pays de livraison est obligatoire.',
             ]);
 
             $user_id = Auth::id();
@@ -679,12 +679,12 @@ class CheckoutController extends Controller
     {
         $order = Order::where('Order_Number', $request->order_number)->with('order_details', 'order_details.product')->first();
         if (is_null($order)) {
-            return redirect()->back()->with('error', __('No order found!'));
+            return redirect()->back()->with('error', __('Aucune commande trouvée.'));
         }
         $data['order'] = Order::where('Order_Number', $request->order_number)->with('order_details', 'order_details.product')->first();
-        $data['title'] = __('Order Track');
-        $data['description'] = __('Order Track');
-        $data['keywords'] = __('Order Track');
+        $data['title'] = __('Suivi de commande');
+        $data['description'] = __('Suivez l’état de votre commande.');
+        $data['keywords'] = __('Suivi de commande');
         return view('front.pages.checkout.order-track', $data);
     }
 }

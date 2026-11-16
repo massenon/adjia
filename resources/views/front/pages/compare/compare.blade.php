@@ -1,135 +1,89 @@
 @extends('front.layouts.master')
-@section('title', isset($title) ? $title : 'Home')
-@section('description', isset($description) ? $description : '')
-@section('keywords', isset($keywords) ? $keywords : '')
+@section('title', $title ?? __('Comparer les produits'))
+@section('description', $description ?? '')
+@section('keywords', $keywords ?? '')
+@section('robots', 'noindex,follow')
 @section('content')
-    <!-- breadcrumb area start here  -->
-    <div class="breadcrumb-area">
+    @include('front.partials.page_title_shop', [
+        'h1' => __('Comparer les produits'),
+        'crumbs' => [[__('Comparaison'), null]],
+        'lead' => __('Comparez prix, couleurs et disponibilité côte à côte.'),
+    ])
+    @php $items = $comparelists->filter(fn($c) => $c->product); @endphp
+    <div class="flat-spacing">
         <div class="container">
-            <div class="breadcrumb-wrap text-center">
-                <h2 class="page-title">{{ __('Compare') }}</h2>
-                <ul class="breadcrumb-pages">
-                    <li class="page-item"><a class="page-item-link" href="{{ route('front') }}">{{ __('Home') }}</a></li>
-                    <li class="page-item">{{ __('Compare') }}</li>
-                </ul>
-            </div>
+            @if ($items->isEmpty())
+                @include('front.pages.compare.empty-compare')
+            @else
+                <div class="tf-table-compare overflow-auto">
+                    <table>
+                        <caption class="visually-hidden">{{ __('Tableau comparatif des produits') }}</caption>
+                        <thead>
+                            <tr class="compare-row">
+                                <th scope="col" class="compare-col"><span class="visually-hidden">{{ __('Critère') }}</span></th>
+                                @foreach ($items as $item)
+                                    @include('front.pages.compare.compare_item', ['item' => $item])
+                                @endforeach
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="compare-row">
+                                <th scope="row" class="compare-col compare-title">{{ __('Note') }}</th>
+                                @foreach ($items as $item)
+                                    @php $rate = (int) round(\App\Models\ProductReview::where('product_id', $item->product->id)->avg('rating')); @endphp
+                                    <td class="compare-col">
+                                        @if ($rate > 0)
+                                            <div class="star-wrap normal d-flex align-items-center" role="img" aria-label="{{ $rate }}/5">
+                                                @for ($i = 1; $i <= 5; $i++)<i class="icon icon-Star {{ $i <= $rate ? '' : 'cl-text-line' }}"></i>@endfor
+                                            </div>
+                                        @else
+                                            <span class="cl-text-3">{{ __('Aucun avis') }}</span>
+                                        @endif
+                                    </td>
+                                @endforeach
+                            </tr>
+                            <tr class="compare-row">
+                                <th scope="row" class="compare-col compare-title">{{ __('Prix') }}</th>
+                                @foreach ($items as $item)
+                                    <td class="compare-col compare-value"><span class="fw-semibold text-primary">{{ currencyConverter($item->product->Discount_Price ?: $item->product->Price) }}</span></td>
+                                @endforeach
+                            </tr>
+                            <tr class="compare-row">
+                                <th scope="row" class="compare-col compare-title">{{ __('Description') }}</th>
+                                @foreach ($items as $item)
+                                    <td class="compare-col compare-value"><span>{{ \Illuminate\Support\Str::limit(strip_tags(langConverter($item->product->en_About, $item->product->fr_About)), 140) }}</span></td>
+                                @endforeach
+                            </tr>
+                            <tr class="compare-row">
+                                <th scope="row" class="compare-col compare-title">{{ __('Couleurs') }}</th>
+                                @foreach ($items as $item)
+                                    <td class="compare-col compare-value"><span>{{ $item->product->colors->pluck('Name')->implode(', ') ?: '—' }}</span></td>
+                                @endforeach
+                            </tr>
+                            <tr class="compare-row">
+                                <th scope="row" class="compare-col compare-title">{{ __('Disponibilité') }}</th>
+                                @foreach ($items as $item)
+                                    <td class="compare-col compare-value"><span>{{ $item->product->Quantity > 0 ? __('En stock') : __('Sur commande') }}</span></td>
+                                @endforeach
+                            </tr>
+                            <tr class="compare-row">
+                                <th scope="row" class="compare-col compare-title">{{ __('Panier') }}</th>
+                                @foreach ($items as $item)
+                                    <td class="compare-col">
+                                        <button type="button" class="tf-btn animate-btn small js-add-to-cart" data-id="{{ $item->product->id }}">{{ __('Ajouter au panier') }}</button>
+                                    </td>
+                                @endforeach
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            @endif
         </div>
     </div>
-    <!-- breadcrumb area end here  -->
-
-    <!-- Checkout-Area -->
-    <section class="compare-page-area section">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="table_page table-responsive compare-table">
-                        <div id="compareListTable">
-                            <table class="table">
-                                <tbody>
-                                    <tr>
-                                        <td class="first-column">{{ __('Product') }}</td>
-                                        @foreach ($comparelists as $item)
-                                            <td class="product-image-title">
-                                                <div class="product-top">
-                                                    <a href="{{ route('single.product', $item->product->en_Product_Slug) }}"
-                                                        class="image"><img
-                                                            src="{{ asset(ProductImage() . $item->product->Primary_Image) }}"
-                                                            alt="Compare Product"></a>
-                                                </div>
-                                                <div>
-                                                    <h5><a href="{{ route('single.product', $item->product->en_Product_Slug) }}"
-                                                            class="title">{{ langConverter($item->product->en_Product_Name, $item->product->fr_Product_Name) }}</a>
-                                                    </h5>
-                                                </div>
-                                            </td>
-                                        @endforeach
-
-                                    </tr>
-                                    <tr>
-                                        <td class="first-column">{{ __('Description') }}</td>
-                                        @foreach ($comparelists as $item)
-                                            <td class="pro-desc">
-                                                <p>{{ langConverter($item->product->en_About, $item->product->fr_About) }}
-                                                </p>
-                                            </td>
-                                        @endforeach
-
-                                    </tr>
-                                    <tr>
-                                        <td class="first-column">{{ __('Price') }}</td>
-                                        @foreach ($comparelists as $item)
-                                            <td class="pro-price">{{ currencyConverter($item->product->Discount_Price) }}
-                                            </td>
-                                        @endforeach
-                                    </tr>
-                                    <tr>
-                                        <td class="first-column">{{ __('Color') }}</td>
-                                        @foreach ($comparelists as $item)
-                                            <td class="pro-color">
-                                                @foreach ($item->product->colors as $color)
-                                                    @if ($loop->last)
-                                                        {{ $color->Name }}
-                                                    @else
-                                                        {{ $color->Name }},
-                                                    @endif
-                                                @endforeach
-                                            </td>
-                                        @endforeach
-                                    </tr>
-                                    <tr>
-                                        <td class="first-column">{{ __('Stock') }}</td>
-                                        <input type="hidden" name="quantity" value="1" id="product_quantity">
-                                        @foreach ($comparelists as $item)
-                                            @if ($item->product->Quantity > 0)
-                                                <td class="pro-stock">{{ __('In Stock') }}</td>
-                                            @else
-                                                <td class="pro-stock">{{ __('Not Available') }}</td>
-                                            @endif
-                                        @endforeach
-                                    </tr>
-                                    <tr>
-                                        <td class="first-column">{{ __('Add To Cart') }}</td>
-                                        @foreach ($comparelists as $item)
-                                            <td class="pro-addtocart">
-                                                {{-- <a href="{{ route('single.product', $item->product->en_Product_Slug) }}"
-                                                    class="primary-btn"><span>{{ __('Add To Cart') }}</span></a> --}}
-                                                <a href="javascript:void(0)" title="{{ __('Add To Cart') }}"
-                                                    data-id="{{ $item->product->id }}"
-                                                    class="add-cart action-btn addCart primary-btn">{{ __('Add To Cart') }}</a>
-                                            </td>
-                                        @endforeach
-                                    </tr>
-                                    <tr>
-                                        <td class="first-column">{{ __('Delete') }}</td>
-                                        @foreach ($comparelists as $item)
-                                            <td class="pro-remove"><button class="bg-transparent border-0 deleteCompareList"
-                                                    data-id="{{ $item->id }}" title="Delete Item"><i
-                                                        class="fas fa-times"></i></button></td>
-                                        @endforeach
-                                    </tr>
-                                    <tr>
-                                        <td class="first-column">{{ __('Rating') }}</td>
-                                        @foreach ($comparelists as $item)
-                                            <td class="pro-ratting">
-                                                <!-- This is server side code. User can not modify it. -->
-                                                {!! productReview($item->product->id) !!}
-                                            </td>
-                                        @endforeach
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div id="deleteCompareListUrl" data-url="{{ route('compare.delete') }}"></div>
-    <div id="AddToCartIntoSession" data-url="{{ route('add.to.cart') }}"></div>
-    <div id="productImgAsset" data-url="{{ asset(ProductImage()) }}"></div>
-    @push('post_script')
-        <script src="{{ asset('frontend/assets/js/pages/compare.js') }}"></script>
-    @endpush()
 @endsection
+@push('head_css')
+    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/pages/shop-pages.css') }}">
+@endpush
+@push('post_script')
+    <script src="{{ asset('frontend/amerce/js/pages/lists.js') }}"></script>
+@endpush

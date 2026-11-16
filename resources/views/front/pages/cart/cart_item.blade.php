@@ -1,68 +1,40 @@
-<table class="table table-bordered">
-    <thead>
-    <tr>
-        <th scope="col">{{__('Product Name')}}</th>
-        <th scope="col">{{__('Price')}}</th>
-        <th scope="col">{{__('Quantity')}}</th>
-        <th scope="col">{{__('Total')}}</th>
-        <th scope="col">{{__('Remove')}}</th>
-    </tr>
-    </thead>
-    <tbody>
-    <div id="cart_ajax_load">
-        @php
-            $total=0;
-        @endphp
-        @foreach($content as $item)
-            <tr class="cart-page-item">
-                <td>
-                    <div class="single-grid-product m-0">
-                        <div class="product-top">
-                            <a href="javascript:void(0)"><img class="product-thumbnal" src="{{asset(ProductImage().$item->options->image)}}" alt="cart"></a>
-                            <div class="product-flags">
-                                <span class="product-flag sale">{{$item->options->item_tag}}</span>
-                                <span class="product-flag discount">-{{$item->options->discount_parcent}}%</span>
-                            </div>
-                        </div>
-                        <div class="product-info text-center">
-                            <h3 class="product-name"><a class="product-link" href="javascript:void(0)">{{$item->name}}</a></h3>
-                            <div class="variable-single-item color-switch">
-                                <div class="product-variable-color">
-                                    <label>
-                                        <input name="modal-product-color"
-                                               class="color-select" type="radio">
-                                        <span style="background:{{$item->options->color}};"></span>
-                                    </label>
-                                </div>
-                            </div>
-                            <ul class="size-switch">
-                                <li class="single-size active">{{$item->options->size}}</li>
-                            </ul>
-                        </div>
-                    </div>
-                </td>
-                <td>
-                    <div class="product-price text-center">
-                        <h4 class="regular-price">{{__('$')}}{{$item->weight}}</h4>
-                        <h3 class="price ">{{__('$')}} <span class="mainPrice">{{$item->price}}</span> </h3>
-                    </div>
-                </td>
-                <td>
-                    <div class="cart-quantity input-group">
-                        <div class="increase-btn dec qtybutton btn qty_decrease" data-id="{{$item->rowId}}">-</div>
-                        <input class="qty-input cart-plus-minus-box qty_value" type="text" name="qtybutton" id="qty_value" value="{{$item->qty}}" readonly />
-                        <div class="increase-btn inc qtybutton btn qty_increase" data-id="{{$item->rowId}}">+</div>
-                    </div>
-                </td>
-                <td>
-                    <h1 class="cart-table-item-total">${{$item->subtotal}}</h1>
-                </td>
-                <td><button class="delet-btn deleteItem" title="Delete Item" data-id="{{$item->rowId}}"><img src="{{asset('frontend/assets/images/close.svg')}}" alt="close" /></button></td>
-            </tr>
-            @php
-                $total += $item->subtotal;
-            @endphp
-        @endforeach
-    </div>
-    </tbody>
-</table>
+{{-- Ligne du panier : $item (Gloudemans CartItem) --}}
+@php
+    $slug = $item->options->slug ?? '';
+    $link = $slug ? route('single.product', $slug) : '#';
+    $img = asset(ProductImage() . $item->options->image);
+@endphp
+<tr class="tf-cart_item each-prd" data-row="{{ $item->rowId }}">
+    <td class="cart_product">
+        <a href="{{ $link }}" class="img-prd" title="{{ $item->name }}">
+            <img loading="lazy" width="100" height="133" src="{{ $img }}" alt="{{ $item->name }}" title="{{ $item->name }}">
+        </a>
+        <div class="infor-prd">
+            <a href="{{ $link }}" class="prd_name fw-medium link lh-24">{{ $item->name }}</a>
+            @if ($item->options->size)
+                <div class="text-caption-01"><span class="cl-text-3">{{ __('Taille') }} :</span> {{ $item->options->size }}</div>
+            @endif
+            @if ($item->options->color)
+                <div class="text-caption-01"><span class="cl-text-3">{{ __('Couleur') }} :</span>
+                    <span class="cart-swatch" style="background:{{ $item->options->color }}" role="img" aria-label="{{ __('Couleur') }} {{ $item->options->color }}"></span>
+                </div>
+            @endif
+            <button type="button" class="cart_remove tf-btn-line-3 type-primary remove js-cart-remove" data-row="{{ $item->rowId }}" aria-label="{{ __('Retirer') }} {{ $item->name }}">
+                <span class="text-caption-01 fw-semibold">{{ __('Retirer') }}</span>
+            </button>
+        </div>
+    </td>
+    <td class="cart_price each-price fw-semibold text-primary" data-cart-title="{{ __('Prix') }}">
+        {{ currencyConverter($item->price) }}
+    </td>
+    <td class="cart_quantity" data-cart-title="{{ __('Quantité') }}">
+        <div class="wg-quantity">
+            <button type="button" class="btn-quantity js-cart-dec" data-row="{{ $item->rowId }}" data-qty="{{ $item->qty }}" aria-label="{{ __('Diminuer la quantité') }}"><i class="icon icon-minus" aria-hidden="true"></i></button>
+            <input class="quantity-product" type="text" value="{{ $item->qty }}" readonly aria-label="{{ __('Quantité') }} {{ $item->name }}">
+            <button type="button" class="btn-quantity js-cart-inc" data-row="{{ $item->rowId }}" aria-label="{{ __('Augmenter la quantité') }}"><i class="icon icon-plus" aria-hidden="true"></i></button>
+        </div>
+    </td>
+    <td data-cart-title="{{ __('Total') }}">
+        <div class="cart_total fw-semibold text-primary cart-line-total">{{ currencyConverter($item->price * $item->qty) }}</div>
+    </td>
+</tr>

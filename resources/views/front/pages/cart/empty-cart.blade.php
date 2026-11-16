@@ -1,32 +1,24 @@
 @extends('front.layouts.master')
-@section('title', isset($title) ? $title : 'Home')
-@section('description', isset($description) ? $description : '')
-@section('keywords', isset($keywords) ? $keywords : '')
+@section('title', $title ?? __('Mon panier'))
+@section('description', $description ?? '')
+@section('keywords', $keywords ?? '')
+@section('robots', 'noindex,follow')
 @section('content')
-    <!-- breadcrumb area start here  -->
-    <div class="breadcrumb-area">
+    @include('front.partials.page_title_shop', [
+        'h1' => __('Mon panier'),
+        'crumbs' => [[__('Mon panier'), null]],
+    ])
+    <section class="flat-spacing-2">
         <div class="container">
-            <div class="breadcrumb-wrap text-center">
-                <h2 class="page-title">{{__('Cart')}}</h2>
-                <ul class="breadcrumb-pages">
-                    <li class="page-item"><a class="page-item-link" href="{{route('front')}}">{{__('Home')}}</a></li>
-                    <li class="page-item">{{__('Shopping Cart')}}</li>
-                </ul>
+            <div class="empty-state">
+                <span class="icon icon-Handbag" aria-hidden="true"></span>
+                <h2 class="h4 mt-16">{{ __('Votre panier est vide') }}</h2>
+                <p class="cl-text-2 mb-20">{{ __('Parcourez nos créations personnalisées pour trouver le produit idéal.') }}</p>
+                <a href="{{ route('all.product') }}" class="tf-btn animate-btn">{{ __('Voir les produits') }}</a>
             </div>
         </div>
-    </div>
-    <!-- breadcrumb area end here  -->
-
-    <!-- empty-wish-list area start here  -->
-    <div class="empty-wish-list section">
-        <div class="container">
-            <div class="empty-box-wrap text-center">
-                <img class="empty-box-img" src="{{ asset('frontend/assets/images/empty-box.png')}}" alt="empty-box" />
-                <h2 class="empty-box-title">{{__('Empty Cart!')}}</h2>
-                <p class="empty-box-content">{{__('Cart is empty. Go to product page and cart something.')}} </p>
-                <a href="{{route('front')}}" class="primary-btn">{{__('Go To Home')}}</a>
-            </div>
-        </div>
-    </div>
-    <!-- empty-wish-list area end here  -->
+    </section>
 @endsection
+@push('head_css')
+    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/pages/shop-pages.css') }}">
+@endpush

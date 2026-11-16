@@ -6,25 +6,27 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class BlogCommentRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
     public function authorize()
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array
-     */
     public function rules()
     {
         return [
-            'comment'=>'required',
+            'comment' => 'required|string|max:3000',
+            'name' => 'required_without:user_id|nullable|string|max:100',
+            'email' => 'required_without:user_id|nullable|email|max:190',
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'required' => __('Ce champ est obligatoire.'),
+            'required_without' => __('Ce champ est obligatoire.'),
+            'email' => __('Veuillez saisir une adresse e-mail valide.'),
+            'max' => __('Ce champ est trop long.'),
         ];
     }
 }

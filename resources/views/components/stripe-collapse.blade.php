@@ -1,11 +1,7 @@
-
-<label class="mt-3" for="card-element">
-    {{__('Card details:')}}
-</label>
+<label class="tf-lable fw-medium mb-8" for="cardElement">{{ __('Détails de la carte') }}</label>
 
 <div id="cardElement"></div>
 
-<small class="form-text text-muted" id="cardErrors" role="alert"></small>
+<p class="field-error" id="cardErrors" role="alert"></p>
 
 <input type="hidden" name="payment_method" id="paymentMethod">
-

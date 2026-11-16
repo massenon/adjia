@@ -1,62 +1,52 @@
 @extends('front.layouts.master')
-@section('title', isset($title) ? $title : 'Home')
-@section('description', isset($description) ? $description : '')
-@section('keywords', isset($keywords) ? $keywords : '')
+@section('title', $title ?? __('Mes avis'))
+@section('description', $description ?? '')
+@section('keywords', $keywords ?? '')
+@section('robots', 'noindex,follow')
 @section('content')
-    <!-- breadcrumb area start here  -->
-    <div class="breadcrumb-area">
-        <div class="container">
-            <div class="breadcrumb-wrap text-center">
-                <h2 class="page-title">{{__('My Review')}}</h2>
-                <ul class="breadcrumb-pages">
-                    <li class="page-item"><a class="page-item-link" href="{{route('front')}}">{{__('Home')}}</a></li>
-                    <li class="page-item">{{__('My Review')}}</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- breadcrumb area end here  -->
-
-    <!-- Profile Page area start here  -->
-    <div class="profile-page-area section">
+    @include('front.partials.page_title_shop', [
+        'h1' => __('Mes avis'),
+        'crumbs' => [[__('Mon compte'), route('user.profile')], [__('Mes avis'), null]],
+    ])
+    <section class="flat-spacing">
         <div class="container">
             <div class="row">
-                <div class="col-xl-3 col-lg-4">
+                <div class="col-lg-4 col-xl-3">
                     @include('front.layouts.include.user_profile_sidebar', ['menu' => 'review'])
                 </div>
-                <div class="col-xl-9 col-lg-8">
-                    <div class="user-profile-right-part">
-                        <div class="user-profile-content-box my-reviwe-list-box">
-
-                            <div class="d-flex justify-content-between align-items-center text-black mb-5">
-                                <h2 class="user-profile-content-title">{{__('My Review')}}</h2>
+                <div class="col-lg-8 ms-auto">
+                    <div class="my-account-content">
+                        @forelse ($reviews->filter(fn($r) => $r->product) as $review)
+                            @php
+                                $p = $review->product;
+                                $pname = langConverter($p->en_Product_Name, $p->fr_Product_Name);
+                            @endphp
+                            <article class="review-card">
+                                <a href="{{ route('single.product', $p->en_Product_Slug) }}" title="{{ $pname }}">
+                                    <img loading="lazy" width="80" height="80" src="{{ asset(ProductImage() . $p->Primary_Image) }}" alt="{{ $pname }}" title="{{ $pname }}">
+                                </a>
+                                <div>
+                                    <h2 class="h6 fw-medium"><a href="{{ route('single.product', $p->en_Product_Slug) }}" class="link">{{ $pname }}</a></h2>
+                                    <div class="star-wrap normal d-flex align-items-center my-1" role="img" aria-label="{{ (int) $review->rating }}/5">
+                                        @for ($i = 1; $i <= 5; $i++)<i class="icon icon-Star {{ $i <= (int) $review->rating ? '' : 'cl-text-line' }}"></i>@endfor
+                                    </div>
+                                    <p class="cl-text-2">{{ $review->feedback }}</p>
+                                </div>
+                            </article>
+                        @empty
+                            <div class="empty-state">
+                                <span class="icon icon-NotePencil" aria-hidden="true"></span>
+                                <h2 class="h4 mt-16">{{ __('Aucun avis pour le moment') }}</h2>
+                                <p class="cl-text-2 mb-20">{{ __('Après une livraison, vous pouvez donner votre avis depuis vos commandes.') }}</p>
+                                <a href="{{ route('user.profile.myOrder') }}" class="tf-btn animate-btn">{{ __('Voir mes commandes') }}</a>
                             </div>
-
-                            @forelse ($reviews as $review)
-                                <div class="single-review-item bg-white d-flex align-items-center">
-                                    <div class="review-left flex-shrink-0">
-                                        <a href="{{route('single.product',$review->product->id)}}"><img class="product-thumbnail" src="{{asset(ProductImage().$review->product->Primary_Image)}}" alt="product"></a>
-                                    </div>
-                                    <div class="review-right flex-grow-1">
-                                        <h4 class="product-name"><a href="{{route('single.product',$review->product->en_Product_Slug)}}">{{$review->product->en_Product_Name}}</a></h4>
-                                        <!-- This is server side code. User can not modify it. -->
-                                        {!!  reviewRating($review->id) !!}
-                                        <p>{{$review->feedback}}</p>
-                                    </div>
-                                </div>
-                            @empty
-                                <div class="single-review-item bg-white d-flex align-items-center">
-                                    <div class="review-right flex-grow-1">
-                                        <h4 class="product-name">{{__('No review yet!')}}</h4>
-                                    </div>
-                                </div>
-                            @endforelse
-
-                        </div>
+                        @endforelse
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- Profile Page area end here  -->
+    </section>
 @endsection
+@push('head_css')
+    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/pages/shop-pages.css') }}">
+@endpush

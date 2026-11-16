@@ -12,14 +12,18 @@ class ContactUsController extends Controller
     public function contactUs()
     {
         $seo = SeoSetting::where('slug', 'contact')->first();
-        $data['title'] = $seo->title;
-        $data['description'] = $seo->description;
-        $data['keywords'] = $seo->keywords;
+        $data['title'] = optional($seo)->title;
+        $data['description'] = optional($seo)->description;
+        $data['keywords'] = optional($seo)->keywords;
         return view('front.pages.contact.index', $data);
     }
 
     public function contactUsStore(ContactUsRequest $request)
     {
+        // Champ piege anti-spam : un humain ne remplit jamais ce champ masque.
+        if ($request->filled('website')) {
+            return redirect()->back()->with('success', __('Votre message a bien été envoyé. Nous vous répondons rapidement.'));
+        }
         Contactus::create([
             'FirstName' => $request->firstname,
             'LastName' => $request->lastname,
@@ -27,6 +31,6 @@ class ContactUsController extends Controller
             'ContactNumber' => $request->contact_number,
             'Message' => $request->message,
         ]);
-        return redirect()->back()->with('success', __('Successfully Sent Message!'));
+        return redirect()->back()->with('success', __('Votre message a bien été envoyé. Nous vous répondons rapidement.'));
     }
 }

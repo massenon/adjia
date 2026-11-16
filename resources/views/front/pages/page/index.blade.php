@@ -1,33 +1,33 @@
 @extends('front.layouts.master')
-@section('title', isset($title) ? $title : 'Home')
-@section('description', isset($description) ? $description : '')
-@section('keywords', isset($keywords) ? $keywords : '')
+@php
+    $pTitle = langConverter($page->en_title, $page->fr_title) ?: $page->en_title;
+    $pBody = langConverter($page->en_description, $page->fr_description) ?: $page->en_description;
+    $crumbs = [[__('Accueil'), route('front')], [$pTitle, null]];
+    $pDesc = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($pBody))), 160, '');
+@endphp
+@section('title', $pTitle)
+@section('description', $pDesc ?: $pTitle)
+@section('keywords', $keywords ?? '')
+@section('json_ld')
+    @include('front.pages.partials.breadcrumb_ld', ['crumbs' => $crumbs])
+@endsection
+@push('head_css')
+    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/adjia-pages.css') }}">
+@endpush
 @section('content')
-    <!-- breadcrumb area start here  -->
-    <div class="breadcrumb-area">
+    @include('front.pages.partials.page_title', ['crumbs' => $crumbs, 'h1' => $pTitle])
+    <section class="flat-spacing">
         <div class="container">
-            <div class="breadcrumb-wrap text-center">
-                <h2 class="page-title">{{ langConverter($page->en_title, $page->fr_title) }}</h2>
-                <ul class="breadcrumb-pages">
-                    <li class="page-item"><a class="page-item-link" href="{{ route('front') }}">{{ __('Home') }}</a></li>
-                    <li class="page-item">{{ langConverter($page->en_title, $page->fr_title) }}</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- breadcrumb area end here  -->
-
-    <!-- faq-area area start here  -->
-    <div class="faq-area section">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 col-md-12">
-                    <div class="term-conditions-info">
-                        {!! langConverter($page->en_description, $page->fr_description) !!}
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="legal-content">
+                        @include('front.pages.partials.heading_shift')
+                        {!! adjia_shift_headings($pBody) !!}
+                        <p class="mt-4"><a href="{{ route('contact.us') }}" class="link-underline link">{{ __('Une question ? Contactez-nous') }}</a>
+                            · <a href="{{ route('services') }}" class="link-underline link">{{ __('Nos services') }}</a></p>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- faq-area area end here  -->
+    </section>
 @endsection

@@ -21,6 +21,7 @@ use App\Http\Controllers\Frontend\ServiceCustomerController;
 use App\Http\Controllers\Frontend\SubscribeSessionController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\PageController;
+use App\Http\Controllers\Frontend\ServicesController;
 use App\Http\Controllers\SslCommerzPaymentController;
 
 //Route::redirect('/', '');
@@ -53,6 +54,7 @@ Route::group(['middleware' => ['is_user']], function () {
     Route::get('/stripe-collapse', [PaymentController::class, 'stripeCollapse'])->name('stripe_collapse');
 
     Route::get('about-us', [AboutUsController::class, 'aboutUS'])->name('about.us');
+    Route::get('services', [ServicesController::class, 'index'])->name('services');
 
     Route::group(['prefix' => 'user/'], function () {
         //User Sign-in and Sign-up

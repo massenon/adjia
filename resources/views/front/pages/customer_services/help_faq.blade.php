@@ -1,72 +1,85 @@
 @extends('front.layouts.master')
-@section('title', isset($title) ? $title : 'Home')
-@section('description', isset($description) ? $description : '')
-@section('keywords', isset($keywords) ? $keywords : '')
-@section('content')
-    <!-- breadcrumb area start here  -->
-    <div class="breadcrumb-area">
-        <div class="container">
-            <div class="breadcrumb-wrap text-center">
-                <h2 class="page-title">{{__('Frequently Asked Questions')}}</h2>
-                <ul class="breadcrumb-pages">
-                    <li class="page-item"><a class="page-item-link" href="{{route('front')}}">{{__('Home')}}</a></li>
-                    <li class="page-item">{{__('Frequently Asked Questions')}}</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- breadcrumb area end here  -->
+@section('title', __('Aide et questions fréquentes'))
+@section('description', __('Devis, formats de fichiers, délais de production, livraison et retours : toutes les réponses aux questions fréquentes sur nos services d’impression, de découpe laser et de gravure.'))
+@section('keywords', $keywords ?? '')
 
-    <!-- faq-area area start here  -->
-    <div class="faq-area section">
+@php
+    $crumbs = [[__('Accueil'), route('front')], [__('Service client'), route('faq')], [__('Aide & FAQ'), null]];
+    $faqItems = [];
+    foreach ($faqs as $fq) {
+        $q = trim(langConverter($fq->question, $fq->question_fr) ?: $fq->question);
+        $a = trim(langConverter($fq->answer, $fq->answer_fr) ?: $fq->answer);
+        if ($q !== '' && $a !== '') {
+            $faqItems[] = [$q, $a];
+        }
+    }
+    if (!count($faqItems)) {
+        $faqItems = [
+            [__('Comment obtenir un devis ?'), __('Décrivez votre projet via le formulaire de contact : matière, dimensions, quantité et fichier si vous en avez un. Nous vous répondons avec un devis détaillé.')],
+            [__('Quels formats de fichiers acceptez-vous ?'), __('Pour l’impression : PDF, AI, EPS, PNG ou JPG haute définition. Pour la découpe et la gravure : DXF, SVG ou AI en vectoriel.')],
+            [__('Quels sont vos délais de production ?'), __('Ils dépendent de la technique et de la quantité. Le délai est précisé sur votre devis avant toute validation.')],
+            [__('Livrez-vous partout ?'), __('Oui, nous livrons selon les zones et tarifs indiqués dans la page Livraison et retours.')],
+        ];
+    }
+@endphp
+
+@section('json_ld')
+    @include('front.pages.partials.breadcrumb_ld', ['crumbs' => $crumbs])
+    <script type="application/ld+json">
+    {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => array_map(fn ($f) => [
+            '@type' => 'Question',
+            'name' => $f[0],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($f[1])],
+        ], $faqItems),
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+    </script>
+@endsection
+
+@push('head_css')
+    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/adjia-pages.css') }}">
+@endpush
+
+@section('content')
+    @include('front.pages.partials.page_title', ['crumbs' => $crumbs, 'h1' => __('Aide et questions fréquentes'), 'lead' => __('Une réponse rapide à vos questions sur nos devis, nos délais et nos services.')])
+
+    <section class="flat-spacing">
         <div class="container">
-            <div class="row">
-                <div class="col-lg-3 col-md-4">
-                    <div class="page-menu-wrap">
-                        <ul class="menu-items">
-                            <li class="menu-item {{Route::is('terms.conditions') ? 'active' : '' }}"><a class="menu-link" href="{{route('terms.conditions')}}"><i class="menu-icon far fa-file-alt"></i>{{__('Term & Conditions')}}</a></li>
-                            <li class="menu-item {{Route::is('privacy.policy') ? 'active' : '' }}"><a class="menu-link" href="{{route('privacy.policy')}}"><i class="menu-icon far fa-file-alt"></i>{{__('Privacy Policy')}}</a></li>
-                            <li class="menu-item {{Route::is('shipping.return') ? 'active' : '' }}"><a class="menu-link" href="{{route('shipping.return')}}"><i class="menu-icon far fa-file-alt"></i>{{__('Shipping & Return')}}</a></li>
-                            <li class="menu-item {{Route::is('faq') ? 'active' : '' }}"><a class="menu-link" href="{{route('faq')}}"><i class="menu-icon far fa-file-alt"></i>{{__('FAQ')}}</a></li>
-                            <li class="menu-item {{Route::is('refund.policy') ? 'active' : '' }}"><a class="menu-link" href="{{route('refund.policy')}}"><i class="menu-icon far fa-file-alt"></i>{{__('Refund Policy')}}</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-9 col-md-8">
-                    <div class="accordion" id="accordionFaq">
-                        @foreach ($faqs as $fq)
-                            @if($loop->first)
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="heading{{$fq->id}}">
-                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{$fq->id}}" aria-expanded="true" aria-controls="collapse{{$fq->id}}">
-                                            {{langConverter($fq->question, $fq->question_fr)}}
-                                        </button>
-                                    </h2>
-                                    <div id="collapse{{$fq->id}}" class="accordion-collapse collapse show" aria-labelledby="heading{{$fq->id}}" data-bs-parent="#accordionFaq">
-                                        <div class="accordion-body">
-                                            <p class="faq-text">{{langConverter($fq->answer, $fq->answer_fr)}}</p>
-                                        </div>
+            <div class="row gy-5">
+                <div class="col-lg-3">@include('front.pages.partials.customer_menu')</div>
+                <div class="col-lg-9">
+                    <h2 class="h4 mb-16">{{ __('Questions fréquentes') }}</h2>
+                    <div class="faq-accessible" id="faq-list">
+                        @foreach ($faqItems as $i => $f)
+                            <div class="accordion-faq">
+                                <h3 class="faq-q h6 mb-0">
+                                    <button type="button" class="accordion-title {{ $i ? 'collapsed' : '' }}" data-bs-toggle="collapse"
+                                        data-bs-target="#faq-a-{{ $i }}" aria-expanded="{{ $i ? 'false' : 'true' }}"
+                                        aria-controls="faq-a-{{ $i }}" id="faq-q-{{ $i }}">
+                                        <span class="text">{{ $f[0] }}</span>
+                                        <span class="icon" aria-hidden="true"><span class="ic-accordion-custom"></span></span>
+                                    </button>
+                                </h3>
+                                <div id="faq-a-{{ $i }}" class="collapse {{ $i ? '' : 'show' }}" role="region"
+                                    aria-labelledby="faq-q-{{ $i }}" data-bs-parent="#faq-list">
+                                    <div class="accordion-body">
+                                        <p class="cl-text-2">{{ $f[1] }}</p>
                                     </div>
                                 </div>
-                            @else
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="heading{{$fq->id}}">
-                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{$fq->id}}" aria-expanded="true" aria-controls="collapse{{$fq->id}}">
-                                            {{langConverter($fq->question, $fq->question_fr)}}
-                                        </button>
-                                    </h2>
-                                    <div id="collapse{{$fq->id}}" class="accordion-collapse collapse" aria-labelledby="heading{{$fq->id}}" data-bs-parent="#accordionFaq">
-                                        <div class="accordion-body">
-                                            <p class="faq-text">{{langConverter($fq->answer, $fq->answer_fr)}}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
+                            </div>
                         @endforeach
                     </div>
+
+                    <div class="cs-cta mt-5">
+                        <h2 class="h5 mb-8">{{ __('Vous n’avez pas trouvé votre réponse ?') }}</h2>
+                        <p class="cl-text-2 mb-16">{{ __('Notre équipe vous répond rapidement par e-mail, téléphone ou WhatsApp.') }}</p>
+                        <a href="{{ route('contact.us') }}" class="tf-btn animate-btn">{{ __('Demander un devis') }}</a>
+                        <a href="{{ route('services') }}" class="tf-btn btn-stroke">{{ __('Voir nos services') }}</a>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- faq-area area end here  -->
+    </section>
 @endsection

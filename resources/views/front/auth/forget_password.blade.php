@@ -1,46 +1,44 @@
 @extends('front.layouts.master')
-@section('title', isset($title) ? $title : 'Home')
-@section('description', isset($description) ? $description : '')
-@section('keywords', isset($keywords) ? $keywords : '')
+@section('title', $title ?? __('Mot de passe oublié'))
+@section('description', $description ?? '')
+@section('keywords', $keywords ?? '')
+@section('robots', 'noindex,follow')
 @section('content')
-    <!-- breadcrumb area start here  -->
-    <div class="breadcrumb-area">
+    @include('front.partials.page_title_shop', [
+        'h1' => __('Mot de passe oublié'),
+        'crumbs' => [[__('Connexion'), route('login')], [__('Mot de passe oublié'), null]],
+    ])
+    <section class="section-log flat-spacing">
         <div class="container">
-            <div class="breadcrumb-wrap text-center">
-                <h2 class="page-title">{{ __('Forget Password')}}</h2>
-                <ul class="breadcrumb-pages">
-                    <li class="page-item"><a class="page-item-link" href="{{route('front')}}">{{ __('Home')}}</a></li>
-                    <li class="page-item">{{ __('Forget Password')}}</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- breadcrumb area end here  -->
-
-    <!-- about us area start here  -->
-    <div class="sign-in-page section">
-        <div class="container">
-            <div class="row align-items-center justify-content-center">
-                <div class="col-12 col-lg-5">
-                    <div class="login-wrap">
-                        <div class="icon d-flex align-items-center justify-content-center">
-                            <span class="far fa-user"></span>
-                        </div>
-                        <h1 class="text-center mb-4">{{ __('Forget Password')}}</h1>
-                        <form class="login-form" method="post" action="{{route('forget.password.post')}}">
+            <div class="row align-items-start gy-30">
+                <div class="col-md-6 col-lg-5 ms-auto">
+                    <div class="col-left">
+                        <h2 class="title h4 mb-10">{{ __('Réinitialiser votre mot de passe') }}</h2>
+                        <p class="cl-text-2 mb-20">{{ __('Nous vous enverrons un lien pour choisir un nouveau mot de passe.') }}</p>
+                        <form action="{{ route('forget.password.post') }}" method="post" class="form-log" novalidate>
                             @csrf
-                            <div class="form-group">
-                                <input type="email" class="form-control rounded-left" placeholder="{{__('Email')}}" name="email" required="">
+                            <div class="form-content">
+                                <fieldset class="tf-field">
+                                    <label for="forgot-email" class="tf-lable fw-medium">{{ __('Adresse e-mail') }} <span class="text-primary">*</span></label>
+                                    <input type="email" id="forgot-email" name="email" value="{{ old('email') }}" autocomplete="email" required aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}" @error('email') aria-describedby="err-email" @enderror>
+                                    @include('front.partials.field_error', ['name' => 'email'])
+                                </fieldset>
                             </div>
-
-                            <div class="form-group">
-                                <button type="submit" class="form-control btn btn-primary rounded submit px-3 primary-btn auth-btn">{{ __('Reset Password')}}</button>
-                            </div>
+                            <button type="submit" class="tf-btn animate-btn">{{ __('Envoyer le lien') }}</button>
                         </form>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-5 me-auto">
+                    <div class="col-right">
+                        <h2 class="h4 mb-8">{{ __('Vous avez retrouvé votre mot de passe ?') }}</h2>
+                        <p class="cl-text-2 mb-20">{{ __('Reconnectez-vous pour accéder à votre compte.') }}</p>
+                        <a href="{{ route('login') }}" class="tf-btn animate-btn">{{ __('Se connecter') }}</a>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- about us area end here  -->
+    </section>
 @endsection
+@push('head_css')
+    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/pages/shop-pages.css') }}">
+@endpush
