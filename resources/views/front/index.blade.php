@@ -21,7 +21,6 @@
 
 @section('content')
     @php
-        $img = asset('frontend/amerce/images');
         $cats = Category_Des_Icon();
         $pool = $products->count() ? $products : $new_arrivals;
         $lookProducts = $pool->take(4)->values();
@@ -42,8 +41,8 @@
                     <div class="swiper-slide">
                         <div class="banner-image-text type-abs style-3 overflow-hidden">
                             <a href="{{ route('all.product') }}" class="bn-image" title="{{ $sTitle }}">
-                                <img @if ($i > 1) loading="lazy" @else fetchpriority="high" @endif width="960" height="760"
-                                    src="{{ asset(SliderImage() . $slider->Background_Image) }}" alt="{{ $sTitle }}" title="{{ $sTitle }}">
+                                <x-front.img :path="SliderImage() . $slider->Background_Image" :alt="$sTitle" width="960" height="760"
+                                    sizes="(min-width: 768px) 50vw, 100vw" :widths="[640, 960, 1280]" :priority="$i === 0" :lazy="$i > 1" />
                             </a>
                             <div class="bn-content">
                                 <div class="d-grid">
@@ -76,7 +75,8 @@
                         <div class="swiper-slide">
                             <div class="category-v03 hover-img4 wow fadeInUp">
                                 <a href="{{ route('category.product', $cat->id) }}" class="cate-image img-style4" title="{{ $cName }}">
-                                    <img loading="lazy" width="372" height="490" src="{{ asset(CategoryImage() . $cat->Category_Icon) }}" alt="{{ $cName }}" title="{{ $cName }}">
+                                    <x-front.img :path="CategoryImage() . $cat->Category_Icon" :alt="$cName" width="372" height="490"
+                                        sizes="(min-width: 1200px) 20vw, (min-width: 768px) 33vw, 50vw" :widths="[320, 480, 640]" />
                                 </a>
                                 <div class="cate-content">
                                     <a href="{{ route('category.product', $cat->id) }}" class="cate_name h6 fw-medium">
@@ -137,7 +137,7 @@
                 @foreach ([['banner-lookbook-3.jpg', [[0, 'position4', 'dropend'], [1, 'position5', 'dropstart']]], ['banner-lookbook-4.jpg', [[2, 'position6', 'dropstart'], [3, 'position4', 'dropend']]]] as $look)
                     <div class="swiper-slide">
                         <div class="banner-lookbook wrap-lookbook_hover">
-                            <img class="img-banner" loading="lazy" width="960" height="600" src="{{ $img }}/section/{{ $look[0] }}" alt="{{ __('Ambiance décoration personnalisée ADJIA') }}" title="{{ __('Ambiance décoration personnalisée ADJIA') }}">
+                            <x-front.img class="img-banner" :path="'frontend/amerce/images/section/' . $look[0]" :alt="__('Ambiance décoration personnalisée ADJIA')" width="960" height="600" sizes="(min-width: 768px) 50vw, 100vw" :widths="[640, 960, 1280]" />
                             @foreach ($look[1] as $pin)
                                 @php $lp = $lookProducts->get($pin[0]); @endphp
                                 @if ($lp)
@@ -179,7 +179,7 @@
             <div class="tf-grid-layout md-col-2 xl-col-3 xl-gap-20">
                 <div class="banner-image-text type-abs style-4">
                     <a href="{{ route('contact.us') }}" class="bn-image img-style" title="{{ __('Demander un devis') }}">
-                        <img loading="lazy" width="450" height="608" src="{{ $img }}/section/banner-12.jpg" alt="{{ __('Projet sur mesure : découpe, gravure et impression') }}" title="{{ __('Projet sur mesure') }}">
+                        <x-front.img path="frontend/amerce/images/section/banner-12.jpg" :alt="__('Projet sur mesure : découpe, gravure et impression')" width="450" height="608" sizes="(min-width: 768px) 25vw, 100vw" :widths="[320, 480, 640]" />
                     </a>
                     <div class="bn-content wow fadeInUp">
                         <a href="{{ route('contact.us') }}" class="title h3 fw-medium text-white link">{{ __('Votre projet') }} <br class="d-none d-sm-block">{{ __('sur mesure') }}</a>
@@ -194,7 +194,7 @@
                             @php $bName = langConverter($bc->en_Category_Name, $bc->fr_Category_Name); @endphp
                             <div class="box-image_v03 hover-img4">
                                 <a href="{{ route('category.product', $bc->id) }}" class="box-image_img img-style4" title="{{ $bName }}">
-                                    <img loading="lazy" width="450" height="294" src="{{ asset(CategoryImage() . $bc->Category_Icon) }}" alt="{{ $bName }}" title="{{ $bName }}">
+                                    <x-front.img :path="CategoryImage() . $bc->Category_Icon" :alt="$bName" width="450" height="294" sizes="(min-width: 768px) 25vw, 50vw" :widths="[320, 480, 640]" />
                                 </a>
                                 <div class="box-image_content">
                                     <a href="{{ route('category.product', $bc->id) }}" class="title h6 fw-medium link">{{ $bName }} <i class="icon icon-ArrowUpRight"></i></a>
@@ -248,7 +248,7 @@
     {{-- Banner Countdown v02 --}}
     <div class="banner-countdown-v02">
         <div class="banner-image">
-            <img loading="lazy" width="590" height="500" src="{{ $img }}/section/banner-13.jpg" alt="{{ __('Offres de saison ADJIA') }}" title="{{ __('Offres de saison') }}">
+            <x-front.img path="frontend/amerce/images/section/banner-13.jpg" :alt="__('Offres de saison ADJIA')" width="590" height="500" sizes="(min-width: 768px) 33vw, 100vw" :widths="[320, 480, 640]" />
         </div>
         <div class="banner-content text-center flat-spacing">
             <h2 class="sub h5 text-white wow fadeInUp">{{ __('Dépêchez-vous : offres de fin de mois') }}</h2>
@@ -259,7 +259,7 @@
             <div class="wow fadeInUp"><a href="{{ route('all.product') }}" class="tf-btn btn-white">{{ __('Acheter maintenant') }}</a></div>
         </div>
         <div class="banner-image">
-            <img loading="lazy" width="590" height="500" src="{{ $img }}/section/banner-14.jpg" alt="{{ __('Créations personnalisées ADJIA') }}" title="{{ __('Créations personnalisées') }}">
+            <x-front.img path="frontend/amerce/images/section/banner-14.jpg" :alt="__('Créations personnalisées ADJIA')" width="590" height="500" sizes="(min-width: 768px) 33vw, 100vw" :widths="[320, 480, 640]" />
         </div>
     </div>
 

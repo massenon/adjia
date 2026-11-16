@@ -7,12 +7,16 @@
         "watch-poll": "mix watch -- --watch-options-poll=1000",
         "hot": "mix watch --hot",
         "prod": "npm run production",
-        "production": "mix --production"
+        "production": "mix --production",
+        "build:front": "node tools/build-front.js"
     },
     "devDependencies": {
         "axios": "^0.21",
+        "clean-css": "^5.3.3",
         "laravel-mix": "^6.0.6",
         "lodash": "^4.17.19",
-        "postcss": "^8.1.14"
+        "postcss": "^8.1.14",
+        "purgecss": "^6.0.0",
+        "terser": "^5.51.2"
     }
 }

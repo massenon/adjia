@@ -4,12 +4,8 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CheckoutOrderRequest;
-use App\Http\Services\BasePaymentService;
-use App\Http\Services\InstamojoService;
-use App\Http\Services\PaymentService;
 use App\Http\Services\Payments\OrderPaymentGateway;
-use App\Jobs\OrderConfirmMail;
-use App\Library\SslCommerz\SslCommerzNotification;
+use App\Mail\OrderConfirmationMail;
 use App\Models\Admin\Billing;
 use App\Models\Admin\Coupon;
 use App\Models\Admin\Order;
@@ -20,44 +16,55 @@ use App\Models\Currency;
 use App\Models\PaymentPlatform;
 use App\Models\SeoSetting;
 use App\Resolvers\PaymentPlatformResolver;
+use App\Services\Emails\AbandonedCartService;
+use App\Services\Emails\SafeMailer;
+use App\Support\Emails\OrderSummary;
 use Illuminate\Http\Request;
 use Gloudemans\Shoppingcart\Facades\Cart;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Session;
-use Razorpay\Api\Api;
 
 class CheckoutController extends Controller
 {
     /** Modes de commande rattachés à une commande enregistrée : slug de la plateforme => mode de paiement. */
-    private const ORDER_GATEWAYS = ['fedapay' => FEDAPAY, 'kkiapay' => KKIAPAY, 'whatsapp' => WHATSAPP];
+    public const ORDER_GATEWAYS = ['fedapay' => FEDAPAY, 'kkiapay' => KKIAPAY, 'whatsapp' => WHATSAPP];
+
+    /** Modes de paiement en ligne : un panier non payé est relancé par e-mail (si le client y a consenti). */
+    private const ONLINE_GATEWAYS = ['fedapay', 'kkiapay'];
 
     private $grand_total;
     private $discount;
     protected $paymentPlatformResolver;
-    public function __construct(PaymentPlatformResolver $paymentPlatformResolver)
+    private $mailer;
+    private $abandonedCarts;
+
+    public function __construct(PaymentPlatformResolver $paymentPlatformResolver, SafeMailer $mailer, AbandonedCartService $abandonedCarts)
     {
         $this->discount = 0;
         $this->paymentPlatformResolver = $paymentPlatformResolver;
+        $this->mailer = $mailer;
+        $this->abandonedCarts = $abandonedCarts;
     }
+
     public function checkoutPage()
     {
-        $check = Cart::count();
-        if ($check) {
-            $data['content'] = Cart::content();
-            $data['currencies'] = Currency::all();
-            $data['paymentPlatforms'] = PaymentPlatform::where('status', ACTIVE)->get();
-            $data['billing'] = Billing::where('User_Id', Auth::id())->first() ?? Auth::user();
-            $data['shipping'] = Shipping::where('User_Id', Auth::id())->first();
-            $seo = SeoSetting::where('slug', 'checkout')->first();
-            $data['title'] = $seo->title;
-            $data['description'] = $seo->description;
-            $data['keywords'] = $seo->keywords;
-            return view('front.pages.checkout.checkout', $data);
-        } else {
+        if (!Cart::count()) {
             return redirect()->route('front')->with('warning', __('Votre panier est vide'));
         }
+
+        $user = Auth::user();
+        $seo = SeoSetting::where('slug', 'checkout')->first();
+        $data['content'] = Cart::content();
+        $data['currencies'] = Currency::all();
+        $data['paymentPlatforms'] = PaymentPlatform::where('status', ACTIVE)->whereIn('slug', array_keys(self::ORDER_GATEWAYS))->get();
+        $data['billing'] = $user ? (Billing::where('User_Id', $user->id)->first() ?? $user) : null;
+        $data['title'] = optional($seo)->title;
+        $data['description'] = optional($seo)->description;
+        $data['keywords'] = optional($seo)->keywords;
+
+        return view('front.pages.checkout.checkout', $data);
     }
 
     public function thankyouPage()
@@ -67,397 +74,94 @@ class CheckoutController extends Controller
         $data['keywords'] = __('Commande confirmée');
         return view('front.pages.checkout.thankyou', $data);
     }
-    public function checkoutOrder(Request $request)
+
+    /**
+     * Enregistre la commande d'un client connecté ou invité (même formulaire, mêmes règles) puis redirige
+     * vers le moyen choisi. Les montants sont toujours recalculés ici à partir du panier de la session.
+     */
+    public function checkoutOrder(CheckoutOrderRequest $request)
     {
-        if (Auth::check()) {
-            $request->validate([
-                'billing_name' => 'required',
-                'billing_email' => 'required|email',
-                'billing_phone' => 'required|string|max:30',
-                'billing_street_address' => 'required',
-                'billing_zipcode' => 'required',
-                'billing_country' => 'required',
-
-                'shipping_name' => 'required',
-                'shipping_email' => 'required|email',
-                'shipping_street_address' => 'required',
-                'shipping_state' => 'required',
-                'shipping_zipcode' => 'required',
-                'shipping_country' => 'required',
-            ], [
-                'billing_phone.required' => 'Le numéro de téléphone est obligatoire.',
-                'shipping_name.required' => 'Le nom de livraison est obligatoire.',
-                'shipping_email.required' => "L'e-mail de livraison est obligatoire.",
-                'shipping_street_address.required' => "L'adresse de livraison est obligatoire.",
-                'shipping_state.required' => 'La région de livraison est obligatoire.',
-                'shipping_zipcode.required' => 'Le code postal de livraison est obligatoire.',
-                'shipping_country.required' => 'Le pays de livraison est obligatoire.',
-            ]);
-
-            $user_id = Auth::id();
-            try {
-                $subtotal = Cart::subtotal();
-                $tax = tax_amount($subtotal, $request->billing_country);
-                $shipping_charge = delivery_charge($request->billing_country);
-                $this->grand_total = $subtotal + $tax + $shipping_charge;
-
-                // address
-                if (hasBlillingAddress($user_id) == 1) {
-                    $billing_create = $this->updateBillingAddress($request, $user_id);
-                } else {
-                    $billing_create = $this->createBillingAddress($request, $user_id);
-                }
-                if (hasShippingAddress($user_id) == 1) {
-                    $shipping_create = $this->updateShippingAddress($request, $user_id);
-                } else {
-                    $shipping_create = $this->createShippingAddress($request, $user_id);
-                }
-
-                $billing_address = [
-                    'name' => $billing_create->Name,
-                    'email' => $billing_create->Email,
-                    'phone' => $request->billing_phone,
-                    'street' => $billing_create->Street,
-                    'state' => $billing_create->State,
-                    'zipcode' => $billing_create->Zipcode,
-                    'country' => $billing_create->Country,
-                ];
-
-                $shipping_addresss = [
-                    'name' => $shipping_create->Name,
-                    'email' => $shipping_create->Email,
-                    'street' => $shipping_create->Street,
-                    'state' => $shipping_create->State,
-                    'zipcode' => $shipping_create->Zipcode,
-                    'country' => $shipping_create->Country
-                ];
-
-                Session::put('billing_address', $billing_address);
-                Session::put('shipping_address', $shipping_addresss);
-                Session::put('checkout_email', $billing_create->Email);
-
-                do {
-                    $order_number = $this->generateRandomString(6);
-                    $exists_order_number = Order::where('Order_Number', $order_number)->exists();
-                } while ($exists_order_number);
-                if (Session::has('Coupon_Id')) {
-                    $coupon = Coupon::whereId(Session::get('Coupon_Id'))->first();
-                    if ($coupon) {
-                        $orderCoupon = Order::where('Coupon_Id', $coupon->id)->where('User_Id', $user_id)->count();
-                        if ($orderCoupon != 0) {
-                            session()->put('couponCode', null);
-                            return redirect()->back()->with('error', 'Already used coupon Code');
-                        }
-                        $this->discount = $coupon->Amount;
-                    }
-                }
-
-                session()->put('order_number', $order_number);
-                session()->put('shipping_charge', $shipping_charge);
-                session()->put('subtotal', $subtotal);
-                session()->put('discount', $this->discount);
-                session()->put('grand_total', $this->grand_total);
-                session()->put('tax', $tax);
-                if ($request->payment == 'creditcard') {
-                    session()->put('payment_method_name', STRIPE);
-                    return  $this->pay($this->grand_total * (conversion_rate('USD') ? conversion_rate('USD') : 0), $this->discount, 'USD', 2, $request->payment_method);
-                } elseif ($request->payment == 'sslcommerz') {
-                    $tran_id = uniqid();
-                    $post_data = array();
-                    $post_data['total_amount'] = $this->grand_total * (conversion_rate('BDT') ? conversion_rate('BDT') : 0); # You cant not pay less than 10
-                    $post_data['currency'] = "BDT";
-                    $post_data['tran_id'] = $tran_id; // tran_id must be unique
-
-                    # CUSTOMER INFORMATION
-                    $post_data['cus_name'] = $request->billing_name;
-                    $post_data['cus_email'] = $request->billing_email;
-                    $post_data['cus_add1'] = $request->billing_street_address;
-                    $post_data['cus_add2'] = "";
-                    $post_data['cus_city'] = $request->billing_state;
-                    $post_data['cus_state'] = $request->billing_state;
-                    $post_data['cus_postcode'] = $request->billing_zipcode;
-                    $post_data['cus_country'] = $request->billing_country;
-                    $post_data['cus_phone'] = '8801XXXXXXXXX';
-                    $post_data['cus_fax'] = "";
-
-                    # SHIPMENT INFORMATION
-                    $post_data['ship_name'] = $request->shipping_name;
-                    $post_data['ship_add1'] = $request->shipping_street_address;
-                    $post_data['ship_add2'] = "";
-                    $post_data['ship_city'] = $request->shipping_state;
-                    $post_data['ship_state'] = $request->shipping_state;
-                    $post_data['ship_postcode'] = $request->shipping_zipcode;
-                    $post_data['ship_phone'] = "";
-                    $post_data['ship_country'] = $request->shipping_country;
-
-                    $post_data['shipping_method'] = "sslcommerz";
-                    $post_data['product_name'] = "Computer";
-                    $post_data['product_category'] = "Goods";
-                    $post_data['product_profile'] = "physical-goods";
-
-                    $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, SSLCOMMERZ, $post_data['tran_id']);
-
-                    $sslc = new SslCommerzNotification();
-                    $payment_options = $sslc->makePayment($post_data, 'hosted');
-                    if (!is_array($payment_options)) {
-                        print_r($payment_options);
-                        $payment_options = array();
-                    }
-                } elseif ($request->payment == 'paypal') {
-                    session()->put('payment_method_name', PAYPAL);
-                    return  $this->pay($this->grand_total * (conversion_rate('USD') ? conversion_rate('USD') : 0), $this->discount, 'USD', 1, $request->payment_method);
-                } elseif ($request->payment == MOLLIE) {
-                    $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, MOLLIE);
-                    $object = [
-                        'id' => $order_number,
-                        'payment_method' => MOLLIE,
-                        'currency' => 'USD'
-                    ];
-                    $total = $this->grand_total * (conversion_rate('USD') ? conversion_rate('USD') : 0);
-                    $total = number_format($total, 2, '.', '');
-                    $getWay = new BasePaymentService($object);
-                    $responseData = $getWay->makePayment($total);
-
-                    if ($responseData['success']) {
-                        $order = Order::where('Order_Number', $order_number)->first();
-                        $order->txn = $responseData['payment_id'];
-                        $order->save();
-                        return Redirect::away($responseData['redirect_url']);
-                    } else {
-                        return redirect()->back()->with('error', 'Something went wrong!');
-                    }
-                } elseif ($request->payment == PAYSTACK) {
-                    $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, PAYSTACK);
-                    $object = [
-                        'id' => $order_number,
-                        'payment_method' => PAYSTACK,
-                        'currency' => 'NGN'
-                    ];
-                    $total = $this->grand_total * (conversion_rate('NGN') ? conversion_rate('NGN') : 0);
-                    $total = number_format($total, 2, '.', '');
-                    $getWay = new BasePaymentService($object);
-                    $responseData = $getWay->makePayment($total);
-
-                    if ($responseData['success']) {
-                        $order = Order::where('Order_Number', $order_number)->first();
-                        $order->txn = $responseData['payment_id'];
-                        $order->save();
-                        return Redirect::away($responseData['redirect_url']);
-                    } else {
-                        return redirect()->back()->with('error', 'Something went wrong!');
-                    }
-                } elseif ($request->payment == INSTAMOJO) {
-                    $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, INSTAMOJO);
-                    $object = [
-                        'id' => $order_number,
-                        'payment_method' => INSTAMOJO,
-                        'currency' => 'INR'
-                    ];
-                    $total = $this->grand_total * (conversion_rate('INR') ? conversion_rate('INR') : 0);
-                    $total = number_format($total, 2, '.', '');
-                    $getWay = new InstamojoService($object);
-                    $responseData = $getWay->makePayment($total);
-
-                    if ($responseData['success']) {
-                        $order = Order::where('Order_Number', $order_number)->first();
-                        $order->txn = $responseData['payment_id'];
-                        $order->save();
-                        return Redirect::away($responseData['redirect_url']);
-                    } else {
-                        return redirect()->back()->with('error', 'Something went wrong!');
-                    }
-                } elseif ($request->payment == 'COD') {
-                    return $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, COD);
-                } elseif ($request->payment == 'bank') {
-                    if ($request->bank_transaction_number != null) {
-                        return $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, BANK_TRANSFER, $request->bank_transaction_number);
-                    } else {
-                        return redirect()->back()->with('error', 'Bank Transaction Number is Required.');
-                    }
-                } elseif ($request->payment == 'razorpay') {
-                    $api = new Api(env('RAZORPAY_KEY'), env('RAZORPAY_SECRET'));
-                    $payment = $api->payment->fetch($request->razorpay_payment_id);
-                    try {
-                        $response = $api->payment->fetch($request->razorpay_payment_id)->capture(array('amount' => $payment['amount']));
-                        return $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, RAZORPAY, $request->razorpay_payment_id);
-                    } catch (\Exception $e) {
-                        return redirect()->back()->with('error', 'something went wrong in razorpay.');
-                    }
-                } elseif (isset(self::ORDER_GATEWAYS[$request->payment])) {
-                    return $this->placeGatewayOrder($request->payment, $order_number, $shipping_charge, $tax, $subtotal);
-                } else {
-                    return redirect()->back()->with('error', 'Payment method is required');
-                }
-            } catch (\Exception $e) {
-                return redirect()->back()->with('error', 'Something went wrong');
-            }
-        } else {
-            return redirect()->back()->with('error', 'Please sign in');
+        if (!Cart::count()) {
+            return redirect()->route('front')->with('warning', __('Votre panier est vide'));
         }
-    }
 
-    public function guestCheckoutOrder(Request $request)
-    {
-        $request->validate([
-            'billing_name' => 'required',
-            'billing_email' => 'required|email',
-            'billing_street_address' => 'required',
-            'billing_zipcode' => 'required',
-            'billing_country' => 'required',
-
-            'shipping_name' => 'required',
-            'shipping_email' => 'required|email',
-            'shipping_street_address' => 'required',
-            'shipping_state' => 'required',
-            'shipping_zipcode' => 'required',
-            'shipping_country' => 'required',
-        ], [
-            'shipping_name' => 'The name field is required.',
-            'shipping_email' => 'The email field is required.',
-            'shipping_street_address' => 'The address field is required.',
-            'shipping_state' => 'The state field is required.',
-            'shipping_zipcode' => 'The zip code field is required.',
-            'shipping_country' => 'The country field is required.',
-        ]);
-
-        $billing_address = [
-            'name' => $request->billing_name,
-            'email' => $request->billing_email,
-            'street' => $request->billing_street_address,
-            'state' => $request->billing_state,
-            'zipcode' => $request->billing_zipcode,
-            'country' => $request->billing_country,
-        ];
-
-        $shipping_addresss = [
-            'name' => $request->shipping_name,
-            'email' => $request->shipping_email,
-            'street' => $request->shipping_street_address,
-            'state' => $request->shipping_state,
-            'zipcode' => $request->shipping_zipcode,
-            'country' => $request->shipping_country
-        ];
-        Session::put('billing_address', $billing_address);
-        Session::put('shipping_address', $shipping_addresss);
-        Session::put('checkout_email', $request->billing_email);
-
-        $subtotal = Cart::subtotal();
+        $subtotal = (float) Cart::subtotal();
         $tax = tax_amount($subtotal, $request->billing_country);
         $shipping_charge = delivery_charge($request->billing_country);
         $this->grand_total = $subtotal + $tax + $shipping_charge;
 
+        $coupon = $this->applicableCoupon();
+        if ($coupon === false) {
+            return redirect()->back()->withInput()->with('error', __('Ce code promo a déjà été utilisé.'));
+        }
+        $this->discount = $coupon ? min((float) $coupon->Amount, $this->grand_total) : 0;
+
+        $this->rememberAddresses($request);
+
         do {
             $order_number = $this->generateRandomString(6);
-            $exists_order_number = Order::where('Order_Number', $order_number)->exists();
-        } while ($exists_order_number);
+        } while (Order::where('Order_Number', $order_number)->exists());
 
-        if (Auth::check() && Session::has('Coupon_Id')) {
-            $user_id = Auth::id();
-            if (hasBlillingAddress($user_id) == 1) {
-                $this->updateBillingAddress($request, $user_id);
-            } else {
-                $this->createBillingAddress($request, $user_id);
-            }
+        return $this->placeGatewayOrder($request, $order_number, $shipping_charge, $tax, $subtotal);
+    }
 
-            if (hasShippingAddress($user_id) == 1) {
-                $this->updateShippingAddress($request, $user_id);
-            } else {
-                $this->createShippingAddress($request, $user_id);
-            }
-            $coupon = Coupon::whereId(Session::get('Coupon_Id'))->first();
-            if ($coupon) {
-                $orderCoupon = Order::where('Coupon_Id', $coupon->id)->where('User_Id', $user_id)->count();
-                if ($orderCoupon != 0) {
-                    session()->put('couponCode', null);
-                    return redirect()->back()->with('error', 'Already used coupon Code');
-                }
-                $this->discount = $coupon->Amount;
-            }
+    /** Route « valider-invite » : même traitement que pour un client connecté (la commande invité est native). */
+    public function guestCheckoutOrder(CheckoutOrderRequest $request)
+    {
+        return $this->checkoutOrder($request);
+    }
+
+    /**
+     * Coupon de la session : null s'il n'y en a pas, false s'il a déjà servi à ce client.
+     *
+     * @return Coupon|null|false
+     */
+    private function applicableCoupon()
+    {
+        $coupon = Auth::check() && Session::has('Coupon_Id') ? Coupon::whereId(Session::get('Coupon_Id'))->first() : null;
+        if ($coupon && Order::where('Coupon_Id', $coupon->id)->where('User_Id', Auth::id())->exists()) {
+            session()->put('couponCode', null);
+
+            return false;
         }
 
-        session()->put('order_number', $order_number);
-        session()->put('shipping_charge', $shipping_charge);
-        session()->put('subtotal', $subtotal);
-        session()->put('discount', $this->discount);
-        session()->put('grand_total', $this->grand_total);
-        session()->put('tax', $tax);
+        return $coupon;
+    }
 
-        if ($request->payment == 'creditcard') {
-            session()->put('payment_method_name', STRIPE);
-            return  $this->pay($this->grand_total, $this->discount, 'USD', 2, $request->payment_method);
-        } elseif ($request->payment == 'sslcommerz') {
-            $tran_id = uniqid();
-            $post_data = array();
-            $post_data['total_amount'] = $this->grand_total; # You cant not pay less than 10
-            $post_data['currency'] = "BDT";
-            $post_data['tran_id'] = $tran_id; // tran_id must be unique
+    /**
+     * Garde l'adresse saisie pour la commande (session) et, pour un client connecté, pour ses prochains achats.
+     * L'adresse de livraison est celle de facturation : un seul bloc à remplir.
+     */
+    private function rememberAddresses(CheckoutOrderRequest $request): void
+    {
+        $address = [
+            'name' => $request->billing_name,
+            'email' => $request->billing_email,
+            'phone' => $request->billing_phone,
+            'street' => $request->billing_street_address,
+            'state' => $request->billing_state,
+            'zipcode' => null,
+            'country' => $request->billing_country,
+        ];
+        Session::put('billing_address', $address);
+        Session::put('shipping_address', $address);
+        Session::put('checkout_email', $request->billing_email);
+        Session::forget(['billing_id', 'shipping_id']);
 
-            # CUSTOMER INFORMATION
-            $post_data['cus_name'] = $request->billing_name;
-            $post_data['cus_email'] = $request->billing_email;
-            $post_data['cus_add1'] = $request->billing_street_address;
-            $post_data['cus_add2'] = "";
-            $post_data['cus_city'] = $request->billing_state;
-            $post_data['cus_state'] = $request->billing_state;
-            $post_data['cus_postcode'] = $request->billing_zipcode;
-            $post_data['cus_country'] = $request->billing_country;
-            $post_data['cus_phone'] = '8801XXXXXXXXX';
-            $post_data['cus_fax'] = "";
-
-            # SHIPMENT INFORMATION
-            $post_data['ship_name'] = $request->shipping_name;
-            $post_data['ship_add1'] = $request->shipping_street_address;
-            $post_data['ship_add2'] = "";
-            $post_data['ship_city'] = $request->shipping_state;
-            $post_data['ship_state'] = $request->shipping_state;
-            $post_data['ship_postcode'] = $request->shipping_zipcode;
-            $post_data['ship_phone'] = "";
-            $post_data['ship_country'] = $request->shipping_country;
-
-            $post_data['shipping_method'] = "sslcommerz";
-            $post_data['product_name'] = "Computer";
-            $post_data['product_category'] = "Goods";
-            $post_data['product_profile'] = "physical-goods";
-
-            $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, SSLCOMMERZ, $post_data['tran_id']);
-
-            $sslc = new SslCommerzNotification();
-            $payment_options = $sslc->makePayment($post_data, 'hosted');
-            if (!is_array($payment_options)) {
-                print_r($payment_options);
-                $payment_options = array();
-            }
-        } elseif ($request->payment == 'paypal') {
-            session()->put('payment_method_name', PAYPAL);
-            return  $this->pay($this->grand_total, $this->discount, 'USD', 1, $request->payment_method);
-        } elseif ($request->payment == 'COD') {
-            return $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, COD);
-        } elseif ($request->payment == 'bank') {
-            if ($request->bank_transaction_number != null) {
-                return $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, BANK_TRANSFER, $request->bank_transaction_number);
-            } else {
-                return redirect()->back()->with('error', 'Bank Transaction Number is Required.');
-            }
-        } elseif ($request->payment == 'razorpay') {
-            $api = new Api(env('RAZORPAY_KEY'), env('RAZORPAY_SECRET'));
-            $payment = $api->payment->fetch($request->razorpay_payment_id);
-            try {
-                $response = $api->payment->fetch($request->razorpay_payment_id)->capture(array('amount' => $payment['amount']));
-                return $this->orderCreateCall($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, RAZORPAY, $request->razorpay_payment_id);
-            } catch (\Exception $e) {
-                return redirect()->back()->with('error', 'Something went wrong in razorpay.');
-            }
-        } else {
-            return redirect()->back()->with('error', 'Payment Failed');
+        if (Auth::check()) {
+            $columns = ['Name' => $address['name'], 'Email' => $address['email'], 'Street' => $address['street'], 'State' => $address['state'], 'Country' => $address['country']];
+            Session::put('billing_id', Billing::updateOrCreate(['User_Id' => Auth::id()], $columns)->id);
+            Session::put('shipping_id', Shipping::updateOrCreate(['User_Id' => Auth::id()], $columns)->id);
         }
     }
 
     /**
      * Enregistre la commande (en attente, montant recalculé depuis le panier) puis redirige
-     * vers le moyen choisi : FedaPay, KKiaPay ou WhatsApp.
+     * vers le moyen choisi : FedaPay, KKiaPay ou WhatsApp. En cas d'échec, le panier reste intact.
      */
-    private function placeGatewayOrder(string $slug, $order_number, $shipping_charge, $tax, $subtotal)
+    private function placeGatewayOrder(CheckoutOrderRequest $request, $order_number, $shipping_charge, $tax, $subtotal)
     {
+        $slug = $request->payment;
         $platform = PaymentPlatform::where('slug', $slug)->where('status', ACTIVE)->first();
         $gateway = $platform ? $this->paymentPlatformResolver->resolveService($platform->id) : null;
         if (!$gateway instanceof OrderPaymentGateway || !$gateway->isConfigured()) {
@@ -466,13 +170,27 @@ class CheckoutController extends Controller
 
         $result = $this->orederCreate($order_number, $shipping_charge, $tax, $subtotal, $this->discount, $this->grand_total, self::ORDER_GATEWAYS[$slug], PAYMENT_PENDING);
         if (!$result['success']) {
-            return redirect()->back()->with('error', __('Votre commande n’a pas pu être enregistrée.'));
+            return redirect()->back()->withInput()->with('error', __('Votre commande n’a pas pu être enregistrée. Votre panier est conservé : vous pouvez réessayer.'));
+        }
+        $order = $result['order'];
+
+        if (!Auth::check()) {
+            // Un invité n'a pas de compte : la session prouve qu'il est l'auteur de la commande (retours de paiement).
+            Session::push('guest_orders', $order->Order_Number);
+        }
+        if ($request->boolean('reminder_consent') && in_array($slug, self::ONLINE_GATEWAYS, true)) {
+            $this->abandonedCarts->capture(Cart::content(), [
+                'name' => $request->billing_name,
+                'email' => $request->billing_email,
+                'phone' => $request->billing_phone,
+            ], Auth::id(), $order);
         }
         session()->forget('Coupon_Id');
         Cart::destroy();
+        $this->mailer->send((new OrderSummary($order))->email(), new OrderConfirmationMail($order));
 
         try {
-            return redirect()->away($gateway->initiate($result['order']));
+            return redirect()->away($gateway->initiate($order));
         } catch (\Throwable $e) {
             Log::error('paiement.initialisation_impossible', ['commande' => $order_number, 'mode' => $slug, 'erreur' => get_class($e)]);
             return redirect()->route('front')->with('error', __('Votre commande :number est enregistrée, mais le paiement n’a pas pu démarrer. Contactez-nous pour la finaliser.', ['number' => $order_number]));
@@ -530,19 +248,6 @@ class CheckoutController extends Controller
         return redirect()->back()->with('error', 'Order not accepted');
     }
 
-    public function orderConfirmMail($order)
-    {
-        $ship = json_decode($order->shipping_address, true);
-        $data['userName'] = $ship['name'] ?? null;
-        $data['userEmail'] = $ship['email'] ?? null;
-        $data['order'] = $order;
-        $data['companyName'] = isset(allsetting()['app_title']) && !empty(allsetting()['app_title']) ? allsetting()['app_title'] : __('Company Name');
-        $data['subject'] = __('Order Confirm Mail');
-        $data['data'] = $order->Order_Number;
-        $data['template'] = 'email.order-confirm';
-        dispatch(new OrderConfirmMail($data))->onQueue('email-send');
-    }
-
     public function paymentStatus($payment_method)
     {
         if ($payment_method == STRIPE || $payment_method == PAYPAL) {
@@ -551,71 +256,76 @@ class CheckoutController extends Controller
         return PAYMENT_PENDING;
     }
 
+    /**
+     * Enregistre la commande et ses lignes dans une transaction : en cas d'erreur rien n'est écrit
+     * et le panier de la session reste intact.
+     */
     public function orederCreate($order_number, $shipping_charge, $tax, $subtotal, $discount, $grand_total, $payment_method, $payment_status, $txn = null)
     {
         $data = ['success' => false, 'data' => []];
-        $order = Order::create([
-            'Order_Number' => $order_number,
-            'User_Id' => Auth::check() ? Auth::id() : null,
-            'Billing_Id' => session('billing_id'),
-            'Shipping_Id' => session('shipping_id'),
-            'billing_address' => json_encode(Session::get('billing_address'), true),
-            'shipping_address' => json_encode(Session::get('shipping_address'), true),
-            'Delivery_Charge' => $shipping_charge,
-            'Tax' => $tax,
-            'Sub_Total' => $subtotal,
-            'Coupon_Id' => Session::get('Coupon_Id'),
-            'Coupon_Amount' => $discount,
-            'Grand_Total' => $grand_total - $discount,
-            'Is_Free_Delivery' => false,
-            'Is_Order_Successful' => false,
-            'Is_Order_Completed' => false,
-            'Payment_Method' => $payment_method,
-            'Payment_Status' => $payment_status,
-            'Order_Status' => ORDER_PENDING,
-            'txn' => $txn != null ? $txn : randomString(8),
-        ]);
-        if ($order) {
-            session()->put('Coupon_Id', null);
-            session()->put('couponCode', null);
-            session()->put('CouponAmount', 0);
-            session()->put('order_id', $order->id);
-            session()->put('checkout_number', $order->Order_Number);
-            $content = Cart::content();
-            foreach ($content as $item) {
-                $this->subQtyProduct($item->id, $item->qty);
-                OrderDetails::create([
-                    'Order_Id' => $order->id,
-                    'Product_Id' => $item->id,
-                    'Product_Name' => $item->name,
-                    'Image' => $item->options->image,
-                    'Price' => $item->price,
-                    'Color' => $item->options->color,
-                    'Size' => $item->options->size,
-                    'Quantity' => $item->qty,
-                    'Total_Price' => $item->price * $item->qty,
+        try {
+            $order = DB::transaction(function () use ($order_number, $shipping_charge, $tax, $subtotal, $discount, $grand_total, $payment_method, $payment_status, $txn) {
+                $order = Order::create([
+                    'Order_Number' => $order_number,
+                    'User_Id' => Auth::check() ? Auth::id() : null,
+                    'Billing_Id' => session('billing_id'),
+                    'Shipping_Id' => session('shipping_id'),
+                    'billing_address' => json_encode(Session::get('billing_address'), true),
+                    'shipping_address' => json_encode(Session::get('shipping_address'), true),
+                    'Delivery_Charge' => $shipping_charge,
+                    'Tax' => $tax,
+                    'Sub_Total' => $subtotal,
+                    'Coupon_Id' => Session::get('Coupon_Id'),
+                    'Coupon_Amount' => $discount,
+                    'Grand_Total' => $grand_total - $discount,
+                    'Is_Free_Delivery' => false,
+                    'Is_Order_Successful' => false,
+                    'Is_Order_Completed' => false,
+                    'Payment_Method' => $payment_method,
+                    'Payment_Status' => $payment_status,
+                    'Order_Status' => ORDER_PENDING,
+                    'txn' => $txn != null ? $txn : randomString(8),
                 ]);
-            }
-            $data['success'] = true;
-            $data['order'] = $order;
+                foreach (Cart::content() as $item) {
+                    $this->subQtyProduct($item->id, $item->qty);
+                    OrderDetails::create([
+                        'Order_Id' => $order->id,
+                        'Product_Id' => $item->id,
+                        'Product_Name' => $item->name,
+                        'Image' => $item->options->image,
+                        'Price' => $item->price,
+                        'Color' => $item->options->color,
+                        'Size' => $item->options->size,
+                        'Quantity' => $item->qty,
+                        'Total_Price' => $item->price * $item->qty,
+                    ]);
+                }
+
+                return $order;
+            });
+        } catch (\Throwable $e) {
+            Log::error('commande.enregistrement_impossible', ['commande' => $order_number, 'erreur' => get_class($e)]);
+
+            return $data;
         }
-        // mail
-        $this->orderConfirmMail($order);
+
+        session()->put('Coupon_Id', null);
+        session()->put('couponCode', null);
+        session()->put('CouponAmount', 0);
+        session()->put('order_id', $order->id);
+        session()->put('checkout_number', $order->Order_Number);
+        $data['success'] = true;
+        $data['order'] = $order;
+
         return $data;
     }
 
     public function subQtyProduct($product_id, $qty)
     {
         $product = Product::whereId($product_id)->first();
-        $new_qty = $product->Quantity - $qty;
-        if ($new_qty < 1) {
-            $nn_qty = 0;
-        } else {
-            $nn_qty = $new_qty;
+        if ($product) {
+            $product->update(['Quantity' => max(0, $product->Quantity - $qty)]);
         }
-        $product->update([
-            'Quantity' => $nn_qty,
-        ]);
     }
 
     public function redirectStripePage()
@@ -623,60 +333,6 @@ class CheckoutController extends Controller
         $data['currencies'] = Currency::all();
         $data['paymentPlatforms'] = PaymentPlatform::all();
         return view('front.pages.checkout.stripe', $data);
-    }
-
-    public function createBillingAddress($request, $user_id)
-    {
-        return  Billing::create([
-            'User_Id' => $user_id,
-            'Name' => $request->billing_name,
-            'Email' => $request->billing_email,
-            'Street' => $request->billing_street_address,
-            'State' => $request->billing_state,
-            'Zipcode' => $request->billing_zipcode,
-            'Country' => $request->billing_country,
-        ]);
-    }
-
-    public function updateBillingAddress($request, $user_id)
-    {
-        $billing = Billing::where('User_Id', $user_id)->first();
-        $billing->update([
-            'Name' => $request->billing_name,
-            'Email' => $request->billing_email,
-            'Street' => $request->billing_street_address,
-            'State' => $request->billing_state,
-            'Zipcode' => $request->billing_zipcode,
-            'Country' => $request->billing_country,
-        ]);
-        return $billing;
-    }
-
-    public function createShippingAddress($request, $user_id)
-    {
-        return Shipping::create([
-            'User_Id' => $user_id,
-            'Name' => $request->shipping_name,
-            'Email' => $request->shipping_email,
-            'Street' => $request->shipping_street_address,
-            'State' => $request->shipping_state,
-            'Zipcode' => $request->shipping_zipcode,
-            'Country' => $request->shipping_country
-        ]);
-    }
-
-    public function updateShippingAddress($request, $user_id)
-    {
-        $shipping = Shipping::where('User_Id', $user_id)->first();
-        $shipping->update([
-            'Name' => $request->shipping_name,
-            'Email' => $request->shipping_email,
-            'Street' => $request->shipping_street_address,
-            'State' => $request->shipping_state,
-            'Zipcode' => $request->shipping_zipcode,
-            'Country' => $request->shipping_country
-        ]);
-        return $shipping;
     }
 
     public  function generateRandomString($length = 20)

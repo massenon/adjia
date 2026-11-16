@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ReviewStoreRequest;
 use App\Models\Admin\Order;
 use App\Models\ProductReview;
+use App\Services\Reviews\ReviewService;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -100,27 +101,10 @@ class UserProfileController extends Controller
         return view('front.pages.user_profile.track_my_order', $data);
     }
 
-    public function reviewStore(ReviewStoreRequest $request)
+    public function reviewStore(ReviewStoreRequest $request, ReviewService $reviews)
     {
-        $prev_review = ProductReview::where('product_id', $request->product_id)->where('user_id', Auth::id())->first();
-        if (!empty($prev_review)) {
-            $update = $prev_review->update([
-                'feedback' => $request->feedback,
-                'rating' => $request->rating,
-            ]);
-            if (!empty($update)) {
-                return redirect()->back()->with('success', 'Your review is successfully updated!');
-            }
-        }
-        $store = ProductReview::create([
-            'feedback' => $request->feedback,
-            'rating' => $request->rating,
-            'product_id' => $request->product_id,
-            'user_id' => Auth::id(),
-        ]);
-        if (!empty($store)) {
-            return redirect()->back()->with('success', 'Review Successfully');
-        }
-        return redirect()->back()->with('error', 'Something went wrong!');
+        $reviews->submit(Auth::id(), (int) $request->product_id, (int) $request->rating, $request->feedback);
+
+        return redirect()->back()->with('success', __('Merci ! Votre avis a bien été reçu. Il sera publié après relecture par notre équipe.'));
     }
 }

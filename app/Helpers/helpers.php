@@ -618,7 +618,7 @@ if (!function_exists('reviewRating')) {
 if (!function_exists('productReview')) {
     function productReview($product_id)
     {
-        $review = ProductReview::where('product_id', $product_id)->avg('rating');
+        $review = ProductReview::approved()->where('product_id', $product_id)->avg('rating');
         $html = '';
         if (round($review) == 1) {
             $html =  '<ul class="product-review">
@@ -692,7 +692,7 @@ if (!function_exists('reviewStar')) {
 if (!function_exists('productReviewNumber')) {
     function productReviewNumber($product_id)
     {
-        $review = ProductReview::where('product_id', $product_id)->avg('rating');
+        $review = ProductReview::approved()->where('product_id', $product_id)->avg('rating');
 
         return round($review, 1);
     }
@@ -701,7 +701,7 @@ if (!function_exists('productReviewNumber')) {
 if (!function_exists('productReviewerNumber')) {
     function productReviewerNumber($product_id)
     {
-        $review = ProductReview::where('product_id', $product_id)->count();
+        $review = ProductReview::approved()->where('product_id', $product_id)->count();
 
         return $review;
     }

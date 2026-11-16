@@ -53,7 +53,7 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(base_path('routes/admin/admin.php'));
 
             // Modules ajoutés par la refonte (un fichier par domaine, pour éviter les conflits de fusion)
-            foreach (['payments', 'admin/crm'] as $module) {
+            foreach (['payments', 'admin/crm', 'emails'] as $module) {
                 if (file_exists(base_path("routes/{$module}.php"))) {
                     Route::middleware('web')->group(base_path("routes/{$module}.php"));
                 }

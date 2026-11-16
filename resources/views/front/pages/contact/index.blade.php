@@ -21,20 +21,7 @@
         '@type' => 'ContactPage',
         'name' => __('Contact et demande de devis'),
         'url' => route('contact.us'),
-        'mainEntity' => array_filter([
-            '@type' => 'Organization',
-            'name' => $allsettings['app_title'] ?? config('app.name'),
-            'telephone' => $phone ?: null,
-            'email' => $mail ?: null,
-            'address' => $addr ?: null,
-            'contactPoint' => array_filter([
-                '@type' => 'ContactPoint',
-                'contactType' => 'customer service',
-                'telephone' => $phone ?: null,
-                'email' => $mail ?: null,
-                'availableLanguage' => ['French', 'English'],
-            ]),
-        ]),
+        'mainEntity' => ['@id' => url('/') . '#organization'],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
     </script>
 @endsection

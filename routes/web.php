@@ -9,6 +9,8 @@ use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Frontend\BlogCommentController;
 use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\MediaController;
+use App\Http\Controllers\Frontend\SeoController;
 use App\Http\Controllers\Frontend\BuyNowController;
 use App\Http\Controllers\Frontend\CouponController;
 use App\Http\Controllers\Frontend\ProductController;
@@ -43,6 +45,9 @@ Route::get('product/brand/{id}', fn ($id) => redirect()->route('brand.product', 
 Route::get('blog/blog-details/{id}', fn ($id) => redirect()->route('blog.details', $id, 301));
 Route::get('category/search', fn () => redirect()->route('category.search', request()->query(), 301));
 
+Route::get('media/{width}/{path}', [MediaController::class, 'show'])->where(['width' => '[0-9]+', 'path' => '.+\.webp'])->name('media');
+Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::post('currency-price', [CartController::class, 'currencyPrice'])->name('currency_price');
 Route::get('currency-symbol', [CartController::class, 'currencySymbol'])->name('currency_symbol');
 Route::group(['middleware' => ['is_user']], function () {

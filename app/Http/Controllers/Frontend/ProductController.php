@@ -28,8 +28,6 @@ class ProductController extends Controller
             ->where('id', '!=', $product->id)
             ->latest()->take(4)->get();
         $data['products'] = $product;
-        $data['schema_currency'] = session('currency', 'USD');
-        $data['schema_rate'] = $this->currencyRate();
 
         $name = langConverter($product->en_Product_Name, $product->fr_Product_Name);
         $about = trim(strip_tags(langConverter($product->en_About, $product->fr_About)));

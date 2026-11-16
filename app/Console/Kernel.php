@@ -15,7 +15,9 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+        // Relances de paniers abandonnés (séquence 1 h / 24 h / 72 h) et demandes d'avis après livraison.
+        $schedule->command('adjia:relance-paniers')->everyFifteenMinutes()->withoutOverlapping();
+        $schedule->command('adjia:demandes-avis')->hourly()->withoutOverlapping();
     }
 
     /**

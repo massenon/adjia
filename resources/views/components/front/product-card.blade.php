@@ -2,16 +2,17 @@
 @php
     $name = langConverter($product->en_Product_Name, $product->fr_Product_Name);
     $link = route('single.product', $product->en_Product_Slug);
-    $img = asset(ProductImage() . $product->Primary_Image);
-    $hover = $product->Image2 ? asset(ProductImage() . $product->Image2) : $img;
-    $rating = (int) round(\App\Models\ProductReview::where('product_id', $product->id)->avg('rating'));
+    $img = ProductImage() . $product->Primary_Image;
+    $hover = $product->Image2 ? ProductImage() . $product->Image2 : $img;
+    $sizes = '(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw';
+    $rating = (int) round(\App\Models\ProductReview::approved()->where('product_id', $product->id)->avg('rating'));
     $hasDiscount = $product->Discount_Price && $product->Price && $product->Discount_Price < $product->Price;
 @endphp
 <div class="card-product wow fadeInUp">
     <div class="card-product_wrapper square">
         <a href="{{ $link }}" class="product-img" title="{{ $name }}">
-            <img class="img-product" @if ($lazy) loading="lazy" @endif width="330" height="330" src="{{ $img }}" alt="{{ $name }}" title="{{ $name }}">
-            <img class="img-hover" loading="lazy" width="330" height="330" src="{{ $hover }}" alt="{{ $name }} — vue 2" title="{{ $name }}">
+            <x-front.img class="img-product" :path="$img" :alt="$name" width="330" height="330" :sizes="$sizes" :widths="[320, 480, 640]" :lazy="$lazy" />
+            <x-front.img class="img-hover" :path="$hover" :alt="$name . ' — vue 2'" width="330" height="330" :sizes="$sizes" :widths="[320, 480, 640]" />
         </a>
         @if ($product->ItemTag || $hasDiscount)
             <ul class="product-badge_list">

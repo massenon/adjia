@@ -11,7 +11,6 @@
     $aboutTitle = $about ? $pick($about->en_Title_One, $about->fr_Title_One) : '';
     $aboutText = $about ? $pick($about->en_Description_One, $about->fr_Description_One) : '';
     $aboutImg = ($about && $about->Image && file_exists(public_path(aboutUsPage() . $about->Image))) ? asset(aboutUsPage() . $about->Image) : null;
-    $appName = $allsettings['app_title'] ?? config('app.name');
     $features = [];
     if ($feat) {
         foreach (['One', 'Two', 'Three'] as $n) {
@@ -44,7 +43,7 @@
         '@type' => 'AboutPage',
         'name' => __('À propos d’Adjia Company'),
         'url' => route('about.us'),
-        'about' => ['@type' => 'Organization', 'name' => $appName, 'url' => url('/')],
+        'about' => ['@id' => url('/') . '#organization'],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
     </script>
 @endsection

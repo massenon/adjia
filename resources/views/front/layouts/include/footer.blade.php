@@ -30,21 +30,16 @@
                 <div class="col-center">
                     <div class="footer-link-list">
                         <div class="footer-col-block type-white footer-wrap-2">
-                            <p class="footer-heading footer-heading-mobile text-white">{{ __('NOS SERVICES') }}</p>
+                            <p class="footer-heading footer-heading-mobile text-white">{{ __('NOS CATÉGORIES') }}</p>
                             <div class="tf-collapse-content">
-                                <ul class="footer-menu-list">
-                                    <li><a href="{{ route('all.product') }}" class="cl-text-3 link">{{ __('Impression grand format, 3D et UV') }}</a></li>
-                                    <li><a href="{{ route('all.product') }}" class="cl-text-3 link">{{ __('Impression à la demande') }}</a></li>
-                                    <li><a href="{{ route('contact.us') }}" class="cl-text-3 link">{{ __('Découpe laser CO2') }}</a></li>
-                                    <li><a href="{{ route('contact.us') }}" class="cl-text-3 link">{{ __('Découpe CNC') }}</a></li>
-                                    <li><a href="{{ route('contact.us') }}" class="cl-text-3 link">{{ __('Gravure et marquage') }}</a></li>
-                                </ul>
+                                <x-front.popular-categories :limit="6" />
                             </div>
                         </div>
                         <div class="footer-col-block type-white footer-wrap-3">
                             <p class="footer-heading footer-heading-mobile text-white">{{ __('INFORMATIONS') }}</p>
                             <div class="tf-collapse-content">
                                 <ul class="footer-menu-list">
+                                    <li><a href="{{ route('services') }}" class="cl-text-3 link">{{ __('Nos services') }}</a></li>
                                     <li><a href="{{ route('about.us') }}" class="cl-text-3 link">{{ __('À propos') }}</a></li>
                                     <li><a href="{{ route('faq') }}" class="cl-text-3 link">{{ __('FAQ') }}</a></li>
                                     <li><a href="{{ route('shipping.return') }}" class="cl-text-3 link">{{ __('Livraison & retours') }}</a></li>
@@ -97,7 +92,7 @@
         </div>
     </div>
     <div class="footer-hero-text">
-        <div class="container-full"><span class="text-white fw-semibold text-uppercase">{{ $allsettings['app_title'] }}</span></div>
+        <div class="container-full"><span class="text-white fw-semibold text-uppercase">ADJIA</span></div>
     </div>
     <div class="footer-bottom position-relative">
         <div class="br-line fake-class top-0 bg-white_10"></div>

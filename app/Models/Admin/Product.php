@@ -85,6 +85,7 @@ class Product extends Model
 
     public function product_reviews()
     {
-        return $this->hasMany(ProductReview::class, 'product_id');
+        // Avis publiés uniquement (après modération) : fiche produit, moyennes et données structurées.
+        return $this->hasMany(ProductReview::class, 'product_id')->approved();
     }
 }

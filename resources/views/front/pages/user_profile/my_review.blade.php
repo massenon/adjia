@@ -30,7 +30,8 @@
                                     <div class="star-wrap normal d-flex align-items-center my-1" role="img" aria-label="{{ (int) $review->rating }}/5">
                                         @for ($i = 1; $i <= 5; $i++)<i class="icon icon-Star {{ $i <= (int) $review->rating ? '' : 'cl-text-line' }}"></i>@endfor
                                     </div>
-                                    <p class="cl-text-2">{{ $review->feedback }}</p>
+                                    <p class="cl-text-2 mb-1">{{ $review->feedback }}</p>
+                                    <p class="text-caption-01 mb-0 {{ $review->status === 'approved' ? 'text-success' : 'cl-text-2' }}">{{ \App\Models\ProductReview::STATUSES[$review->status] ?? '' }}@if ($review->status === 'pending') · {{ __('relecture en cours avant publication') }}@endif</p>
                                 </div>
                             </article>
                         @empty

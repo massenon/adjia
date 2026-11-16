@@ -38,3 +38,16 @@
   .tf-table-page-cart td { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
   .tf-table-page-cart td.cart_product { display: block; }
 }
+
+/* Page de commande : alerte d'erreurs, résumé collant, barre de total mobile, état de chargement */
+.checkout-alert { background: #fdecea; border: 1px solid #f5c2bd; color: #8a1c13; border-radius: 8px; padding: 14px 16px; margin-bottom: 24px; }
+.checkout-alert:focus { outline: 2px solid #d93025; outline-offset: 2px; }
+.checkout-summary { top: 100px; }
+#payButton[aria-busy="true"], .checkout-mobile-bar button[aria-busy="true"] { opacity: .7; cursor: progress; }
+.checkout-mobile-bar { display: none; }
+@media (max-width: 991.98px) {
+    .checkout-summary { position: static; }
+    .checkout-mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px; background: #fff; border-top: 1px solid #e3e5ee; box-shadow: 0 -4px 16px rgba(0, 0, 0, .08); }
+    .checkout-mobile-bar div { display: flex; flex-direction: column; line-height: 1.2; }
+    .section-checkout { padding-bottom: 96px; }
+}

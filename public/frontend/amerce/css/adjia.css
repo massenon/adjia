@@ -16,4 +16,38 @@
 .service-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
 .service-card .icon { font-size: 32px; color: var(--primary); }
 .tf-toolbar-bottom .toolbar-count { background: var(--primary); }
+
+/* Accessibilité (WCAG 2.2 AA) : focus visible, contraste, cibles tactiles */
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+.bg-dark :focus-visible, .bg-primary :focus-visible, .offcanvas-footer :focus-visible { outline-color: #fff; }
+#main-content .cl-text-3, #main-content .price-old { color: #6b7075; }
+.product-stock.in { color: #167a32; }
+.breadcrumbs a, .nav-icon-item, .tf-toolbar-bottom a, .footer-menu-list a { display: inline-flex; align-items: center; min-height: 24px; }
+.footer-menu-list a { padding: 3px 0; }
+.btn-open-menu, .nav-icon-item { min-width: 24px; }
+
+button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1; }
+.offcanvas button.icon-close-popup { background: none; }
+
+/* Le préchargeur ne doit jamais masquer la page plus de 0,6 s, même si le JavaScript tarde */
+.preload { animation: adjia-preload-out .2s linear .6s forwards; }
+@keyframes adjia-preload-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+/* Animations d'entrée (sous-ensemble d'animate.css réellement utilisé par wow.js) */
+.animated { animation-duration: 1s; animation-fill-mode: both; }
+@keyframes fadeInUp { from { opacity: 0; transform: translate3d(0, 100%, 0); } to { opacity: 1; transform: none; } }
+@keyframes fadeInLeft { from { opacity: 0; transform: translate3d(-100%, 0, 0); } to { opacity: 1; transform: none; } }
+.fadeInUp { animation-name: fadeInUp; }
+.fadeInLeft { animation-name: fadeInLeft; }
+
+
+/* Carrousels : disposition avant initialisation de Swiper (supprime le décalage de mise en page) */
+.tf-swiper:not(.swiper-initialized) .swiper-wrapper { display: flex; overflow: hidden; }
+.tf-swiper:not(.swiper-initialized) .swiper-slide { flex: 0 0 calc(100% / var(--sw-n, 1)); min-width: 0; }
+.tf-swiper[data-mobile="2"] { --sw-n: 2; }
+@media (min-width: 576px) { .tf-swiper[data-mobile-sm="1"] { --sw-n: 1; } .tf-swiper[data-mobile-sm="2"] { --sw-n: 2; } .tf-swiper[data-mobile-sm="3"] { --sw-n: 3; } }
+@media (min-width: 768px) { .tf-swiper[data-tablet="1"] { --sw-n: 1; } .tf-swiper[data-tablet="2"] { --sw-n: 2; } .tf-swiper[data-tablet="3"] { --sw-n: 3; } .tf-swiper[data-tablet="4"] { --sw-n: 4; } }
+@media (min-width: 1200px) { .tf-swiper[data-preview="2"] { --sw-n: 2; } .tf-swiper[data-preview="4"] { --sw-n: 4; } .tf-swiper[data-preview="5"] { --sw-n: 5; } }
+@media (min-width: 1600px) { .tf-swiper[data-laptop="5"] { --sw-n: 5; } .tf-swiper[data-laptop="6"] { --sw-n: 6; } }
+
 @media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

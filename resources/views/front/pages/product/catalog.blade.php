@@ -44,7 +44,25 @@
 @if ($firstProduct)
     @section('og_image', asset(ProductImage() . $firstProduct->Primary_Image))
 @endif
-@section('canonical', url()->current() . ($products->currentPage() > 1 ? '?page=' . $products->currentPage() : ''))
+@php
+    // Les variantes « barre latérale », la recherche et les listes triées/filtrées dupliquent le catalogue : on les exclut de l'index.
+    $canonicalBase = $isLeft
+        ? (isset($category_m) ? route($isBrand ? 'brand.product' : 'category.product', $category_m->id) : route('all.product'))
+        : url()->current();
+    $noindex = $isLeft || isset($search) || request()->except('page');
+@endphp
+@section('canonical', $canonicalBase . ($products->currentPage() > 1 ? '?page=' . $products->currentPage() : ''))
+@if ($noindex)
+    @section('robots', 'noindex,follow')
+@endif
+@push('head_links')
+    @if ($products->previousPageUrl())
+        <link rel="prev" href="{{ $products->previousPageUrl() }}">
+    @endif
+    @if ($products->nextPageUrl())
+        <link rel="next" href="{{ $products->nextPageUrl() }}">
+    @endif
+@endpush
 
 @section('json_ld')
     <script type="application/ld+json">
@@ -240,7 +258,7 @@
                             <span class="text">{{ __('Filtres') }}</span>
                         </button>
                         <div class="tf-control-sorting">
-                            <div class="tf-dropdown-sort" data-bs-toggle="dropdown" role="button" tabindex="0" aria-label="{{ __('Trier les produits') }}">
+                            <div class="tf-dropdown-sort" data-bs-toggle="dropdown" role="button" tabindex="0" aria-haspopup="true">
                                 <div class="btn-select">
                                     <span class="text-sort-value">{{ __('Nouveautés') }}</span>
                                     <span class="icon icon-CaretDown" aria-hidden="true"></span>
@@ -254,7 +272,7 @@
                                 </div>
                             </div>
                         </div>
-                        <ul class="tf-control-layout">
+                        <ul class="tf-control-layout" role="toolbar" aria-label="{{ __('Affichage de la grille') }}">
                             <li class="tf-view-layout-switch {{ $defaultCols === 2 ? 'active' : '' }}" data-value-layout="2" role="button" aria-label="{{ __('2 colonnes') }}"><i class="icon-grid-2"></i></li>
                             <li class="tf-view-layout-switch d-none d-md-flex {{ $defaultCols === 3 ? 'active' : '' }}" data-value-layout="3" role="button" aria-label="{{ __('3 colonnes') }}"><i class="icon-grid-3"></i></li>
                             <li class="tf-view-layout-switch d-none d-lg-flex" data-value-layout="4" role="button" aria-label="{{ __('4 colonnes') }}"><i class="icon-grid-4"></i></li>

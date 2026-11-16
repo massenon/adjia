@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth', 'throttle:30,1'])->prefix('paiement')->group(function () {
+Route::middleware('throttle:30,1')->prefix('paiement')->group(function () {
     Route::get('fedapay/retour/{order:Order_Number}', [OrderPaymentController::class, 'fedapayReturn'])->name('payments.fedapay.return');
     Route::get('kkiapay/{order:Order_Number}', [OrderPaymentController::class, 'kkiapayPage'])->name('payments.kkiapay.pay');
     Route::post('kkiapay/verification/{order:Order_Number}', [OrderPaymentController::class, 'kkiapayVerify'])->name('payments.kkiapay.verify');

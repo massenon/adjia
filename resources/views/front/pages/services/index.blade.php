@@ -70,7 +70,7 @@
                 'name' => $s['name'],
                 'description' => $s['intro'],
                 'url' => route('services') . '#' . $s['id'],
-                'provider' => ['@type' => 'Organization', 'name' => $allsettings['app_title'] ?? config('app.name'), 'url' => url('/')],
+                'provider' => ['@id' => url('/') . '#organization'],
             ],
         ], $services, array_keys($services)),
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}

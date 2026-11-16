@@ -294,6 +294,18 @@
                             <span>{{ __('Subscribers') }}</span>
                         </a>
                     </li>
+                    <li class="{{ isset($submenu) && $submenu == 'email_preview' ? 'mm-active' : '' }}">
+                        <a href="{{ route('admin.emails.preview') }}">
+                            <i class="fa fa-circle"></i>
+                            <span>Aperçu des e-mails</span>
+                        </a>
+                    </li>
+                    <li class="{{ isset($submenu) && $submenu == 'reviews' ? 'mm-active' : '' }}">
+                        <a href="{{ route('admin.reviews.index') }}">
+                            <i class="fa fa-circle"></i>
+                            <span>Avis clients</span>
+                        </a>
+                    </li>
                 </ul>
             </li>
         @endcanany

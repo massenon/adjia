@@ -9,9 +9,8 @@
     $brandName = $p->brand ? langConverter($p->brand->en_BrandName, $p->brand->fr_BrandName) : null;
 
     // Galerie : image principale puis images secondaires distinctes.
-    $images = collect([$p->Primary_Image, $p->Image2, $p->Image3, $p->Image4, $p->Image5])
-        ->filter()->unique()->values()
-        ->map(fn ($f) => asset(ProductImage() . $f));
+    $files = collect([$p->Primary_Image, $p->Image2, $p->Image3, $p->Image4, $p->Image5])->filter()->unique()->values();
+    $images = $files->map(fn ($f) => asset(ProductImage() . $f));
     $mainImage = $images->first();
 
     $hasDiscount = $p->Discount_Price && $p->Price && $p->Discount_Price < $p->Price;
@@ -55,10 +54,12 @@
                 'offers' => [
                     '@type' => 'Offer',
                     'url' => $productUrl,
-                    'priceCurrency' => $schema_currency,
-                    'price' => number_format($unitPrice * $schema_rate, 2, '.', ''),
+                    'priceCurrency' => 'XOF',
+                    'price' => (string) round($unitPrice),
                     'availability' => 'https://schema.org/' . ($inStock ? 'InStock' : 'OutOfStock'),
                     'itemCondition' => 'https://schema.org/NewCondition',
+                    'priceValidUntil' => now()->addYear()->toDateString(),
+                    'seller' => ['@id' => url('/') . '#organization'],
                 ],
                 'aggregateRating' => $reviewCount ? [
                     '@type' => 'AggregateRating',
@@ -119,9 +120,8 @@
                                         @foreach ($images as $i => $src)
                                             <div class="swiper-slide">
                                                 <a href="{{ $src }}" target="_blank" rel="noopener" class="item" data-pswp-width="900" data-pswp-height="900" title="{{ $name }}">
-                                                    <img @if ($i > 0) loading="lazy" @endif width="576" height="576" class="tf-image-zoom"
-                                                        data-zoom="{{ $src }}" src="{{ $src }}"
-                                                        alt="{{ $name }} — vue {{ $i + 1 }}" title="{{ $name }} — vue {{ $i + 1 }}">
+                                                    <x-front.img class="tf-image-zoom" :path="ProductImage() . $files[$i]" :alt="$name . ' — vue ' . ($i + 1)" width="576" height="576"
+                                                        sizes="(min-width: 768px) 45vw, 100vw" :widths="[480, 640, 960]" :priority="$i === 0" :lazy="$i > 0" data-zoom="{{ $src }}" />
                                                 </a>
                                             </div>
                                         @endforeach
@@ -133,8 +133,7 @@
                                         @foreach ($images as $i => $src)
                                             <div class="swiper-slide">
                                                 <div class="item">
-                                                    <img loading="lazy" width="82" height="82" src="{{ $src }}"
-                                                        alt="{{ $name }} — miniature {{ $i + 1 }}" title="{{ $name }} — miniature {{ $i + 1 }}">
+                                                    <x-front.img :path="ProductImage() . $files[$i]" :alt="$name . ' — miniature ' . ($i + 1)" width="82" height="82" sizes="82px" :widths="[160]" />
                                                 </div>
                                             </div>
                                         @endforeach
@@ -233,12 +232,12 @@
                                             <button type="button" class="btn-quantity btn-increase" aria-label="{{ __('Augmenter la quantité') }}"><i class="icon icon-plus"></i></button>
                                         </div>
                                         <button type="button" class="btn-action-price js-add-to-cart tf-btn type-xl animate-btn w-100"
-                                            data-id="{{ $p->id }}" data-qty-input="#productQty" @disabled(!$inStock)>
+                                            data-id="{{ $p->id }}" data-qty-input="#productQty" {{ !$inStock ? 'disabled' : '' }}>
                                             {{ __('Ajouter au panier') }}
                                         </button>
                                     </div>
                                     <button type="button" class="js-add-to-cart tf-btn type-xl btn-primary animate-btn w-100"
-                                        data-id="{{ $p->id }}" data-qty-input="#productQty" data-redirect="{{ route('checkout') }}" @disabled(!$inStock)>
+                                        data-id="{{ $p->id }}" data-qty-input="#productQty" data-redirect="{{ route('checkout') }}" {{ !$inStock ? 'disabled' : '' }}>
                                         {{ __('Commander') }}
                                     </button>
                                     @if ($waNumber)
@@ -302,7 +301,7 @@
                 </div>
                 <div class="tf-sticky-atc-infos">
                     <button type="button" class="tf-btn animate-btn btn-add-to-cart js-add-to-cart"
-                        data-id="{{ $p->id }}" data-qty-input="#productQty" @disabled(!$inStock)>
+                        data-id="{{ $p->id }}" data-qty-input="#productQty" {{ !$inStock ? 'disabled' : '' }}>
                         {{ __('Ajouter au panier') }} — {{ currencyConverter($unitPrice) }}
                     </button>
                 </div>
@@ -351,7 +350,7 @@
                                     src="{{ optional($review->user)->image ? asset(AdminProfilePicture() . $review->user->image) : Avatar::create(optional($review->user)->name ?: __('Client'))->toBase64() }}"
                                     alt="{{ optional($review->user)->name ?: __('Client') }}" title="{{ optional($review->user)->name ?: __('Client') }}">
                                 <div>
-                                    <p class="h6 mb-0">{{ optional($review->user)->name ?: __('Client') }}</p>
+                                    <p class="h6 mb-0">{{ optional($review->user)->name ?: __('Client') }}@if ($review->verified_purchase) <span class="badge-verified">{{ __('Achat vérifié') }}</span>@endif</p>
                                     <p class="text-caption-01 cl-text-3 mb-0">{{ optional($review->created_at)->format('d/m/Y') }}</p>
                                 </div>
                             </div>
@@ -365,6 +364,7 @@
                     @endforelse
 
                     <h3 class="h5 mt-32 mb-16">{{ __('Donner votre avis') }}</h3>
+                    <p class="cl-text-2 text-caption-01">{{ __('Les avis sont relus avant publication. Le badge « Achat vérifié » est attribué aux clients ayant commandé ce produit.') }}</p>
                     @auth
                         <form class="product-review-form" action="{{ route('user.profile.review_store') }}" method="post">
                             @csrf
@@ -379,7 +379,7 @@
                             </div>
                             <div>
                                 <label for="reviewText" class="fw-medium">{{ __('Votre avis') }}</label>
-                                <textarea id="reviewText" name="feedback" rows="4" required></textarea>
+                                <textarea id="reviewText" name="feedback" rows="4" minlength="10" maxlength="1500" required></textarea>
                             </div>
                             <button type="submit" class="tf-btn animate-btn">{{ __('Envoyer mon avis') }}</button>
                         </form>

@@ -1,7 +1,7 @@
 {{-- Menu mobile (cloné depuis la navigation desktop par main.js) --}}
 <div class="offcanvas offcanvas-start canvas-mb" id="mobileMenu" tabindex="-1" aria-label="{{ __('Menu') }}">
     <div class="canvas-header">
-        <span class="icon-close-popup" data-bs-dismiss="offcanvas" role="button" aria-label="{{ __('Fermer') }}"><i class="icon icon-X2"></i></span>
+        <button type="button" class="icon-close-popup" data-bs-dismiss="offcanvas" aria-label="{{ __('Fermer') }}"><i class="icon icon-X2"></i></button>
         <form action="{{ route('category.search') }}" method="get" class="form-search-nav" role="search">
             <fieldset>
                 <input type="text" name="search" placeholder="{{ __('Que recherchez-vous ?') }}" aria-label="{{ __('Rechercher') }}" required>
@@ -36,7 +36,7 @@
         <div class="popup-header">
             <div class="d-flex align-items-center justify-content-between mb-12">
                 <h2 class="title h5">{{ __('Panier') }}</h2>
-                <span class="icon-X2 icon-close-popup" data-bs-dismiss="offcanvas" role="button" aria-label="{{ __('Fermer') }}"></span>
+                <button type="button" class="icon-X2 icon-close-popup" data-bs-dismiss="offcanvas" aria-label="{{ __('Fermer') }}"></button>
             </div>
         </div>
         <div class="wrap" id="cartDrawerBody">
@@ -51,7 +51,7 @@
         <div class="modal-content">
             <div class="d-flex align-items-center justify-content-between gap-10">
                 <h2 class="h3">{{ __('Recherche') }}</h2>
-                <span class="icon-close-popup flex-shrink-0" data-bs-dismiss="modal" role="button" aria-label="{{ __('Fermer') }}"><i class="icon-X2"></i></span>
+                <button type="button" class="icon-close-popup flex-shrink-0" data-bs-dismiss="modal" aria-label="{{ __('Fermer') }}"><i class="icon-X2"></i></button>
             </div>
             <form action="{{ route('category.search') }}" method="get" class="form-search-nav style-2" role="search">
                 <fieldset>
@@ -76,7 +76,7 @@
     <div class="modal modalCentered fade modal-log" id="sign" tabindex="-1" aria-label="{{ __('Connexion') }}" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <span class="icon-close-popup" data-bs-dismiss="modal" role="button" aria-label="{{ __('Fermer') }}"><i class="icon-X2"></i></span>
+                <button type="button" class="icon-close-popup" data-bs-dismiss="modal" aria-label="{{ __('Fermer') }}"><i class="icon-X2"></i></button>
                 <div class="modal-heading text-center">
                     <h2 class="title-pop h3 mb-8">{{ __('Connexion') }}</h2>
                     <p class="desc-pop cl-text-2">{{ __('Connectez-vous pour suivre vos commandes et vos favoris.') }}</p>
@@ -92,7 +92,7 @@
                             <fieldset class="tf-field password-wrapper">
                                 <label for="login-password" class="tf-lable fw-medium">{{ __('Mot de passe') }} <span class="text-primary">*</span></label>
                                 <div class="password-wrapper w-100">
-                                    <span class="toggle-pass icon-EyeSlash fs-20 cl-text-3"></span>
+                                    <span class="toggle-pass icon-EyeSlash fs-20 cl-text-3" role="button" aria-label="{{ __('Afficher le mot de passe') }}"></span>
                                     <input class="password-field" type="password" id="login-password" name="password" autocomplete="current-password" required>
                                 </div>
                             </fieldset>
@@ -116,7 +116,7 @@
 <div class="modal modalCentered fade modal-log" id="trackOrder" tabindex="-1" aria-label="{{ __('Suivre ma commande') }}" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <span class="icon-close-popup" data-bs-dismiss="modal" role="button" aria-label="{{ __('Fermer') }}"><i class="icon-X2"></i></span>
+            <button type="button" class="icon-close-popup" data-bs-dismiss="modal" aria-label="{{ __('Fermer') }}"><i class="icon-X2"></i></button>
             <div class="modal-heading text-center">
                 <h2 class="title-pop h3 mb-8">{{ __('Suivre ma commande') }}</h2>
             </div>

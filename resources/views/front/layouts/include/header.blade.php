@@ -73,7 +73,7 @@
                         <li>
                             <a href="#shoppingCart" data-bs-toggle="offcanvas" class="nav-icon-item link shop-cart" aria-label="{{ __('Panier') }}" title="{{ __('Panier') }}">
                                 <i class="icon icon-Handbag"></i>
-                                <span class="count js-cart-count">{{ $count }}</span>
+                                <span class="count js-cart-count" aria-hidden="true">{{ $count }}</span>
                             </a>
                         </li>
                     </ul>

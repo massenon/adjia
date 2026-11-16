@@ -143,7 +143,8 @@ class PaymentWebhookTest extends PaymentsTestCase
         Http::fake(['api-sandbox.kkiapay.me/*' => Http::response(['status' => 'SUCCESS', 'amount' => 10000, 'stateData' => $order->Order_Number])]);
         $url = route('payments.kkiapay.verify', $order->Order_Number);
 
-        $this->postJson($url, ['transactionId' => 'abc123'])->assertUnauthorized();
+        // Ni connecté ni auteur invité de la commande : introuvable.
+        $this->postJson($url, ['transactionId' => 'abc123'])->assertNotFound();
         $this->actingAs($this->makeUser())->postJson($url, ['transactionId' => 'abc123'])->assertNotFound();
         $this->assertFalse($order->fresh()->isPaid());
 

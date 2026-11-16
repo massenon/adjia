@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Retours navigateur des paiements FedaPay et KKiaPay. Seul le propriétaire de la commande
+ * Retours navigateur des paiements FedaPay et KKiaPay. Seul le propriétaire de la commande (compte ou session invité)
  * y accède, et le statut « payé » ne vient que de la relecture de la transaction chez le prestataire.
  */
 class OrderPaymentController extends Controller
@@ -70,11 +70,15 @@ class OrderPaymentController extends Controller
     }
 
     /**
+     * Propriétaire = client connecté auteur de la commande, ou invité dont la session a enregistré cette commande.
+     *
      * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException
      */
     private function ownedOrder(Order $order, string $method): void
     {
-        abort_unless(Auth::check() && (int) $order->User_Id === (int) Auth::id() && $order->Payment_Method === $method, 404);
+        $member = Auth::check() && (int) $order->User_Id === (int) Auth::id();
+        $guest = $order->User_Id === null && in_array($order->Order_Number, session('guest_orders', []), true);
+        abort_unless(($member || $guest) && $order->Payment_Method === $method, 404);
     }
 
     private function outcome(Order $order)

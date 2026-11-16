@@ -14,15 +14,15 @@
         <div class="preload-logo"><div class="spinner"></div></div>
     </div>
 
-    <main id="wrapper">
+    <div id="wrapper">
         @include('front.layouts.include.header')
 
-        <div id="main-content">
+        <main id="main-content" tabindex="-1">
             @yield('content')
-        </div>
+        </main>
 
         @include('front.layouts.include.footer')
-    </main>
+    </div>
 
     @include('front.layouts.include.offcanvas')
     @include('front.layouts.include.toolbar')

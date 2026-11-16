@@ -30,3 +30,4 @@
 .tf-product-media-main .item img { width: 100%; height: auto; object-fit: cover; }
 .related-products { padding-top: 0; }
 .related-products__head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
+.badge-verified { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #e6f4ea; color: #137333; font-size: 12px; font-weight: 600; vertical-align: middle; }

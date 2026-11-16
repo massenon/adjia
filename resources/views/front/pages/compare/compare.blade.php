@@ -30,7 +30,7 @@
                             <tr class="compare-row">
                                 <th scope="row" class="compare-col compare-title">{{ __('Note') }}</th>
                                 @foreach ($items as $item)
-                                    @php $rate = (int) round(\App\Models\ProductReview::where('product_id', $item->product->id)->avg('rating')); @endphp
+                                    @php $rate = (int) round(\App\Models\ProductReview::approved()->where('product_id', $item->product->id)->avg('rating')); @endphp
                                     <td class="compare-col">
                                         @if ($rate > 0)
                                             <div class="star-wrap normal d-flex align-items-center" role="img" aria-label="{{ $rate }}/5">

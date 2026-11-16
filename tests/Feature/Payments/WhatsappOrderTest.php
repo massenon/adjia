@@ -85,9 +85,7 @@ class WhatsappOrderTest extends PaymentsTestCase
         ]);
         Cart::add(['id' => $productId, 'name' => 'Mug', 'qty' => 2, 'price' => 5000, 'weight' => 0, 'options' => ['size' => '', 'color' => '', 'image' => 'x.jpg']]);
         $address = ['billing_name' => 'Awa Dossou', 'billing_email' => 'awa@example.test', 'billing_phone' => '+229 97 11 22 33',
-            'billing_street_address' => 'Rue 12', 'billing_zipcode' => '01', 'billing_country' => 'Bénin',
-            'shipping_name' => 'Awa Dossou', 'shipping_email' => 'awa@example.test', 'shipping_street_address' => 'Rue 12',
-            'shipping_state' => 'Littoral', 'shipping_zipcode' => '01', 'shipping_country' => 'Bénin'];
+            'billing_street_address' => 'Rue 12', 'billing_country' => 'Bénin', 'agree' => '1'];
 
         // Les montants envoyés par le client doivent être ignorés.
         $response = $this->actingAs($user)->post('/commande/valider', $address + ['payment' => 'whatsapp', 'grand_total' => 1, 'amount' => 1, 'subtotal' => 1]);
@@ -107,8 +105,7 @@ class WhatsappOrderTest extends PaymentsTestCase
         $user = $this->makeUser();
         Cart::add(['id' => 1, 'name' => 'Mug', 'qty' => 1, 'price' => 5000, 'weight' => 0, 'options' => []]);
         config(['services.fedapay.secret_key' => '']);
-        $address = ['billing_name' => 'A', 'billing_email' => 'a@example.test', 'billing_phone' => '1', 'billing_street_address' => 'r', 'billing_zipcode' => '1', 'billing_country' => 'Bénin',
-            'shipping_name' => 'A', 'shipping_email' => 'a@example.test', 'shipping_street_address' => 'r', 'shipping_state' => 's', 'shipping_zipcode' => '1', 'shipping_country' => 'Bénin'];
+        $address = ['billing_name' => 'A', 'billing_email' => 'a@example.test', 'billing_phone' => '+229 97 11 22 33', 'billing_street_address' => 'r', 'billing_country' => 'Bénin', 'agree' => '1'];
 
         $this->actingAs($user)->post('/commande/valider', $address + ['payment' => 'fedapay'])->assertSessionHas('error');
 

@@ -44,9 +44,9 @@ class HomeController extends Controller
             $data['featured_products'] = $base()->where('Featured_Product', ACTIVE)->take($perPage)->get();
             $data['testimonial'] = Testimonial::get();
             $seo = SeoSetting::where('slug', 'home')->first();
-            $data['title'] = $seo->title;
-            $data['description'] = $seo->description;
-            $data['keywords'] = $seo->keywords;
+            $data['title'] = optional($seo)->title;
+            $data['description'] = optional($seo)->description;
+            $data['keywords'] = optional($seo)->keywords;
             return view('front.index', $data);
         } else {
             return redirect()->to('/install');

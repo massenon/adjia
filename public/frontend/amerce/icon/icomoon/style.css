@@ -1,10 +1,7 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon4dd5.eot?iw62j0');
-  src:  url('fonts/icomoon4dd5.eot?iw62j0#iefix') format('embedded-opentype'),
-    url('fonts/icomoon4dd5.ttf?iw62j0') format('truetype'),
-    url('fonts/icomoon4dd5.woff?iw62j0') format('woff'),
-    url('fonts/icomoon4dd5.svg?iw62j0#icomoon') format('svg');
+  src: url('fonts/icomoon4dd5.woff?iw62j0') format('woff'),
+    url('fonts/icomoon4dd5.ttf?iw62j0') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: block;

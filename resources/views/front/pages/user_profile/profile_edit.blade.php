@@ -72,8 +72,8 @@
                                             <label for="gender" class="tf-lable fw-medium">{{ __('Genre') }} <span class="text-primary">*</span></label>
                                             @php $g = old('gender', $user->Gender); @endphp
                                             <select id="gender" name="gender" required aria-invalid="{{ $errors->has('gender') ? 'true' : 'false' }}">
-                                                <option value="Male" @selected($g === 'Male')>{{ __('Homme') }}</option>
-                                                <option value="Female" @selected($g === 'Female')>{{ __('Femme') }}</option>
+                                                <option value="Male" {{ $g === 'Male' ? 'selected' : '' }}>{{ __('Homme') }}</option>
+                                                <option value="Female" {{ $g === 'Female' ? 'selected' : '' }}>{{ __('Femme') }}</option>
                                             </select>
                                             @include('front.partials.field_error', ['name' => 'gender'])
                                         </fieldset>

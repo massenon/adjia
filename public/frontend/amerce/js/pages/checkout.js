@@ -1,25 +1,23 @@
 /**
- * Adjia — page de paiement : taxes/livraison en AJAX, recopie d'adresse,
- * Stripe Elements, Razorpay et affichage des zones propres à chaque passerelle.
+ * Adjia — page de commande : validation en ligne accessible, taxes et livraison en AJAX,
+ * état de chargement du bouton, mémorisation du panier (rappel consenti) et zones propres à chaque mode de paiement.
  */
 (function ($) {
     "use strict";
 
     var cfgEl = document.getElementById("checkout-config");
-    if (!cfgEl) { return; }
+    var form = document.getElementById("paymentForm");
+    if (!cfgEl || !form) { return; }
     var cfg = {
         taxUrl: cfgEl.getAttribute("data-tax-url"),
-        stripeKey: cfgEl.getAttribute("data-stripe-key"),
-        userName: cfgEl.getAttribute("data-user-name"),
-        userEmail: cfgEl.getAttribute("data-user-email"),
-        msgRequired: cfgEl.getAttribute("data-msg-required"),
-        msgPayment: cfgEl.getAttribute("data-msg-payment")
+        captureUrl: cfgEl.getAttribute("data-capture-url"),
+        msgPayment: cfgEl.getAttribute("data-msg-payment"),
+        msgSummary: cfgEl.getAttribute("data-msg-summary")
     };
     var csrf = $('meta[name="csrf-token"]').attr("content");
-    var form = document.getElementById("paymentForm");
-    var stripe = null, cardElement = null;
+    var $button = $("#payButton");
 
-    /* ---------- Taxes & livraison ---------- */
+    /* ---------- Taxes et livraison (le total reste visible, y compris sur mobile) ---------- */
     function refreshTotals(country) {
         $.ajax({
             url: cfg.taxUrl,
@@ -28,107 +26,122 @@
             success: function (data) {
                 $("#tax-show-curr").text(data.tax_show);
                 $("#delivery-charge-curr").text(data.delivery_charge_curr);
-                $("#total-cost-curr").text(data.total_cost_curr);
+                $("#total-cost-curr, #total-cost-mobile").text(data.total_cost_curr);
             }
         });
     }
     if ($("#billing_country").val()) { refreshTotals($("#billing_country").val()); }
     $("#billing_country").on("change", function () { refreshTotals($(this).val()); });
 
-    /* ---------- Adresse de livraison identique ---------- */
-    var pairs = [
-        ["#billing_name", "#shipping_name"], ["#billing_email", "#shipping_email"],
-        ["#billing_street_address", "#shipping_street_address"], ["#billing_state", "#shipping_state"],
-        ["#billing_zipcode", "#shipping_zipcode"], ["#billing_country", "#shipping_country"]
-    ];
-    $("#copy_address").on("change", function () {
-        var on = this.checked;
-        pairs.forEach(function (p) { $(p[1]).val(on ? $(p[0]).val() : ""); });
-    });
-
-    /* ---------- Zones propres aux passerelles ---------- */
-    function ensureStripe() {
-        if (stripe || !window.Stripe || !cfg.stripeKey) { return; }
-        stripe = Stripe(cfg.stripeKey);
-        cardElement = stripe.elements({ locale: "fr" }).create("card", { hidePostalCode: true });
-        cardElement.mount("#cardElement");
+    /* ---------- Validation en ligne ---------- */
+    function errorBox(field) {
+        var id = "err-" + field.name;
+        var $box = $("#" + id);
+        if (!$box.length) {
+            $box = $('<p class="field-error" role="alert"></p>').attr("id", id);
+            var $anchor = $(field).closest(".checkbox-wrap").length ? $(field).closest(".checkbox-wrap") : $(field);
+            $anchor.after($box);
+        }
+        return $box;
     }
 
+    function message(field) {
+        var v = field.value.trim();
+        if (field.type === "checkbox") {
+            return field.required && !field.checked ? field.getAttribute("data-msg-required") : "";
+        }
+        if (field.required && v === "") { return field.getAttribute("data-msg-required"); }
+        if (v !== "" && field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { return field.getAttribute("data-msg-pattern"); }
+        if (v !== "" && field.pattern && !new RegExp("^(?:" + field.pattern + ")$").test(v)) { return field.getAttribute("data-msg-pattern"); }
+        return "";
+    }
+
+    function check(field) {
+        var msg = message(field);
+        var $box = errorBox(field);
+        $(field).attr("aria-invalid", msg ? "true" : "false");
+        if (msg) {
+            $(field).attr("aria-describedby", $box.attr("id"));
+            $box.text(msg);
+        } else {
+            $(field).removeAttr("aria-describedby");
+            $box.text("");
+        }
+        return msg === "";
+    }
+
+    $(form).find("input[required], select[required], input[type=email], input[pattern]").on("blur change", function () {
+        if (this.type === "checkbox" || this.value !== "" || $(this).attr("aria-invalid") === "true") { check(this); }
+    });
+
+    /* ---------- Zones propres au mode de paiement ---------- */
     function onPaymentChange() {
-        var val = $('input[name="payment"]:checked').val();
         $(".pay-extra").addClass("d-none");
         $('input[name="payment"]:checked').closest(".payment_accordion").find(".pay-extra").removeClass("d-none");
-        $("#payButton").removeClass("d-none");
-        $("#payButtonN").addClass("d-none");
         $("#payment-error").text("");
-        if (val === "creditcard") {
-            $("#payment_platform").val(2);
-            ensureStripe();
-        } else {
-            $("#payment_platform").val("");
-        }
-        if (val === "razorpay") {
-            $("#payButton").addClass("d-none");
-            $("#payButtonN").removeClass("d-none");
-        }
     }
     $('input[name="payment"]').on("change", onPaymentChange);
     onPaymentChange();
 
-    /* ---------- Validation avant envoi ---------- */
-    function validate() {
-        $(form).find("[aria-invalid]").attr("aria-invalid", "false");
-        if (!$('input[name="payment"]:checked').length) {
-            $("#payment-error").text(cfg.msgPayment);
-            document.getElementById("payment-method-box").scrollIntoView({ behavior: "smooth", block: "center" });
-            return false;
-        }
-        if (!form.checkValidity()) {
-            $(form).find(":invalid").attr("aria-invalid", "true");
-            form.reportValidity();
-            return false;
-        }
-        return true;
+    /* ---------- Envoi : validation, focus sur la première erreur, état de chargement ---------- */
+    function setLoading(on) {
+        var $labels = $("#payButton .btn-label");
+        $("#payButton, [data-submit-mirror]").prop("disabled", on).attr("aria-busy", on ? "true" : "false");
+        $labels.text(on ? $button.data("loading") : $button.data("label"));
     }
 
-    /* ---------- Stripe : création du moyen de paiement ---------- */
-    $("#payButton").on("click", function (e) {
-        var val = $('input[name="payment"]:checked').val();
-        if (!validate()) { e.preventDefault(); return; }
-        if (val !== "creditcard") { return; }
-        e.preventDefault();
-        if (!stripe || !cardElement) { return; }
-        stripe.createPaymentMethod("card", cardElement, {
-            billing_details: { name: cfg.userName, email: cfg.userEmail }
-        }).then(function (res) {
-            if (res.error) {
-                $("#cardErrors").text(res.error.message);
-            } else {
-                $("#paymentMethod").val(res.paymentMethod.id);
-                form.submit();
-            }
+    form.addEventListener("submit", function (e) {
+        var invalid = [];
+        $(form).find("input[required], select[required]").each(function () {
+            if (!check(this)) { invalid.push(this); }
         });
+        $(form).find("input[type=email], input[pattern]").each(function () {
+            if (!check(this) && invalid.indexOf(this) === -1) { invalid.push(this); }
+        });
+        if (!$('input[name="payment"]:checked').length) {
+            $("#payment-error").text(cfg.msgPayment);
+            if (!invalid.length) { document.getElementById("payment-method-box").scrollIntoView({ behavior: "smooth", block: "center" }); }
+            invalid.push(null);
+        }
+        if (invalid.length) {
+            e.preventDefault();
+            if (invalid[0]) { invalid[0].focus(); }
+            return;
+        }
+        setLoading(true);
     });
 
-    /* ---------- Razorpay ---------- */
-    $(document).on("click", ".buy_now", function (e) {
-        e.preventDefault();
-        if (!window.Razorpay) { return; }
-        var amount = $("#pay-to-razorpay").val();
-        var rzp = new Razorpay({
-            key: $("#razorpay-key").val(),
-            amount: amount * 100,
-            name: "Adjia Company",
-            description: "Paiement",
-            handler: function (response) {
-                $("#razorpay-payment-id").val(response.razorpay_payment_id);
-                $("#agree").prop("required", false);
-                if (window.bootstrap) {
-                    bootstrap.Modal.getOrCreateInstance(document.getElementById("show-razor-thanks")).show();
-                }
-            },
-            theme: { color: "#2F3BA2" }
+    // Retour arrière du navigateur : le bouton ne doit pas rester bloqué.
+    window.addEventListener("pageshow", function () { setLoading(false); });
+
+    var summary = document.getElementById("checkout-summary");
+    if (summary) {
+        summary.focus();
+        var firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) { firstInvalid.focus(); }
+    }
+
+    /* ---------- Rappel de panier (uniquement si la case est cochée) ---------- */
+    var captureTimer = null;
+    function captureCart() {
+        if (!$("#reminder_consent").is(":checked")) { return; }
+        var email = $("#billing_email").val().trim();
+        var phone = $("#billing_phone").val().trim();
+        if (!email && !phone) { return; }
+        $.ajax({
+            url: cfg.captureUrl,
+            method: "POST",
+            data: {
+                _token: csrf,
+                reminder_consent: 1,
+                billing_name: $("#billing_name").val(),
+                billing_email: email,
+                billing_phone: phone
+            }
         });
-        rzp.open();
+    }
+    $("#reminder_consent, #billing_name, #billing_email, #billing_phone").on("change", function () {
+        clearTimeout(captureTimer);
+        captureTimer = setTimeout(captureCart, 600);
     });
 })(jQuery);

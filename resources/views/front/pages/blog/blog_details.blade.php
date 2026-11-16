@@ -10,7 +10,6 @@
     $bDate = $blog->created_at->locale(app()->getLocale())->translatedFormat('j F Y');
     $bTags = $blog->tags->pluck('Tag')->flatten()->filter()->unique()->values();
     $crumbs = [[__('Accueil'), route('front')], [__('Blog'), route('blog')], [\Illuminate\Support\Str::limit($bTitle, 60), null]];
-    $logo = asset(IMG_LOGO_PATH . ($allsettings['main_logo'] ?? ''));
     $shareUrl = urlencode(route('blog.details', $blog->id));
 @endphp
 @section('title', $bTitle)
@@ -34,11 +33,7 @@
         'dateModified' => ($blog->updated_at ?? $blog->created_at)->toIso8601String(),
         'inLanguage' => app()->getLocale() == 'en' ? 'en' : 'fr-FR',
         'author' => ['@type' => 'Person', 'name' => $bAuthor],
-        'publisher' => [
-            '@type' => 'Organization',
-            'name' => $allsettings['app_title'] ?? config('app.name'),
-            'logo' => ['@type' => 'ImageObject', 'url' => $logo],
-        ],
+        'publisher' => ['@id' => url('/') . '#organization'],
         'commentCount' => $comment,
         'keywords' => $bTags->implode(', ') ?: null,
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
@@ -260,6 +255,12 @@
             </div>
         </section>
     @endif
+    <section class="flat-spacing pt-0" aria-labelledby="blog-cats">
+        <div class="container">
+            <h2 class="h4 mb-16" id="blog-cats">{{ __('Découvrez nos créations') }}</h2>
+            <x-front.popular-categories :limit="6" variant="tags" />
+        </div>
+    </section>
 @endsection
 
 @push('post_script')
