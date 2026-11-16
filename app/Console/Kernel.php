@@ -15,6 +15,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
+        // Témoin de vie du planificateur : adjia:verifier-production avertit s'il date de plus de 5 minutes.
+        $schedule->command('adjia:heartbeat')->everyMinute();
         // Relances de paniers abandonnés (séquence 1 h / 24 h / 72 h) et demandes d'avis après livraison.
         $schedule->command('adjia:relance-paniers')->everyFifteenMinutes()->withoutOverlapping();
         $schedule->command('adjia:demandes-avis')->hourly()->withoutOverlapping();

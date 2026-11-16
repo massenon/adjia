@@ -41,6 +41,9 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    // Mode démonstration (APP_DEMO) : bloque les écritures publiques ; doit rester faux en production.
+    'demo' => filter_var(env('APP_DEMO', false), FILTER_VALIDATE_BOOLEAN),
+
     /*
     |--------------------------------------------------------------------------
     | Application URL

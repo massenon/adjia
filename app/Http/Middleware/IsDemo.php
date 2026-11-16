@@ -16,7 +16,7 @@ class IsDemo
      */
     public function handle(Request $request, Closure $next)
     {
-        if(env('APP_DEMO') == true){
+        if(config('app.demo')){
             return redirect()->back()->with('error', __('This is a demo version! You can get full access after purchasing the application.'));
         }else{
             return $next($request);

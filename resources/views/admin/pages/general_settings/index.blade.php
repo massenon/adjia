@@ -262,39 +262,39 @@
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Google Client ID') }}</label>
                                                 <input type="text" class="form-control" id="google_client_id"
-                                                    name="google_client_id" value="{{ env('GOOGLE_CLIENT_ID') }}"
+                                                    name="google_client_id" value="{{ config('services.google.client_id') }}"
                                                     required="">
                                             </div>
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Google Client Secret') }}</label>
                                                 <input type="text" class="form-control" id="google_client_secret"
-                                                    name="google_client_secret" value="{{ env('GOOGLE_CLIENT_SECRET') }}"
+                                                    name="google_client_secret" value="{{ config('services.google.client_secret') }}"
                                                     required="">
                                             </div>
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Google Callback URL') }}</label>
                                                 <input type="text" class="form-control" id="google_callback_url"
-                                                    name="google_callback_url" value="{{ env('GOOGLE_CALLBACK_URL') }}"
+                                                    name="google_callback_url" value="{{ config('services.google.redirect') }}"
                                                     required="">
                                             </div>
 
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Facebook Client ID') }}</label>
                                                 <input type="text" class="form-control" id="facebook_client_id"
-                                                    name="facebook_client_id" value="{{ env('FACEBOOK_CLIENT_ID') }}"
+                                                    name="facebook_client_id" value="{{ config('services.facebook.client_id') }}"
                                                     required="">
                                             </div>
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Facebook Client Secret') }}</label>
                                                 <input type="text" class="form-control" id="facebook_client_secret"
                                                     name="facebook_client_secret"
-                                                    value="{{ env('FACEBOOK_CLIENT_SECRET') }}" required="">
+                                                    value="{{ config('services.facebook.client_secret') }}" required="">
                                             </div>
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Facebook Callback URL') }}</label>
                                                 <input type="text" class="form-control" id="facebook_callback_url"
                                                     name="facebook_callback_url"
-                                                    value="{{ env('FACEBOOK_CALLBACK_URL') }}" required="">
+                                                    value="{{ config('services.facebook.redirect') }}" required="">
                                             </div>
                                             <div class="input__button">
                                                 <button type="submit" class="btn btn-blue">{{ __('Update') }}</button>
@@ -313,36 +313,36 @@
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Host') }}</label>
                                                 <input type="text" class="form-control" id="mail_host"
-                                                    name="mail_host" value="{{ env('MAIL_HOST') }}" required="">
+                                                    name="mail_host" value="{{ config('mail.mailers.smtp.host') }}" required="">
                                             </div>
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Port') }}</label>
                                                 <input type="text" class="form-control" id="mail_port"
-                                                    name="mail_port" value="{{ env('MAIL_PORT') }}" required="">
+                                                    name="mail_port" value="{{ config('mail.mailers.smtp.port') }}" required="">
                                             </div>
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Username') }}</label>
                                                 <input type="text" class="form-control" id="mail_username"
-                                                    name="mail_username" value="{{ env('MAIL_USERNAME') }}"
+                                                    name="mail_username" value="{{ config('mail.mailers.smtp.username') }}"
                                                     required="">
                                             </div>
 
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Password') }}</label>
                                                 <input type="text" class="form-control" id="mail_password"
-                                                    name="mail_password" value="{{ env('MAIL_PASSWORD') }}"
+                                                    name="mail_password" value="{{ config('mail.mailers.smtp.password') }}"
                                                     required="">
                                             </div>
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('Encryption') }}</label>
                                                 <input type="text" class="form-control" id="mail_encryption"
-                                                    name="mail_encryption" value="{{ env('MAIL_ENCRYPTION') }}"
+                                                    name="mail_encryption" value="{{ config('mail.mailers.smtp.encryption') }}"
                                                     required="">
                                             </div>
                                             <div class="input__group mb-25">
                                                 <label for="title">{{ __('From Address') }}</label>
                                                 <input type="text" class="form-control" id="mail_from_address"
-                                                    name="mail_from_address" value="{{ env('MAIL_FROM_ADDRESS') }}"
+                                                    name="mail_from_address" value="{{ config('mail.from.address') }}"
                                                     required="">
                                             </div>
                                             <div class="input__button">

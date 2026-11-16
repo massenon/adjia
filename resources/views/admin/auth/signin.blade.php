@@ -42,7 +42,7 @@
                             <div class="input__group mb-25">
                                 <label for="email">{{__('Email Address')}}</label>
                                 <div class="input-overlay">
-                                    <input type="text" name="email" id="email" value="{{ env('APP_DEMO') == true ? 'admin@gmail.com' : old('email') }}" placeholder="{{__('Enter email address')}}">
+                                    <input type="text" name="email" id="email" value="{{ config('app.demo') ? 'admin@gmail.com' : old('email') }}" placeholder="{{__('Enter email address')}}">
                                     <div class="overlay">
                                         <img src="{{asset('admin/images/icons/mail.svg')}}" alt="icon">
                                     </div>
@@ -51,7 +51,7 @@
                             <div class="input__group mb-20">
                                 <label for="pass">{{__('Password')}}</label>
                                 <div class="input-overlay">
-                                    <input type="password" name="password" id="pass" value="{{ env('APP_DEMO') == true ? '123456' : '' }}" placeholder="{{__('Enter password')}}">
+                                    <input type="password" name="password" id="pass" value="{{ config('app.demo') ? '123456' : '' }}" placeholder="{{__('Enter password')}}">
                                     <div class="overlay">
                                         <img src="{{asset('admin/images/icons/lock.svg')}}" alt="icon">
                                     </div>

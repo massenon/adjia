@@ -51,10 +51,10 @@
                             @empty
                             @endforelse
                             <tr>
-                                <td>{{ env('COD_NAME') }}</td>
+                                <td>{{ config('legacy-gateways.cod.name') }}</td>
                                 <td>
-                                    <img src="{{ asset(IMG_PAYMENT_GATEWAY . env('COD_IMAGE')) }}"
-                                        alt="{{ env('COD_NAME') }}">
+                                    <img src="{{ asset(IMG_PAYMENT_GATEWAY . config('legacy-gateways.cod.image')) }}"
+                                        alt="{{ config('legacy-gateways.cod.name') }}">
                                 </td>
                                 <td>
                                     <button class="btn-action " data-bs-toggle="modal"
@@ -101,19 +101,19 @@
                             @if ($pg->slug == 'paypal')
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Client ID') }}</label>
-                                    <input type="text" name="paypal_client_id" value="{{ env('PAYPAL_CLIENT_ID') }}">
+                                    <input type="text" name="paypal_client_id" value="{{ config('services.paypal.client_id') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Client Secret') }}</label>
                                     <input type="text" name="paypal_client_secret"
-                                        value="{{ env('PAYPAL_CLIENT_SECRET') }}">
+                                        value="{{ config('services.paypal.client_secret') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label>{{ __('Mode') }}</label>
                                     <select name="paypal_sandbox" id="">
-                                        <option value="1" {{ env('PAYPAL_SANDBOX') == ACTIVE ? 'selected' : '' }}>
+                                        <option value="1" {{ config('legacy-gateways.paypal_sandbox') == ACTIVE ? 'selected' : '' }}>
                                             {{ __('Sandbox') }}</option>
-                                        <option value="0" {{ env('PAYPAL_SANDBOX') == INACTIVE ? 'selected' : '' }}>
+                                        <option value="0" {{ config('legacy-gateways.paypal_sandbox') == INACTIVE ? 'selected' : '' }}>
                                             {{ __('Live') }}</option>
                                     </select>
                                 </div>
@@ -121,88 +121,88 @@
                             @if ($pg->slug == 'stripe')
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Key') }}</label>
-                                    <input type="text" name="stripe_key" value="{{ env('STRIPE_KEY') }}">
+                                    <input type="text" name="stripe_key" value="{{ config('services.stripe.key') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Secret') }}</label>
-                                    <input type="text" name="stripe_secret" value="{{ env('STRIPE_SECRET') }}">
+                                    <input type="text" name="stripe_secret" value="{{ config('services.stripe.secret') }}">
                                 </div>
                             @endif
                             @if ($pg->slug == 'sslcommerz')
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Key') }}</label>
-                                    <input type="text" name="sslcz_store_id" value="{{ env('SSLCZ_STORE_ID') }}">
+                                    <input type="text" name="sslcz_store_id" value="{{ config('legacy-gateways.sslcz.store_id') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Secret') }}</label>
                                     <input type="text" name="sslcz_store_password"
-                                        value="{{ env('SSLCZ_STORE_PASSWORD') }}">
+                                        value="{{ config('legacy-gateways.sslcz.store_password') }}">
                                 </div>
                             @endif
                             @if ($pg->slug == 'razorpay')
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Key') }}</label>
-                                    <input type="text" name="razorpay_key" value="{{ env('RAZORPAY_KEY') }}">
+                                    <input type="text" name="razorpay_key" value="{{ config('services.razorpay.key') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Secret') }}</label>
-                                    <input type="text" name="razorpay_secret" value="{{ env('RAZORPAY_SECRET') }}">
+                                    <input type="text" name="razorpay_secret" value="{{ config('services.razorpay.secret') }}">
                                 </div>
                             @endif
                             @if ($pg->slug == 'mollie')
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Key') }}</label>
-                                    <input type="text" name="mollie_key" value="{{ env('MOLLIE_KEY') }}">
+                                    <input type="text" name="mollie_key" value="{{ config('legacy-gateways.mollie_key') }}">
                                 </div>
                             @endif
                             @if ($pg->slug == 'paystack')
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Key') }}</label>
-                                    <input type="text" name="paystack_public_key" value="{{ env('PAYSTACK_PUBLIC_KEY') }}">
+                                    <input type="text" name="paystack_public_key" value="{{ config('legacy-gateways.paystack.public_key') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Secret') }}</label>
-                                    <input type="text" name="paystack_secret_key" value="{{ env('PAYSTACK_SECRET_KEY') }}">
+                                    <input type="text" name="paystack_secret_key" value="{{ config('legacy-gateways.paystack.secret_key') }}">
                                 </div>
                             @endif
                             @if ($pg->slug == 'instamojo')
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Api Key') }}</label>
-                                    <input type="text" name="im_api_key" value="{{ env('IM_API_KEY') }}">
+                                    <input type="text" name="im_api_key" value="{{ config('legacy-gateways.instamojo.api_key') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Auth Token') }}</label>
-                                    <input type="text" name="im_auth_token" value="{{ env('IM_AUTH_TOKEN') }}">
+                                    <input type="text" name="im_auth_token" value="{{ config('legacy-gateways.instamojo.auth_token') }}">
                                 </div>
                             @endif
                             @if ($pg->slug == 'bank')
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Bank Name') }}</label>
-                                    <input type="text" name="bank_name" value="{{ env('BANK_NAME') }}">
+                                    <input type="text" name="bank_name" value="{{ config('legacy-gateways.bank.name') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Swift Code') }}</label>
-                                    <input type="text" name="swift_code" value="{{ env('BANK_SWIFT_CODE') }}">
+                                    <input type="text" name="swift_code" value="{{ config('legacy-gateways.bank.swift_code') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Routing number') }}</label>
                                     <input type="text" name="bank_routing_number"
-                                        value="{{ env('BANK_ROUTING_NUMBER') }}">
+                                        value="{{ config('legacy-gateways.bank.routing_number') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Account number') }}</label>
                                     <input type="text" name="bank_account_number"
-                                        value="{{ env('BANK_ACCOUNT_NUMBER') }}">
+                                        value="{{ config('legacy-gateways.bank.account_number') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Account Holder Name') }}</label>
                                     <input type="text" name="bank_account_holder_name"
-                                        value="{{ env('BANK_ACCOUNT_HOLDER_NAME') }}">
+                                        value="{{ config('legacy-gateways.bank.account_holder_name') }}">
                                 </div>
                                 <div class="input__group mb-25">
                                     <label for="exampleInputEmail1">{{ __('Branch') }}</label>
                                     <input type="text" name="bank_account_branch"
-                                        value="{{ env('BANK_ACCOUNT_BRANCH') }}">
+                                        value="{{ config('legacy-gateways.bank.account_branch') }}">
                                 </div>
                             @endif
                             <div class="input__group mb-25">
@@ -230,7 +230,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header bg-success">
-                    <h5 class="modal-title text-white" id="editModalLongTitle">{{ env('COD_NAME') }}</h5>
+                    <h5 class="modal-title text-white" id="editModalLongTitle">{{ config('legacy-gateways.cod.name') }}</h5>
                     <button type="button" class="close text-white" data-bs-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -242,12 +242,12 @@
                         <div class="input__group mb-25">
                             <label for="question">{{ __('Name') }}</label>
                             <input type="text" name="name" placeholder="{{ __('Name') }}"
-                                value="{{ env('COD_NAME') }}">
+                                value="{{ config('legacy-gateways.cod.name') }}">
                         </div>
                         <div class="input__group mb-25">
                             <label for="exampleInputEmail1">{{ __('Thumbnail') }}</label>
                             <input type="file" class="putImage1" name="image" id="image">
-                            <img class="admin_image" src="{{ asset(IMG_PAYMENT_GATEWAY . env('COD_IMAGE')) }}"
+                            <img class="admin_image" src="{{ asset(IMG_PAYMENT_GATEWAY . config('legacy-gateways.cod.image')) }}"
                                 id="target1" />
                         </div>
 
@@ -255,7 +255,7 @@
                             <label>{{ __('Visibility') }}</label>
                             <div class="custom-control custom-switch">
                                 <input type="checkbox" name="status" class="custom-control-input" id="customSwitch1"
-                                    value="1" {{ env('COD_STATUS') == ACTIVE ? 'checked' : '' }}>
+                                    value="1" {{ config('legacy-gateways.cod.status') == ACTIVE ? 'checked' : '' }}>
                                 <label class="custom-control-label"
                                     for="customSwitch1">{{ __('Click here to check/uncheck visibility.') }}</label>
                             </div>

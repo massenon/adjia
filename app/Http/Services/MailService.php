@@ -14,13 +14,13 @@ class MailService
 
     public function __construct()
     {
-        $mail_driver = env('MAIL_DRIVER');
-        $mail_host = env('MAIL_HOST');
-        $mail_port = env('MAIL_PORT');
-        $mail_username = env('MAIL_USERNAME');
-        $mail_password = env('MAIL_PASSWORD');
-        $mail_encryption = env('MAIL_ENCRYPTION');
-        $mail_from_address = env('MAIL_FROM_ADDRESS');
+        $mail_driver = config('legacy-gateways.mail_driver');
+        $mail_host = config('mail.mailers.smtp.host');
+        $mail_port = config('mail.mailers.smtp.port');
+        $mail_username = config('mail.mailers.smtp.username');
+        $mail_password = config('mail.mailers.smtp.password');
+        $mail_encryption = config('mail.mailers.smtp.encryption');
+        $mail_from_address = config('mail.from.address');
 
         config(['mail.driver' => $mail_driver]);
         config(['mail.host' => $mail_host]);

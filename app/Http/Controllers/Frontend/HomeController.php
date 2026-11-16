@@ -80,7 +80,7 @@ class HomeController extends Controller
     }
     public function theme_set(Request $request)
     {
-        if (env('APP_DEMO') == true) {
+        if (config('app.demo')) {
             session(['theme' => $request->theme]);
         }
         return redirect()->route('front');

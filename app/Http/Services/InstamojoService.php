@@ -31,9 +31,9 @@ class InstamojoService
         $this->provider = $object['payment_method'];
         $this->currency = $object['currency'];
 
-        $this->apiUrl = env('IM_URL');
-        $this->apiKey = env('IM_API_KEY');
-        $this->apiToken = env('IM_AUTH_TOKEN');
+        $this->apiUrl = config('legacy-gateways.instamojo.url');
+        $this->apiKey = config('legacy-gateways.instamojo.api_key');
+        $this->apiToken = config('legacy-gateways.instamojo.auth_token');
 
 
 

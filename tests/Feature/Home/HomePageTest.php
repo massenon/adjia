@@ -19,8 +19,10 @@ class HomePageTest extends SeoTestCase
         $debut = strpos($html, 'id="' . $id . '" role="tabpanel"');
         $this->assertNotFalse($debut, "Onglet $id absent");
         $segment = substr($html, $debut, 80000);
-        $fin = strpos($segment, 'role="tabpanel"', 60);
-        $segment = $fin ? substr($segment, 0, $fin) : $segment;
+        // Fin du panneau : le panneau suivant, ou la fin de la section des onglets (le dernier onglet est suivi
+        // d'autres sections qui contiennent aussi des liens produit).
+        $fins = array_filter([strpos($segment, 'role="tabpanel"', 60), strpos($segment, '</section>')], fn ($p) => $p !== false);
+        $segment = $fins ? substr($segment, 0, min($fins)) : $segment;
         preg_match_all('#/produit/([a-z0-9-]+)"#', $segment, $m);
 
         return array_values(array_unique($m[1]));

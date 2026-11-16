@@ -42,9 +42,9 @@ class PaystackService
         }
 
 //        $this->apiUrl = get_option('PAYSTACK_PAYMENT_URL');
-        $this->apiKey = env('PAYSTACK_PUBLIC_KEY');
-        $this->apiSecret = env('PAYSTACK_SECRET_KEY');
-        $this->merchantEmail = env('MERCHANT_EMAIL','marchant@gmail.com');
+        $this->apiKey = config('legacy-gateways.paystack.public_key');
+        $this->apiSecret = config('legacy-gateways.paystack.secret_key');
+        $this->merchantEmail = config('legacy-gateways.paystack.merchant_email');
 
 
     }

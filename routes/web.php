@@ -9,6 +9,7 @@ use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Frontend\BlogCommentController;
 use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\LegacyRedirectController;
 use App\Http\Controllers\Frontend\MediaController;
 use App\Http\Controllers\Frontend\SeoController;
 use App\Http\Controllers\Frontend\BuyNowController;
@@ -39,11 +40,11 @@ foreach ([
 ] as $old => $new) {
     Route::permanentRedirect($old, '/' . $new);
 }
-Route::get('product/single/{slug}', fn ($slug) => redirect()->route('single.product', $slug, 301));
-Route::get('product/category/{id}', fn ($id) => redirect()->route('category.product', \App\Models\Admin\Category::findOrFail($id), 301));
-Route::get('product/brand/{id}', fn ($id) => redirect()->route('brand.product', \App\Models\Admin\Brand::findOrFail($id), 301));
+Route::get('product/single/{slug}', [LegacyRedirectController::class, 'product']);
+Route::get('product/category/{id}', [LegacyRedirectController::class, 'category']);
+Route::get('product/brand/{id}', [LegacyRedirectController::class, 'brand']);
 Route::get('blog/blog-details/{id}', [BlogController::class, 'legacy']);
-Route::get('category/search', fn () => redirect()->route('category.search', request()->query(), 301));
+Route::get('category/search', [LegacyRedirectController::class, 'search']);
 
 Route::get('media/{width}/{path}', [MediaController::class, 'show'])->where(['width' => '[0-9]+', 'path' => '.+\.webp'])->name('media');
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');

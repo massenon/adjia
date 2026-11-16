@@ -27,7 +27,7 @@ class MollieService
         $this->currency = $object['currency'];
 
         $this->gateway = new MollieApiClient();;
-        $this->gateway->setApiKey(env('MOLLIE_KEY'));
+        $this->gateway->setApiKey(config('legacy-gateways.mollie_key'));
     }
     public function makePayment($total){
         $data['success'] = false;
