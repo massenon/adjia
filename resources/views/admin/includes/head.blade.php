@@ -23,6 +23,6 @@
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/cookie-consent.css') }}">
     {{-- Design system ADJIA (Amerce) : chargé en dernier pour surcharger le thème historique --}}
     <link rel="stylesheet" href="{{ asset('frontend/amerce/fonts/fonts.css') }}">
-    <link rel="stylesheet" href="{{ asset('backend/css/adjia-admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('backend/css/adjia-admin.css') . '?v=' . filemtime(public_path('backend/css/adjia-admin.css')) }}">
     @stack('post_styles')
 </head>

@@ -65,14 +65,22 @@ body.adm :focus-visible { outline: 3px solid var(--adm-primary); outline-offset:
 .adm-user span { font-weight: 600; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- Sidebar ---------- */
-.adm-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 1100; width: var(--adm-sidebar-w); display: flex; flex-direction: column; background: #1B2160; color: #fff; transition: transform .25s ease; }
+.adm-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 1100; width: var(--adm-sidebar-w); display: flex; flex-direction: column; background: #3A2516; color: #fff; transition: transform .25s ease; }
 .adm-sidebar__brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 16px 12px; }
 .adm-sidebar__brand img { max-height: 44px; max-width: 170px; width: auto; height: auto; object-fit: contain; background: #fff; border-radius: var(--adm-radius-sm); padding: 4px 8px; }
 .adm-sidebar__close { display: none; background: transparent; border: 0; color: #fff; min-width: 44px; min-height: 44px; font-size: 20px; cursor: pointer; }
 .adm-sidebar__search { padding: 4px 16px 12px; }
 .adm-sidebar__search input { width: 100%; height: 40px; padding: 0 12px; border-radius: var(--adm-radius-pill); border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08); color: #fff; font: inherit; }
 .adm-sidebar__search input::placeholder { color: rgba(255, 255, 255, .8); }
-.adm-sidebar__nav { flex: 1; overflow-y: auto; padding: 0 8px 24px; }
+.adm-sidebar__nav { flex: 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 0 8px 24px;
+  /* Barre fine et discrète, sans flèches haut/bas (le défilement natif Windows en affichait) */
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .35) transparent; }
+@supports not (scrollbar-width: thin) {
+  .adm-sidebar__nav::-webkit-scrollbar { width: 6px; }
+  .adm-sidebar__nav::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  .adm-sidebar__nav::-webkit-scrollbar-track { background: transparent; }
+  .adm-sidebar__nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .35); border-radius: 3px; }
+}
 .adm-menu, .adm-menu ul { list-style: none; margin: 0; padding: 0; }
 .adm-menu__link, .adm-menu__toggle { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--adm-radius-sm); background: transparent; color: #fff !important; font: inherit; font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; }
 .adm-menu__link:hover, .adm-menu__toggle:hover { background: rgba(255, 255, 255, .1); }

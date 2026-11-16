@@ -8,7 +8,7 @@
 .chat-bulle { max-width: 85%; padding: 10px 14px; border-radius: 14px; white-space: pre-line; overflow-wrap: anywhere; }
 .chat-bulle small { display: block; margin-top: 4px; color: var(--adm-text-2, #5B6066); }
 .chat-bulle.user { align-self: flex-end; background: var(--adm-primary, #986848); color: #fff; }
-.chat-bulle.user small { color: #DDE0F7; }
+.chat-bulle.user small { color: #EADCCF; }
 .chat-bulle.assistant { align-self: flex-start; background: #F4F4F6; }
 .chat-apercu { padding: 12px; border: 1px dashed var(--adm-line, #E9E9E9); border-radius: 10px; background: #FAFAFB; min-height: 60px; white-space: pre-line; }
 .chat-score { display: inline-block; min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
