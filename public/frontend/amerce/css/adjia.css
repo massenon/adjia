@@ -112,10 +112,10 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 
 /* Marges de la page d'accueil : gouttière 16 / 24 / 32 / 48 px, contenu centré (max 1400 px) ; les bandeaux de couleur restent pleine largeur */
 /* Marges latérales du corps de TOUTES les pages du site (header et footer restent pleine largeur) */
-:root { --adjia-gutter: 1rem; }
-@media (min-width: 768px) { :root { --adjia-gutter: 1.5rem; } }
-@media (min-width: 1200px) { :root { --adjia-gutter: 2rem; } }
-@media (min-width: 1600px) { :root { --adjia-gutter: 3rem; } }
+:root { --adjia-gutter: 1.25rem; }
+@media (min-width: 768px) { :root { --adjia-gutter: 2.5rem; } }
+@media (min-width: 1200px) { :root { --adjia-gutter: 4rem; } }
+@media (min-width: 1600px) { :root { --adjia-gutter: 6rem; } }
 #main-content { padding-inline: var(--adjia-gutter); max-width: 1760px; margin-inline: auto; box-sizing: border-box; }
 .adjia-wrap { width: 100%; max-width: 1400px; margin-inline: auto; box-sizing: border-box; }
 .adjia-hero .banner-image-text .bn-image, .adjia-lookbook .banner-lookbook .img-banner { border-radius: 14px; }
@@ -157,3 +157,9 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 .modal-quote .field-error { color: #b3261e; font-size: 13px; line-height: 1.4; margin: 6px 0 0; }
 .modal-quote input[aria-invalid="true"], .modal-quote select[aria-invalid="true"] { border-color: #b3261e; }
 .modal-quote .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Diaporama « slideshow-3 » : panneau de texte aux couleurs ADJIA */
+.adjia-slideshow { margin-top: 1rem; }
+.adjia-slideshow .slider-wrap_4 .sld-content { background: #1e2663; }
+.adjia-slideshow .swiper { border-radius: 14px; overflow: hidden; }
+@media (max-width: 767px) { .adjia-slideshow .slider-wrap_4 .sld-content .sld-image-abs { background-color: #1e2663; } }

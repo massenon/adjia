@@ -54,42 +54,41 @@
 
     <h1 class="visually-hidden">{{ $allsettings['app_title'] }} — {{ __('Décoration 3D personnalisée, impression, découpe laser et gravure') }}</h1>
 
-    {{-- Slide Show : photos réelles de l'atelier --}}
-    <div class="themesFlat adjia-wrap adjia-hero">
-        <div dir="ltr" class="swiper tf-swiper slider_effect_fade-md" data-preview="2" data-tablet="2"
-            data-mobile-sm="1" data-mobile="1" data-space="0" data-pagination="1" data-pagination-sm="1"
-            data-pagination-md="2" data-pagination-lg="2">
+    {{-- Slide Show : modèle « slideshow-3 » de home-garden.html, photos réelles de l'atelier --}}
+    <section class="tf-slideshow slideshow-3 adjia-slideshow" aria-label="{{ __('À la une') }}">
+        <div dir="ltr" class="swiper tf-swiper sw-slide-show slideshow-2 slider_effect_fade" data-auto="" data-loop="true" data-effect="fade" data-delay="4000">
             <div class="swiper-wrapper">
                 @foreach ($heroSlides as $i => [$photoKey, $hTitle, $hText, $hRoute, $hCta])
                     <div class="swiper-slide">
-                        <div class="banner-image-text type-abs style-3 overflow-hidden adjia-hero-slide">
-                            <a href="{{ route($hRoute) }}" class="bn-image" title="{{ $hTitle }}" tabindex="-1" aria-hidden="true">
-                                <x-front.img :path="$ph[$photoKey]['path']" :alt="$ph[$photoKey]['alt']" width="960" height="1000"
-                                    sizes="(min-width: 768px) 50vw, 100vw" :widths="[640, 960]" :priority="$i === 0" :lazy="$i > 1" />
-                            </a>
-                            <div class="bn-content">
-                                <div class="d-grid">
-                                    <div class="fade-item fade-item-1">
-                                        <a href="{{ route($hRoute) }}" class="title h2 fw-medium text-white link">{{ $hTitle }}</a>
+                        <div class="slider-wrap_4">
+                            <div class="sld-content">
+                                <div class="sld-image-abs d-md-none">
+                                    <x-front.img class="scale-item" :path="$ph[$photoKey]['path']" :alt="$ph[$photoKey]['alt']" width="900" height="600"
+                                        sizes="100vw" :widths="[480, 800]" :priority="$i === 0" :lazy="$i > 0" />
+                                </div>
+                                <div class="content-sld_wrap text-center mx-auto">
+                                    <p class="h6 text-white mb-16 fade-item fade-item-1">{{ $i === 0 ? __('Fabriqué à Abomey-Calavi') : __('Sur mesure, de la conception à la pose') }}</p>
+                                    <h2 class="title_sld text-display text-white fade-item fade-item-2">{{ $hTitle }}</h2>
+                                    <p class="decs_sld text-body-1 text-white fade-item fade-item-3">{{ $hText }}</p>
+                                    <div class="fade-item fade-item-4 d-flex flex-wrap justify-content-center gap-8">
+                                        <a href="{{ route($hRoute) }}" class="tf-btn btn-white">{{ $hCta }}</a>
+                                        <button type="button" class="tf-btn btn-white-stroke" data-quote-open>{{ __('Demander un devis') }}</button>
                                     </div>
-                                    <p class="desc text-white text-body-1 fade-item fade-item-2">{{ $hText }}</p>
                                 </div>
-                                <div class="fade-item fade-item-3 d-flex flex-wrap gap-8">
-                                    <a href="{{ route($hRoute) }}" class="btn-action tf-btn btn-white">{{ $hCta }}</a>
-                                    @if ($hRoute === 'all.product')
-                                        <a href="{{ route('contact.us') }}" class="tf-btn btn-white-stroke">{{ __('Demander un devis') }}</a>
-                                    @else
-                                        <a href="{{ route('all.product') }}" class="tf-btn btn-white-stroke">{{ __('Voir la boutique') }}</a>
-                                    @endif
-                                </div>
+                            </div>
+                            <div class="sld-image overflow-hidden">
+                                <x-front.img class="scale-item" :path="$ph[$photoKey]['path']" :alt="$ph[$photoKey]['alt']" width="960" height="1000"
+                                    sizes="(min-width: 768px) 50vw, 0px" :widths="[640, 960]" :priority="$i === 0" :lazy="$i > 0" />
                             </div>
                         </div>
                     </div>
                 @endforeach
             </div>
-            <div class="sw-line-default style-2 tf-sw-pagination d-md-none mt-10"></div>
+            <div class="wrap-sw-line">
+                <div class="sw-line-default pst-2 tf-sw-pagination justify-content-center"></div>
+            </div>
         </div>
-    </div>
+    </section>
 
     {{-- Category --}}
     @if ($cats->count())
@@ -322,6 +321,118 @@
         </div>
     </section>
 
+    {{-- Produit vedette : modèle « banner-product-single style-6 » de home-garden.html --}}
+    @php
+        $bp = $trend->first(fn ($x) => $x->Image3 && $x->Status == 1) ?: $trend->first();
+        if ($bp) {
+            $bpName = langConverter($bp->en_Product_Name, $bp->fr_Product_Name);
+            $bpFiles = array_values(array_filter([$bp->Primary_Image, $bp->Image2, $bp->Image3, $bp->Image4, $bp->Image5]));
+            $bpUrl = route('single.product', $bp->en_Product_Slug);
+            $bpCat = $bp->category ? langConverter($bp->category->en_Category_Name, $bp->category->fr_Category_Name) : null;
+            $bpPrice = $bp->Discount_Price ?: $bp->Price;
+            $bpReviews = \App\Models\ProductReview::approved()->where('product_id', $bp->id);
+            $bpCount = (clone $bpReviews)->count();
+            $bpAvg = $bpCount ? (int) round((clone $bpReviews)->avg('rating')) : 0;
+            $bpWa = $wa->number() ? $wa->link(__('Bonjour ADJIA, je souhaite commander') . ' « ' . $bpName . ' » : ' . $bpUrl) : null;
+        }
+    @endphp
+    @if ($bp)
+        <section class="banner-product-single style-6 section-image-zoom flat-spacing-8" aria-labelledby="bp-title">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-7">
+                        <div class="tf-product-media-wrap sticky-top">
+                            <div class="product-thumbs-slider style-row row_left">
+                                <div class="flat-wrap-media-product">
+                                    <div dir="ltr" class="swiper tf-product-media-main" id="gallery-swiper-started" data-spacing="0">
+                                        <div class="swiper-wrapper">
+                                            @foreach ($bpFiles as $k => $f)
+                                                <div class="swiper-slide">
+                                                    <a href="{{ asset(ProductImage() . $f) }}" target="_blank" rel="noopener" class="item" data-pswp-width="900" data-pswp-height="900" title="{{ $bpName }}">
+                                                        <x-front.img class="tf-image-zoom" :path="ProductImage() . $f" :alt="$bpName . ' — vue ' . ($k + 1)" width="700" height="700"
+                                                            sizes="(min-width: 992px) 45vw, 100vw" :widths="[480, 640, 960]" data-zoom="{{ asset(ProductImage() . $f) }}" />
+                                                    </a>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
+                                <div dir="ltr" class="swiper tf-product-media-thumbs other-image-zoom" data-direction="vertical" data-preview="5">
+                                    <div class="swiper-wrapper">
+                                        @foreach ($bpFiles as $k => $f)
+                                            <div class="swiper-slide">
+                                                <div class="item">
+                                                    <x-front.img :path="ProductImage() . $f" :alt="$bpName . ' — miniature ' . ($k + 1)" width="80" height="80" sizes="80px" :widths="[160]" />
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="tf-product-info-wrap position-relative mt-lg-0">
+                            <div class="tf-zoom-main sticky-top"></div>
+                            <div class="tf-product-info-list other-image-zoom">
+                                <div class="tf-product-info-heading">
+                                    <p class="text-primary fw-semibold text-uppercase text-caption-01 mb-4">{{ __('Produit à la une') }}</p>
+                                    @if ($bpCat)<p class="product-infor-cate text-caption-01 mb-4">{{ $bpCat }}</p>@endif
+                                    <h2 class="product-infor-name h3 mb-12" id="bp-title">{{ $bpName }}</h2>
+                                    <div class="product-infor-meta mb-20">
+                                        @if ($bpCount)
+                                            <div class="meta_rate">
+                                                <div class="star-wrap normal d-flex align-items-center" role="img" aria-label="{{ $bpAvg }}/5">
+                                                    @for ($i = 1; $i <= 5; $i++)<i class="icon icon-Star {{ $i <= $bpAvg ? '' : 'opacity-25' }}"></i>@endfor
+                                                </div>
+                                                <span class="text-caption-01 cl-text-2">({{ $bpCount }} {{ __('avis') }})</span>
+                                            </div>
+                                            <div class="br-line type-vertical"></div>
+                                        @endif
+                                        <div class="meta_prd_code text-caption-01">
+                                            <span class="cl-text-2">{{ __('Réf.') }}</span> <span>ADJ-{{ $bp->id }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-infor-price mb-12">
+                                        <h3 class="price-on-sale h4">@if ($bp->price_from)<span class="text-caption-01 cl-text-2 fw-normal">{{ __('À partir de') }} </span>@endif{{ currencyConverter($bpPrice) }}</h3>
+                                    </div>
+                                    <p class="product-infor-desc cl-text-2 mb-12">{{ \Illuminate\Support\Str::limit(strip_tags((string) langConverter($bp->en_About, $bp->fr_About)), 200) }}</p>
+                                </div>
+                                <div class="br-line"></div>
+                                <div class="single-choose-option d-grid gap-20">
+                                    <div class="tf-product-variant mb-4">
+                                        <div class="tf-product-total-quantity">
+                                            <p>{{ __('Quantité :') }}</p>
+                                            <div class="group-action">
+                                                <div class="wg-quantity">
+                                                    <button type="button" class="btn-quantity btn-decrease" aria-label="{{ __('Diminuer la quantité') }}"><i class="icon icon-minus"></i></button>
+                                                    <input class="quantity-product" id="bpQty" type="text" inputmode="numeric" name="quantity" value="1" aria-label="{{ __('Quantité') }}">
+                                                    <button type="button" class="btn-quantity btn-increase" aria-label="{{ __('Augmenter la quantité') }}"><i class="icon icon-plus"></i></button>
+                                                </div>
+                                                <button type="button" class="btn-action-price js-add-to-cart tf-btn type-xl animate-btn w-100" data-id="{{ $bp->id }}" data-qty-input="#bpQty">{{ __('Ajouter au panier') }}</button>
+                                            </div>
+                                            <div class="product-order-row">
+                                                <button type="button" class="js-add-to-cart tf-btn type-xl btn-primary animate-btn" data-id="{{ $bp->id }}" data-qty-input="#bpQty" data-redirect="{{ route('checkout') }}">{{ __('Commander') }}</button>
+                                                @if ($bpWa)
+                                                    <a href="{{ $bpWa }}" target="_blank" rel="noopener" class="tf-btn type-xl btn-whatsapp" title="{{ __('Commander via WhatsApp') }}"><i class="icon-whatsapp-brand" aria-hidden="true"></i>{{ __('Commander via WhatsApp') }}</a>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tf-product-extra-link mb-8">
+                                        <a href="#" class="product-extra-icon link fw-medium js-compare" data-id="{{ $bp->id }}"><i class="icon icon-ArrowsLeftRight"></i>{{ __('Comparer') }}</a>
+                                        <a href="#" class="product-extra-icon link fw-medium js-wishlist" data-id="{{ $bp->id }}"><i class="icon icon-heart"></i>{{ __('Ajouter aux favoris') }}</a>
+                                        <a href="{{ $bpUrl }}" class="product-extra-icon link fw-medium" title="{{ $bpName }}"><i class="icon icon-Eye"></i>{{ __('Voir la fiche complète') }}</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- Nos réalisations : galerie + lightbox PhotoSwipe --}}
     <section class="flat-spacing pt-0" aria-labelledby="real-title">
         <div class="container">
@@ -514,7 +625,14 @@
     @endif
 @endsection
 
+@push('head_css')
+    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/drift-basic.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/pages/shop.css') }}">
+@endpush
+
 @push('post_script')
+    <script src="{{ asset('frontend/amerce/js/plugin/drift.min.js') }}" defer></script>
+    <script src="{{ asset('frontend/amerce/js/pages/product.js') }}" data-zoom="{{ asset('frontend/amerce/js/zoom.js') }}" defer></script>
     <script src="{{ asset('frontend/amerce/js/pages/lightbox.js') }}" defer data-css="{{ asset('frontend/amerce/css/photoswipe.css') }}"
         data-lightbox="{{ asset('frontend/amerce/js/plugin/photoswipe-lightbox.umd.min.js') }}" data-pswp="{{ asset('frontend/amerce/js/plugin/photoswipe.umd.min.js') }}"></script>
 @endpush
