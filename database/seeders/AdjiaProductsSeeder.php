@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Support\Catalog\CatalogBrands;
+use App\Support\Catalog\ProductCopy;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -12,12 +14,10 @@ use Illuminate\Support\Facades\DB;
  */
 class AdjiaProductsSeeder extends Seeder
 {
-    private const MADE_TO_ORDER_STOCK = 999;
-
     public function run(): void
     {
         $data = require database_path('data/adjia_products.php');
-        $brands = $this->brands();
+        $brands = ['enseignes' => CatalogBrands::id('enseignes'), 'trophees' => CatalogBrands::id('trophees')];
 
         foreach ($data['nouveaux'] as $p) {
             $images = [];
@@ -51,75 +51,10 @@ class AdjiaProductsSeeder extends Seeder
     /** Colonnes textuelles communes (FR dans les colonnes en_ et fr_ : le site est entièrement francophone). */
     private function row(array $p, int $brandId): array
     {
-        $html = $this->description($p);
-        return [
-            'Brand_Id' => $brandId,
-            'en_Product_Name' => $p['nom'],
-            'fr_Product_Name' => $p['nom'],
-            'en_Product_Slug' => $p['slug'],
-            'en_About' => $p['meta'],
-            'fr_About' => $p['meta'],
-            'en_Description' => $html,
-            'fr_Description' => $html,
-            'en_ShippingReturn' => $this->livraison(),
-            'fr_ShippingReturn' => $this->livraison(),
-            'en_AdditionalInformation' => $this->infos($p['fiche']),
-            'fr_AdditionalInformation' => $this->infos($p['fiche']),
-            'Quantity' => self::MADE_TO_ORDER_STOCK,
-            'Status' => 1,
-            'updated_at' => now(),
-        ] + (isset($p['prix']) ? [
-            'Price' => $p['prix'], 'Discount' => 0, 'Discount_Price' => $p['prix'], 'price_from' => $p['depuis'] ? 1 : 0,
-        ] : []);
-    }
-
-    /** Structure AIDA : Attention (accroche) → Intérêt/Désir (FAB) → Action (processus + CTA). */
-    private function description(array $p): string
-    {
-        $e = fn (string $s) => e($s);
-        $atouts = '';
-        foreach ($p['atouts'] as [$feature, $benefit]) {
-            $atouts .= '<li><strong>' . $e($feature) . '</strong> : ' . $e($benefit) . '.</li>';
-        }
-
-        return '<p><strong>' . $e($p['accroche']) . '</strong></p>'
-            . '<h3>Pourquoi vous allez l’adorer</h3><ul>' . $atouts . '</ul>'
-            . '<h3>Comment ça se passe</h3><ol>'
-            . '<li>Vous nous écrivez sur WhatsApp avec votre logo, votre texte ou votre idée.</li>'
-            . '<li>Nous vous proposons un visuel et un devis clair.</li>'
-            . '<li>Nous fabriquons dans notre atelier d’Abomey-Calavi, puis nous livrons.</li></ol>'
-            . '<p><strong>Prêt à vous démarquer ?</strong> Commandez en ligne ou demandez votre devis gratuit sur WhatsApp : nous vous répondons rapidement.</p>';
-    }
-
-    private function infos(array $fiche): string
-    {
-        $items = '';
-        foreach ($fiche as $label => $value) {
-            $items .= '<li><strong>' . e($label) . ' :</strong> ' . e($value) . '</li>';
-        }
-        return '<ul>' . $items . '</ul><p>Produit fabriqué sur commande dans l’atelier ADJIA.</p>';
-    }
-
-    private function livraison(): string
-    {
-        return '<p>Chaque commande est emballée avec soin avant livraison.</p>'
-            . '<p>Livraison depuis Abomey-Calavi vers Cotonou et le reste du Bénin ; frais et délai précisés avant validation.</p>'
-            . '<p>Pièce personnalisée : nous validons ensemble le visuel avant fabrication. En cas de défaut de fabrication, contactez-nous : nous trouvons une solution.</p>';
-    }
-
-    /** Marques de regroupement ajoutées pour les nouveaux produits (les marques existantes sont des occasions cadeaux). */
-    private function brands(): array
-    {
-        $out = [];
-        foreach (['enseignes' => 'Enseignes et signalétique', 'trophees' => 'Trophées et récompenses'] as $key => $name) {
-            $slug = $key === 'enseignes' ? 'enseignes-signaletique' : 'trophees-recompenses';
-            $existing = DB::table('brands')->where('en_BrandSlug', $slug)->value('id');
-            $out[$key] = $existing ?: DB::table('brands')->insertGetId([
-                'en_BrandName' => $name, 'fr_BrandName' => $name,
-                'en_BrandSlug' => $slug, 'fr_BrandSlug' => $slug,
-                'BrandImage' => '', 'Status' => 1, 'created_at' => now(), 'updated_at' => now(),
-            ]);
-        }
-        return $out;
+        return ['Brand_Id' => $brandId]
+            + ProductCopy::columns($p['nom'], $p['slug'], $p['accroche'], $p['atouts'], $p['fiche'], $p['meta'])
+            + (isset($p['prix']) ? [
+                'Price' => $p['prix'], 'Discount' => 0, 'Discount_Price' => $p['prix'], 'price_from' => $p['depuis'] ? 1 : 0,
+            ] : []);
     }
 }

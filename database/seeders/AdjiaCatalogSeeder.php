@@ -6,7 +6,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Met à jour les 12 catégories de la collection « Décoration 3D personnalisée » (par identifiant, idempotent) :
+ * Met à jour les 12 catégories de la collection « Décoration 3D personnalisée » (par identifiant, créées si absentes, toutes actives : idempotent) :
  * noms et slugs français, descriptions rédigées et visuel (public/uploaded_files/category/categorie_adjia_0X.jpg).
  * Les colonnes fr_ de production contenaient de l'anglais : elles reprennent désormais le français.
  */
@@ -33,7 +33,7 @@ class AdjiaCatalogSeeder extends Seeder
         DB::statement('UPDATE brands SET fr_BrandName = en_BrandName, fr_BrandSlug = en_BrandSlug');
 
         foreach ($categories as $id => [$name, $slug, $image, $description]) {
-            DB::table('categories')->where('id', $id)->update([
+            DB::table('categories')->updateOrInsert(['id' => $id], [
                 'en_Category_Name' => $name,
                 'fr_Category_Name' => $name,
                 'en_Category_Slug' => $slug,
@@ -41,6 +41,7 @@ class AdjiaCatalogSeeder extends Seeder
                 'Category_Icon' => $image,
                 'en_Description' => $description,
                 'fr_Description' => $description,
+                'Status' => 1,
                 'updated_at' => now(),
             ]);
         }
