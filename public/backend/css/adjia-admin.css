@@ -6,9 +6,9 @@
  * Contrastes vérifiés WCAG 2.2 AA (texte >= 4,5:1, composants >= 3:1).
  */
 :root {
-  --adm-primary: #2F3BA2;
-  --adm-primary-dark: #232C80;
-  --adm-primary-soft: #2F3BA21A;
+  --adm-primary: #986848;
+  --adm-primary-dark: #6B4630;
+  --adm-primary-soft: #9868481A;
   --adm-secondary: #7E5331;
   --adm-text: #101010;
   --adm-text-2: #5B6066;

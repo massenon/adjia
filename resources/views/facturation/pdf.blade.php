@@ -8,17 +8,17 @@
         * { box-sizing: border-box; }
         body { font-family: "DejaVu Sans", sans-serif; font-size: 9.5px; line-height: 1.45; color: #101010; margin: 0; }
         h1, h2, h3, p { margin: 0; }
-        .primary { color: #2F3BA2; }
+        .primary { color: #986848; }
         .muted { color: #5B6066; }
         table { border-collapse: collapse; width: 100%; }
         .head td { vertical-align: top; }
         .logo { max-height: 56px; max-width: 190px; }
-        .brand-name { font-size: 15px; font-weight: bold; color: #2F3BA2; }
+        .brand-name { font-size: 15px; font-weight: bold; color: #986848; }
         .titre { text-align: right; }
-        .titre h1 { font-size: 24px; letter-spacing: 1px; text-transform: uppercase; color: #2F3BA2; }
+        .titre h1 { font-size: 24px; letter-spacing: 1px; text-transform: uppercase; color: #986848; }
         .titre .numero { font-size: 12px; font-weight: bold; margin-top: 2px; }
-        .badge { display: inline-block; margin-top: 6px; padding: 2px 9px; border: 1px solid #2F3BA2; color: #2F3BA2; font-size: 8.5px; font-weight: bold; text-transform: uppercase; }
-        .bandeau { height: 4px; background: #2F3BA2; margin: 14px 0 16px; }
+        .badge { display: inline-block; margin-top: 6px; padding: 2px 9px; border: 1px solid #986848; color: #986848; font-size: 8.5px; font-weight: bold; text-transform: uppercase; }
+        .bandeau { height: 4px; background: #986848; margin: 14px 0 16px; }
         .parties td { width: 50%; vertical-align: top; padding-right: 14px; }
         .parties h2 { font-size: 8.5px; text-transform: uppercase; letter-spacing: .6px; color: #5B6066; margin-bottom: 4px; }
         .parties strong { font-size: 11px; }
@@ -26,7 +26,7 @@
         .meta td { padding: 6px 10px; vertical-align: top; }
         .meta .label { display: block; font-size: 8px; text-transform: uppercase; letter-spacing: .5px; color: #5B6066; }
         .objet { margin: 0 0 8px; font-size: 10.5px; }
-        .lignes th { background: #2F3BA2; color: #FFFFFF; padding: 6px 7px; font-size: 8.5px; text-align: left; text-transform: uppercase; letter-spacing: .3px; }
+        .lignes th { background: #986848; color: #FFFFFF; padding: 6px 7px; font-size: 8.5px; text-align: left; text-transform: uppercase; letter-spacing: .3px; }
         .lignes td { padding: 6px 7px; border-bottom: 1px solid #E9E9E9; vertical-align: top; }
         .lignes tr { page-break-inside: avoid; }
         .lignes .num { text-align: right; white-space: nowrap; }
@@ -36,11 +36,11 @@
         .totaux { width: 100%; }
         .totaux td { padding: 4px 8px; }
         .totaux .num { text-align: right; white-space: nowrap; }
-        .totaux .ttc td { background: #2F3BA2; color: #FFFFFF; font-size: 11px; font-weight: bold; padding: 7px 8px; }
+        .totaux .ttc td { background: #986848; color: #FFFFFF; font-size: 11px; font-weight: bold; padding: 7px 8px; }
         .totaux .reste td { font-weight: bold; border-top: 1px solid #101010; }
-        .lettres { margin-top: 10px; padding: 7px 10px; border-left: 3px solid #2F3BA2; background: #F7F7F7; }
+        .lettres { margin-top: 10px; padding: 7px 10px; border-left: 3px solid #986848; background: #F7F7F7; }
         .bloc { margin-top: 12px; page-break-inside: avoid; }
-        .bloc h3 { font-size: 8.5px; text-transform: uppercase; letter-spacing: .6px; color: #2F3BA2; margin-bottom: 3px; }
+        .bloc h3 { font-size: 8.5px; text-transform: uppercase; letter-spacing: .6px; color: #986848; margin-bottom: 3px; }
         .bloc p { white-space: pre-line; }
         .mecef { margin-top: 12px; padding: 6px 10px; border: 1px solid #E9E9E9; font-size: 8.5px; }
         .pied { position: fixed; left: 0; right: 0; bottom: -42px; font-size: 8px; color: #5B6066; border-top: 1px solid #E9E9E9; padding-top: 5px; }

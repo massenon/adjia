@@ -11,23 +11,23 @@
         table { border-collapse: collapse; width: 100%; }
         .head td { vertical-align: top; }
         .logo { max-height: 56px; max-width: 190px; }
-        .brand-name { font-size: 15px; font-weight: bold; color: #2F3BA2; }
+        .brand-name { font-size: 15px; font-weight: bold; color: #986848; }
         .titre { text-align: right; }
-        .titre h1 { font-size: 22px; letter-spacing: 1px; text-transform: uppercase; color: #2F3BA2; }
+        .titre h1 { font-size: 22px; letter-spacing: 1px; text-transform: uppercase; color: #986848; }
         .titre .numero { font-size: 12px; font-weight: bold; margin-top: 2px; }
-        .bandeau { height: 4px; background: #2F3BA2; margin: 14px 0 16px; }
+        .bandeau { height: 4px; background: #986848; margin: 14px 0 16px; }
         .parties td { width: 50%; vertical-align: top; padding-right: 14px; }
         .parties h2 { font-size: 8.5px; text-transform: uppercase; letter-spacing: .6px; color: #5B6066; margin-bottom: 4px; }
         .meta { margin: 14px 0 12px; border: 1px solid #E9E9E9; background: #F7F7F7; }
         .meta td { padding: 6px 10px; vertical-align: top; }
         .meta .label { display: block; font-size: 8px; text-transform: uppercase; color: #5B6066; }
-        .lignes th { background: #2F3BA2; color: #FFFFFF; padding: 6px 7px; font-size: 8.5px; text-align: left; text-transform: uppercase; }
+        .lignes th { background: #986848; color: #FFFFFF; padding: 6px 7px; font-size: 8.5px; text-align: left; text-transform: uppercase; }
         .lignes td { padding: 6px 7px; border-bottom: 1px solid #E9E9E9; vertical-align: top; }
         .lignes tr { page-break-inside: avoid; }
         .num { text-align: right; white-space: nowrap; }
-        .total td { padding: 7px 8px; background: #2F3BA2; color: #FFFFFF; font-weight: bold; font-size: 11px; }
+        .total td { padding: 7px 8px; background: #986848; color: #FFFFFF; font-weight: bold; font-size: 11px; }
         .bloc { margin-top: 12px; page-break-inside: avoid; }
-        .bloc h2 { font-size: 8.5px; text-transform: uppercase; color: #2F3BA2; margin-bottom: 3px; }
+        .bloc h2 { font-size: 8.5px; text-transform: uppercase; color: #986848; margin-bottom: 3px; }
         .bloc p { white-space: pre-line; }
         .pied { position: fixed; left: 0; right: 0; bottom: -42px; font-size: 8px; color: #5B6066; border-top: 1px solid #E9E9E9; padding-top: 5px; }
         .pied .page:after { content: counter(page) " / " counter(pages); }

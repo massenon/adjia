@@ -17,7 +17,7 @@
             api_key: cfgEl.getAttribute("data-key"),
             sandbox: cfgEl.getAttribute("data-sandbox") === "true",
             data: cfgEl.getAttribute("data-reference"),
-            theme: "#2F3BA2"
+            theme: "#986848"
         });
     }
 

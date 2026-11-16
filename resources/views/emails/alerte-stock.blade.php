@@ -1,12 +1,12 @@
 @extends('emails.layouts.base')
 @section('content')
-    <h1 style="margin:0 0 16px;font:700 28px/34px Arial,Helvetica,sans-serif;color:#2F3BA2;">Alertes de stock et d’achats</h1>
+    <h1 style="margin:0 0 16px;font:700 28px/34px Arial,Helvetica,sans-serif;color:#986848;">Alertes de stock et d’achats</h1>
     <p style="margin:0 0 16px;">Voici les points qui demandent votre attention aujourd’hui.</p>
     @foreach ($groupes as $groupe)
         <h2 style="margin:20px 0 8px;font:700 18px/24px Arial,Helvetica,sans-serif;color:#101010;">{{ $groupe['titre'] }}</h2>
         <ul style="margin:0;padding:0 0 0 20px;">
             @foreach ($groupe['lignes'] as $ligne)
-                <li style="margin:0 0 8px;"><a href="{{ $ligne['url'] }}" style="color:#2F3BA2;font-weight:700;">{{ $ligne['libelle'] }}</a><br>{{ $ligne['detail'] }}</li>
+                <li style="margin:0 0 8px;"><a href="{{ $ligne['url'] }}" style="color:#986848;font-weight:700;">{{ $ligne['libelle'] }}</a><br>{{ $ligne['detail'] }}</li>
             @endforeach
         </ul>
     @endforeach

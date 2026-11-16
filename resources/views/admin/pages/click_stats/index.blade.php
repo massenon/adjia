@@ -149,7 +149,7 @@
                 type: 'bar',
                 data: {
                     labels: Object.keys(data).map(function (d) { return d.slice(8) + '/' + d.slice(5, 7); }),
-                    datasets: [{ label: 'Clics', data: Object.values(data), backgroundColor: '#2F3BA2', borderRadius: 4 }]
+                    datasets: [{ label: 'Clics', data: Object.values(data), backgroundColor: '#986848', borderRadius: 4 }]
                 },
                 options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
             });

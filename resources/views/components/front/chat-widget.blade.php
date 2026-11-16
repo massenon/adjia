@@ -5,9 +5,9 @@
 @if ($chat->actif())
 {{-- Assistant de chat : seule la bulle est rendue ici ; chat.css et chat.js sont chargés au premier survol, focus, toucher ou clic (ou après une longue inactivité). Voir docs/CHAT.md. --}}
 <style>
-.ac-launch{position:fixed;left:16px;bottom:20px;z-index:990;display:inline-flex;align-items:center;gap:8px;height:52px;min-width:52px;padding:0 14px;border:0;border-radius:26px;background:#2F3BA2;color:#fff;font:600 15px/1 "DM Sans",system-ui,sans-serif;box-shadow:0 4px 18px rgba(16,16,16,.25);cursor:pointer}
+.ac-launch{position:fixed;left:16px;bottom:20px;z-index:990;display:inline-flex;align-items:center;gap:8px;height:52px;min-width:52px;padding:0 14px;border:0;border-radius:26px;background:#986848;color:#fff;font:600 15px/1 "DM Sans",system-ui,sans-serif;box-shadow:0 4px 18px rgba(16,16,16,.25);cursor:pointer}
 .ac-launch svg{width:24px;height:24px;flex:0 0 24px}
-.ac-launch:hover{background:#242E85}
+.ac-launch:hover{background:#7A5238}
 .ac-launch:focus-visible{outline:3px solid #101010;outline-offset:3px}
 @media(max-width:1199px){.ac-launch{bottom:88px}.ac-launch .ac-launch-txt{display:none}.ac-launch{padding:0;width:52px;justify-content:center}}
 </style>

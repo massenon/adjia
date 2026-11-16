@@ -29,8 +29,8 @@
     .tk { box-shadow: 0 2px 12px rgba(0, 0, 0, .18); padding: 5mm 4mm 8mm; width: calc(72mm + 8mm); }
     .tk--58 { width: calc(48mm + 8mm); }
     .tk-actions { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; font-family: system-ui, sans-serif; }
-    .tk-actions a, .tk-actions button { min-height: 44px; padding: 8px 18px; border: 1px solid #2F3BA2; border-radius: 999px; background: #2F3BA2; color: #fff; font: 600 15px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
-    .tk-actions a { background: #fff; color: #2F3BA2; }
+    .tk-actions a, .tk-actions button { min-height: 44px; padding: 8px 18px; border: 1px solid #986848; border-radius: 999px; background: #986848; color: #fff; font: 600 15px system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .tk-actions a { background: #fff; color: #986848; }
 }
 @media print {
     .tk-actions { display: none !important; }

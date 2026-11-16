@@ -1,6 +1,6 @@
 # E-mails, relance de panier et commande invité
 
-Tous les messages sont en français, vouvoiement, avec le logo et les coordonnées lus dans les réglages du site (`main_logo`, `call_us`, `whatsapp`, `email`, `address`, `state`, `country`). Couleur de marque : `#2F3BA2`.
+Tous les messages sont en français, vouvoiement, avec le logo et les coordonnées lus dans les réglages du site (`main_logo`, `call_us`, `whatsapp`, `email`, `address`, `state`, `country`). Couleur de marque : `#986848`.
 
 ## Messages
 

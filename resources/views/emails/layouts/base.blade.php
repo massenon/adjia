@@ -38,13 +38,13 @@
                                 @if ($brand->logoUrl)
                                     <img src="{{ $brand->logoUrl }}" alt="{{ $brand->name }}" height="44" style="display:block;height:44px;width:auto;border:0;">
                                 @else
-                                    <span style="font:700 22px Arial,Helvetica,sans-serif;color:#2F3BA2;">{{ $brand->name }}</span>
+                                    <span style="font:700 22px Arial,Helvetica,sans-serif;color:#986848;">{{ $brand->name }}</span>
                                 @endif
                             </a>
                         </td>
                     </tr>
                     <tr>
-                        <td class="bg-card" style="background-color:#ffffff;border-radius:12px;border-top:4px solid #2F3BA2;">
+                        <td class="bg-card" style="background-color:#ffffff;border-radius:12px;border-top:4px solid #986848;">
                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                                 <tr>
                                     <td class="px txt" style="padding:32px 36px;font:16px/26px Arial,Helvetica,sans-serif;color:#1d2033;">
@@ -59,15 +59,15 @@
                             <strong class="txt" style="color:#1d2033;">{{ $brand->name }}</strong><br>
                             @if ($brand->address){{ $brand->address }}<br>@endif
                             @if ($brand->phone)Téléphone : {{ $brand->phone }}<br>@endif
-                            @if ($brand->whatsappUrl())WhatsApp : <a class="brand-link" href="{{ $brand->whatsappUrl() }}" style="color:#2F3BA2;">nous écrire</a><br>@endif
-                            @if ($brand->email)<a class="brand-link" href="mailto:{{ $brand->email }}" style="color:#2F3BA2;">{{ $brand->email }}</a>@endif
+                            @if ($brand->whatsappUrl())WhatsApp : <a class="brand-link" href="{{ $brand->whatsappUrl() }}" style="color:#986848;">nous écrire</a><br>@endif
+                            @if ($brand->email)<a class="brand-link" href="mailto:{{ $brand->email }}" style="color:#986848;">{{ $brand->email }}</a>@endif
                         </td>
                     </tr>
                     <tr>
                         <td class="px txt-soft" align="center" style="padding:8px 36px 24px;font:12px/19px Arial,Helvetica,sans-serif;color:#8a8fa8;">
                             @if ($unsubscribeUrl)
                                 Vous recevez ce message car vous avez accepté d’être contacté par {{ $brand->name }}.<br>
-                                <a class="brand-link" href="{{ $unsubscribeUrl }}" style="color:#2F3BA2;">Me désinscrire</a>
+                                <a class="brand-link" href="{{ $unsubscribeUrl }}" style="color:#986848;">Me désinscrire</a>
                             @else
                                 Message de service lié à votre commande ou à votre demande.
                             @endif

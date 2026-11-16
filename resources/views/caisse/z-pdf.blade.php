@@ -6,10 +6,10 @@
     <style>
         @page { margin: 32px 38px; }
         body { font-family: "DejaVu Sans", sans-serif; font-size: 10px; line-height: 1.45; color: #101010; margin: 0; }
-        h1 { margin: 0; font-size: 22px; color: #2F3BA2; text-transform: uppercase; }
-        h2 { margin: 16px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #2F3BA2; }
+        h1 { margin: 0; font-size: 22px; color: #986848; text-transform: uppercase; }
+        h2 { margin: 16px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: #986848; }
         table { border-collapse: collapse; width: 100%; }
-        th { background: #2F3BA2; color: #fff; padding: 5px 6px; font-size: 8.5px; text-align: left; text-transform: uppercase; }
+        th { background: #986848; color: #fff; padding: 5px 6px; font-size: 8.5px; text-align: left; text-transform: uppercase; }
         td { padding: 5px 6px; border-bottom: 1px solid #E9E9E9; vertical-align: top; }
         .num { text-align: right; white-space: nowrap; }
         .muted { color: #5B6066; }

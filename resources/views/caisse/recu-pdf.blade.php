@@ -8,17 +8,17 @@
         body { font-family: "DejaVu Sans", sans-serif; font-size: 10px; line-height: 1.45; color: #101010; margin: 0; }
         h1, p { margin: 0; }
         table { border-collapse: collapse; width: 100%; }
-        .primary { color: #2F3BA2; }
+        .primary { color: #986848; }
         .muted { color: #5B6066; }
         .logo { max-height: 44px; max-width: 160px; }
         .titre { text-align: right; }
-        .titre h1 { font-size: 20px; text-transform: uppercase; letter-spacing: 1px; color: #2F3BA2; }
-        .bandeau { height: 3px; background: #2F3BA2; margin: 10px 0 12px; }
-        .lignes th { background: #2F3BA2; color: #fff; padding: 5px 6px; font-size: 8.5px; text-align: left; text-transform: uppercase; }
+        .titre h1 { font-size: 20px; text-transform: uppercase; letter-spacing: 1px; color: #986848; }
+        .bandeau { height: 3px; background: #986848; margin: 10px 0 12px; }
+        .lignes th { background: #986848; color: #fff; padding: 5px 6px; font-size: 8.5px; text-align: left; text-transform: uppercase; }
         .lignes td { padding: 5px 6px; border-bottom: 1px solid #E9E9E9; vertical-align: top; }
         .num { text-align: right; white-space: nowrap; }
         .totaux td { padding: 3px 6px; }
-        .totaux .ttc td { background: #2F3BA2; color: #fff; font-weight: bold; font-size: 11px; padding: 6px; }
+        .totaux .ttc td { background: #986848; color: #fff; font-weight: bold; font-size: 11px; padding: 6px; }
         .note { margin-top: 12px; padding: 6px 9px; border: 1px solid #E9E9E9; background: #F7F7F7; font-size: 8.5px; }
     </style>
 </head>

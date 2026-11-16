@@ -11,13 +11,13 @@
     <style>
         @page { size: A4 landscape; margin: 34px 30px 56px 30px; }
         body { font-family: 'DejaVu Sans', sans-serif; font-size: 8.5px; color: #101010; }
-        h1 { font-size: 15px; margin: 0 0 3px; color: #2F3BA2; }
+        h1 { font-size: 15px; margin: 0 0 3px; color: #986848; }
         .sous { color: #5B6066; margin: 0 0 6px; font-size: 9.5px; }
         .mention { border: 1px solid #B45309; background: #FEF3C7; color: #7C2D12; padding: 5px 8px; margin: 0 0 8px; font-size: 8.5px; font-weight: bold; }
         .resume { margin: 0 0 8px; border-collapse: collapse; }
         .resume td { padding: 2px 10px 2px 0; }
         table.etat { width: 100%; border-collapse: collapse; }
-        table.etat th { background: #2F3BA2; color: #fff; padding: 4px 5px; text-align: left; font-size: 8.5px; }
+        table.etat th { background: #986848; color: #fff; padding: 4px 5px; text-align: left; font-size: 8.5px; }
         table.etat td { padding: 3px 5px; border-bottom: 1px solid #E9E9E9; vertical-align: top; }
         table.etat thead { display: table-header-group; }
         table.etat tr { page-break-inside: avoid; }

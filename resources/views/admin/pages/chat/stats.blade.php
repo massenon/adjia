@@ -66,7 +66,7 @@
             Chart.defaults.font.family = '"DM Sans", system-ui, sans-serif';
             new Chart(canvas.getContext('2d'), {
                 type: 'bar',
-                data: { labels: data.map(function (d) { return d.jour; }), datasets: [{ label: 'Messages', data: data.map(function (d) { return d.n; }), backgroundColor: '#2F3BA2', borderRadius: 4 }] },
+                data: { labels: data.map(function (d) { return d.jour; }), datasets: [{ label: 'Messages', data: data.map(function (d) { return d.n; }), backgroundColor: '#986848', borderRadius: 4 }] },
                 options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }, plugins: { legend: { display: false } } }
             });
         })();

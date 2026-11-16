@@ -1,6 +1,6 @@
 @extends('emails.layouts.base')
 @section('content')
-    <h1 style="margin:0 0 16px;font:700 28px/34px Arial,Helvetica,sans-serif;color:#2F3BA2;">Votre demande de devis est bien reçue.</h1>
+    <h1 style="margin:0 0 16px;font:700 28px/34px Arial,Helvetica,sans-serif;color:#986848;">Votre demande de devis est bien reçue.</h1>
     <p style="margin:0 0 8px;">Bonjour{{ $firstName !== '' ? ' ' . $firstName : '' }}, merci de votre confiance. Nous étudions votre projet et revenons vers vous avec un devis détaillé et gratuit.</p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-soft" style="margin:16px 0;background-color:#f3f4fa;border-radius:8px;">

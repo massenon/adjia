@@ -16,7 +16,7 @@
                 showCancelButton: true,
                 confirmButtonText: form.dataset.confirmerBouton || 'Confirmer',
                 cancelButtonText: 'Annuler',
-                confirmButtonColor: danger ? '#C62828' : '#2F3BA2',
+                confirmButtonColor: danger ? '#C62828' : '#986848',
                 focusCancel: danger
             }).then(function (r) {
                 if (r.isConfirmed) { form.dataset.confirme = '1'; form.submit(); }

@@ -13,7 +13,7 @@
 .btn-whatsapp:hover { background: #17803f; border-color: #17803f; color: #fff; }
 
 /* Blocs d'appel a l'action */
-.cs-cta { background: var(--bg-4, #2F3BA21A); border-radius: 12px; padding: 28px; }
+.cs-cta { background: var(--bg-4, #9868481A); border-radius: 12px; padding: 28px; }
 .cs-cta .tf-btn { margin: 0 8px 8px 0; }
 .cs-cta-lg { padding: clamp(28px, 5vw, 56px) 24px; }
 .cs-cta-lg .tf-btn { margin: 0 4px 8px; }
@@ -23,7 +23,7 @@
 .cs-menu { border: 1px solid var(--line, #e5e5e5); border-radius: 12px; padding: 20px; position: sticky; top: 100px; }
 .cs-menu ul { list-style: none; margin: 12px 0 20px; padding: 0; }
 .cs-menu li a { display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-radius: 8px; color: inherit; }
-.cs-menu li a:hover, .cs-menu li a.active { background: var(--bg-4, #2F3BA21A); color: var(--primary); }
+.cs-menu li a:hover, .cs-menu li a.active { background: var(--bg-4, #9868481A); color: var(--primary); }
 .cs-menu-help { border-top: 1px solid var(--line, #e5e5e5); padding-top: 16px; }
 @media (max-width: 991px) { .cs-menu { position: static; } }
 

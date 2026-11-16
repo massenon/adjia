@@ -1,5 +1,5 @@
-/* Page client d'un devis / d'une facture (lien signé). Design Amerce : DM Sans, #2F3BA2, boutons en pilule. */
-:root { --fc-primary: #2F3BA2; --fc-primary-dark: #232C80; --fc-text: #101010; --fc-text-2: #5B6066; --fc-line: #E9E9E9; --fc-bg: #F7F7F7; --fc-success: #2B7A1A; --fc-success-soft: #EAF6E7; --fc-critical: #C62828; --fc-critical-soft: #FDECEC; }
+/* Page client d'un devis / d'une facture (lien signé). Design Amerce : DM Sans, #986848, boutons en pilule. */
+:root { --fc-primary: #986848; --fc-primary-dark: #6B4630; --fc-text: #101010; --fc-text-2: #5B6066; --fc-line: #E9E9E9; --fc-bg: #F7F7F7; --fc-success: #2B7A1A; --fc-success-soft: #EAF6E7; --fc-critical: #C62828; --fc-critical-soft: #FDECEC; }
 *, *::before, *::after { box-sizing: border-box; }
 body.fc { margin: 0; font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.55; color: var(--fc-text); background: var(--fc-bg); }
 .fc a { color: var(--fc-primary); }
@@ -14,7 +14,7 @@ body.fc { margin: 0; font-family: "DM Sans", system-ui, -apple-system, "Segoe UI
 .fc-titre { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: flex-start; margin: 0 0 16px; }
 .fc h1 { margin: 0; font-size: 28px; line-height: 1.2; }
 .fc h2 { margin: 0 0 8px; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--fc-text-2); }
-.fc-badge { display: inline-block; padding: 3px 12px; border-radius: 60px; font-size: 14px; font-weight: 700; background: #2F3BA21A; color: var(--fc-primary-dark); }
+.fc-badge { display: inline-block; padding: 3px 12px; border-radius: 60px; font-size: 14px; font-weight: 700; background: #9868481A; color: var(--fc-primary-dark); }
 .fc-badge.ok { background: var(--fc-success-soft); color: var(--fc-success); }
 .fc-badge.ko { background: var(--fc-critical-soft); color: var(--fc-critical); }
 .fc-cols { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; margin-bottom: 20px; }
@@ -31,7 +31,7 @@ body.fc { margin: 0; font-family: "DM Sans", system-ui, -apple-system, "Segoe UI
 .fc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 28px; border: 1px solid var(--fc-primary); border-radius: 60px; background: var(--fc-primary); color: #fff !important; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .fc-btn:hover { background: var(--fc-primary-dark); border-color: var(--fc-primary-dark); }
 .fc-btn.sec { background: #fff; color: var(--fc-primary) !important; }
-.fc-btn.sec:hover { background: #2F3BA21A; }
+.fc-btn.sec:hover { background: #9868481A; }
 .fc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .fc-champ { display: grid; gap: 6px; margin-bottom: 14px; }
 .fc-champ label { font-weight: 700; }

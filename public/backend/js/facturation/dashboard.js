@@ -7,7 +7,7 @@
     var data;
     try { data = JSON.parse(node.textContent); } catch (e) { return; }
 
-    var PALETTE = ['#2F3BA2', '#7E5331', '#2B7A1A', '#C62828', '#F0A750', '#1B5E8C', '#5B6066'];
+    var PALETTE = ['#986848', '#7E5331', '#2B7A1A', '#C62828', '#F0A750', '#1B5E8C', '#5B6066'];
     var nf = new Intl.NumberFormat('fr-FR');
     Chart.defaults.font.family = '"DM Sans", system-ui, sans-serif';
     Chart.defaults.color = '#5B6066';
@@ -21,7 +21,7 @@
             data: {
                 labels: data.mois.map(function (m) { return m.label; }),
                 datasets: [
-                    { label: 'Facturé (FCFA)', data: data.mois.map(function (m) { return m.facture; }), backgroundColor: '#2F3BA2', borderRadius: 4 },
+                    { label: 'Facturé (FCFA)', data: data.mois.map(function (m) { return m.facture; }), backgroundColor: '#986848', borderRadius: 4 },
                     { label: 'Encaissé (FCFA)', data: data.mois.map(function (m) { return m.encaisse; }), backgroundColor: '#2B7A1A', borderRadius: 4 }
                 ]
             },

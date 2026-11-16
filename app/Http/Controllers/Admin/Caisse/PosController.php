@@ -90,7 +90,7 @@ class PosController extends Controller
             'display' => 'fullscreen',
             'display_override' => ['fullscreen', 'standalone'],
             'background_color' => '#F7F7F7',
-            'theme_color' => '#2F3BA2',
+            'theme_color' => '#986848',
             'icons' => $favicon !== '' ? [['src' => '/' . IMG_FAVICON_PATH . $favicon, 'sizes' => 'any', 'purpose' => 'any']] : [],
         ], 200, ['Content-Type' => 'application/manifest+json']);
     }

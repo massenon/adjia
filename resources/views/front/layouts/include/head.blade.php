@@ -21,7 +21,7 @@
     <meta name="author" content="{{ $allsettings['meta_author'] ?? $seoSite }}">
     <meta name="robots" content="@yield('robots', 'index,follow')">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#2F3BA2">
+    <meta name="theme-color" content="#986848">
     <link rel="canonical" href="{{ $seoCanonical }}">
     <link rel="alternate" href="{{ $seoCanonical }}" hreflang="fr-FR">
     <link rel="alternate" href="{{ $seoCanonical }}" hreflang="x-default">

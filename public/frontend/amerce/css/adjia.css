@@ -1,8 +1,8 @@
 /* Adjia — surcharges de marque sur le design system Amerce */
 :root {
-  --primary: #2F3BA2;
+  --primary: #986848;
   --secondary: #7E5331;
-  --bg-4: #2F3BA21A;
+  --bg-4: #9868481A;
 }
 .skip-link { position: absolute; left: -999px; top: 8px; z-index: 9999; background: var(--primary); color: #fff; padding: 8px 14px; border-radius: 4px; }
 .skip-link:focus { left: 8px; }
@@ -156,9 +156,9 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 
 /* Diaporama « slideshow-3 » : panneau de texte aux couleurs ADJIA */
 .adjia-slideshow { margin-top: 1rem; }
-.adjia-slideshow .slider-wrap_4 .sld-content { background: #1e2663; }
+.adjia-slideshow .slider-wrap_4 .sld-content { background: #2B1B0F; }
 .adjia-slideshow .swiper { border-radius: 14px; overflow: hidden; }
-@media (max-width: 767px) { .adjia-slideshow .slider-wrap_4 .sld-content .sld-image-abs { background-color: #1e2663; } }
+@media (max-width: 767px) { .adjia-slideshow .slider-wrap_4 .sld-content .sld-image-abs { background-color: #2B1B0F; } }
 
 /* Diaporama d'accueil : image et panneau moins hauts */
 .adjia-slideshow .slider-wrap_4 > * { min-height: 300px; }
@@ -169,3 +169,6 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 .adjia-slideshow .title_sld.text-display { font-size: clamp(1.6rem, 3.2vw, 2.75rem); line-height: 1.15; }
 .adjia-slideshow .decs_sld { font-size: .95rem; margin-bottom: 1rem; }
 .adjia-slideshow .content-sld_wrap .h6 { margin-bottom: .75rem !important; }
+
+/* Espace sous le diaporama d'accueil, avant la rangée de catégories */
+.adjia-slideshow { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }

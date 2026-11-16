@@ -1,6 +1,6 @@
 # Panneau d'administration ADJIA
 
-Interface 100 % française, montants en FCFA, design system Amerce (couleur primaire `#2F3BA2`, police DM Sans).
+Interface 100 % française, montants en FCFA, design system Amerce (couleur primaire `#986848`, police DM Sans).
 
 ## Architecture
 
@@ -27,7 +27,7 @@ Accessibilité : groupes repliables (`button` avec `aria-expanded`), page couran
 
 ## Design tokens
 
-Définis dans `:root` de `adjia-admin.css` (préfixe `--adm-`) : `--adm-primary #2F3BA2`, `--adm-primary-dark`, `--adm-primary-soft`, `--adm-text #101010`, `--adm-text-2 #5B6066`, `--adm-bg #F7F7F7`, `--adm-line #E9E9E9`, `--adm-critical`, `--adm-success`, `--adm-warning`, `--adm-info`, rayons (`--adm-radius`, `--adm-radius-pill`), ombres, `--adm-font` (DM Sans, auto-hébergée dans `public/frontend/amerce/fonts`). Les couleurs de texte des états respectent un contraste d'au moins 4,5:1.
+Définis dans `:root` de `adjia-admin.css` (préfixe `--adm-`) : `--adm-primary #986848`, `--adm-primary-dark`, `--adm-primary-soft`, `--adm-text #101010`, `--adm-text-2 #5B6066`, `--adm-bg #F7F7F7`, `--adm-line #E9E9E9`, `--adm-critical`, `--adm-success`, `--adm-warning`, `--adm-info`, rayons (`--adm-radius`, `--adm-radius-pill`), ombres, `--adm-font` (DM Sans, auto-hébergée dans `public/frontend/amerce/fonts`). Les couleurs de texte des états respectent un contraste d'au moins 4,5:1.
 
 ## Notifications
 

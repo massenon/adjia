@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#2F3BA2">
+    <meta name="theme-color" content="#986848">
     <title>Caisse | {{ $societe ?: config('app.name') }}</title>
     <link rel="manifest" href="{{ route('admin.caisse.manifest', [], false) }}">
     <link rel="stylesheet" href="{{ asset('frontend/amerce/fonts/fonts.css') }}">

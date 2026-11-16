@@ -10,7 +10,7 @@ use App\Support\Crm\PhoneNumber;
  */
 class EmailBrand
 {
-    public const COLOR = '#2F3BA2';
+    public const COLOR = '#986848';
 
     public function __construct(
         public string $name,

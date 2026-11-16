@@ -1,6 +1,6 @@
 @extends('emails.layouts.base')
 @section('content')
-    <h1 style="margin:0 0 16px;font:700 28px/34px Arial,Helvetica,sans-serif;color:#2F3BA2;">Merci{{ $firstName !== '' ? ', ' . $firstName : '' }}, votre commande est enregistrée.</h1>
+    <h1 style="margin:0 0 16px;font:700 28px/34px Arial,Helvetica,sans-serif;color:#986848;">Merci{{ $firstName !== '' ? ', ' . $firstName : '' }}, votre commande est enregistrée.</h1>
     <p style="margin:0 0 16px;">Votre commande <strong>n° {{ $order->Order_Number }}</strong> est entre les mains de notre atelier d’Abomey-Calavi. Voici le récapitulatif.</p>
 
     @include('emails.partials.items', ['items' => $items, 'totals' => $totals])

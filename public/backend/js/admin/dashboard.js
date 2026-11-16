@@ -7,8 +7,8 @@
     var data;
     try { data = JSON.parse(node.textContent); } catch (e) { return; }
 
-    var PRIMARY = '#2F3BA2';
-    var PALETTE = ['#2F3BA2', '#7E5331', '#2B7A1A', '#C62828', '#F0A750', '#1B5E8C', '#EC749D', '#5B6066'];
+    var PRIMARY = '#986848';
+    var PALETTE = ['#986848', '#7E5331', '#2B7A1A', '#C62828', '#F0A750', '#1B5E8C', '#EC749D', '#5B6066'];
     var nf = new Intl.NumberFormat('fr-FR');
     Chart.defaults.font.family = '"DM Sans", system-ui, sans-serif';
     Chart.defaults.color = '#5B6066';

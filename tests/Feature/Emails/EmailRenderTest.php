@@ -16,7 +16,7 @@ class EmailRenderTest extends ShopTestCase
         $text = $mail->renderText();
 
         $this->assertStringContainsString('lang="fr"', $html);
-        $this->assertStringContainsString('#2F3BA2', $html);
+        $this->assertStringContainsString('#986848', $html);
         $this->assertStringContainsString('Abomey-Calavi', $html);
         $this->assertStringContainsString('https://wa.me/22963778779', $html);
         $this->assertStringContainsString('prefers-color-scheme: dark', $html);

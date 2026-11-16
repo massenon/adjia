@@ -1,6 +1,6 @@
-/* Écran de caisse plein écran (design Amerce : primaire #2F3BA2, DM Sans). Cibles tactiles >= 44 px, contrastes AA, responsive tablette. */
+/* Écran de caisse plein écran (design Amerce : primaire #986848, DM Sans). Cibles tactiles >= 44 px, contrastes AA, responsive tablette. */
 :root {
-    --pos-primary: #2F3BA2; --pos-primary-dark: #232C80; --pos-primary-soft: #E8EAF8;
+    --pos-primary: #986848; --pos-primary-dark: #6B4630; --pos-primary-soft: #F4EBE4;
     --pos-text: #101010; --pos-text-2: #4A4F55; --pos-bg: #F4F5F7; --pos-surface: #fff; --pos-line: #D9DBDF;
     --pos-ok: #1F6B10; --pos-warn: #8A4B00; --pos-err: #B3261E; --pos-radius: 12px;
     --pos-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
