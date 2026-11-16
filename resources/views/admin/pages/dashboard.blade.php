@@ -22,6 +22,12 @@
         </form>
     </div>
 
+    @if ($stockAlertes && $stockAlertes['total'] > 0)
+        <div class="adm-alert mb-30" role="status"><i class="fas fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Stock : <strong>{{ $stockAlertes['articles'] }}</strong> article(s) à réapprovisionner dont {{ $stockAlertes['ruptures'] }} en rupture, <strong>{{ $stockAlertes['bons'] }}</strong> bon(s) de commande en retard, {{ $stockAlertes['prix'] }} prix fournisseur à renégocier.
+                <a href="{{ route('admin.stock.dashboard') }}">Ouvrir le tableau de bord Stock</a></span></div>
+    @endif
+
     <section aria-labelledby="kpis-titre">
         <h2 id="kpis-titre" class="adm-sr-only">Indicateurs clés sur {{ $days }} jours</h2>
         <div class="adm-kpis">

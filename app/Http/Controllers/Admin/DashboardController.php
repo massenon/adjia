@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\Stock\StockAlertService;
 use App\Support\Admin\DashboardStats;
 use App\Support\Admin\SeoAudit;
 use Illuminate\Http\Request;
@@ -24,6 +25,7 @@ class DashboardController extends Controller
                 'statuts' => $stats->commandesParStatut(),
                 'clics' => $stats->clics(),
             ],
+            'stockAlertes' => $request->user()?->can('stock-dashboard') ? app(StockAlertService::class)->compteurs() : null,
             'dernieresCommandes' => $stats->dernieresCommandes(),
             'statutLabels' => DashboardStats::STATUT_LABELS,
             'seoCouverture' => $seo->couverture(),

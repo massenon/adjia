@@ -20,6 +20,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('adjia:demandes-avis')->hourly()->withoutOverlapping();
         // Devis envoyés dont la validité est dépassée : passage en « expiré ».
         $schedule->command('facturation:expirer-devis')->dailyAt('01:00')->withoutOverlapping();
+        // Alertes de stock bas, prix fournisseur expirés et bons de commande en retard (une fois par jour et par alerte).
+        $schedule->command('stock:alertes')->dailyAt('07:30')->withoutOverlapping();
     }
 
     /**

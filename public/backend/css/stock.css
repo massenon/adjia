@@ -1,0 +1,41 @@
+/* Modules Stock et Achats : s'appuie sur adjia-admin.css (.adm-card, .adm-kpi, .adm-badge, .tf-btn, .tf-field)
+   et réutilise les composants génériques de facturation.css (.fact-nav, .fact-tabs, .fact-filtres, .fact-table, .fact-num,
+   .fact-kv, .fact-modal-cols, .fact-chart, .fact-vide, .fact-bar) chargés par _nav.blade.php. */
+
+.stk-qty { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stk-neg { color: var(--adm-critical); font-weight: 600; }
+.stk-pos { color: var(--adm-success); font-weight: 600; }
+.stk-thumb { width: 44px; height: 44px; object-fit: cover; border-radius: var(--adm-radius-sm, 6px); border: 1px solid var(--adm-line); }
+.stk-groupe { margin-bottom: 24px; }
+.stk-groupe h3 { font-size: 16px; margin: 0 0 8px; }
+.stk-sous-titre { margin: 0 0 12px; color: var(--adm-text-2); font-size: 14px; }
+.stk-inline-form { display: inline-flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin: 0; }
+.stk-inline-form .tf-field { margin: 0; }
+.stk-grille-2 { display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stk-grille-2 > * { min-width: 0; }
+.stk-cases { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.stk-cases label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+.stk-cases input[type="checkbox"], .stk-table input[type="checkbox"] { width: 20px; height: 20px; }
+.stk-historique { margin: 4px 0 0; padding-left: 18px; color: var(--adm-text-2); font-size: 13px; }
+.stk-ecart { font-weight: 700; }
+.stk-compte { max-width: 130px; }
+
+/* Lignes dynamiques (bon de commande, nomenclature) : colonnes définies par --stk-cols. */
+.stk-lignes-tete, .stk-ligne { display: grid; gap: 10px; grid-template-columns: var(--stk-cols, 1fr 44px); align-items: start; }
+.stk-lignes-tete { padding: 0 0 8px; border-bottom: 1px solid var(--adm-line); color: var(--adm-text-2); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.stk-ligne { padding: 12px 0; border-bottom: 1px solid var(--adm-line); }
+.stk-ligne .tf-field { margin: 0; }
+.stk-ligne .stk-total { padding-top: 10px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stk-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.stk-totaux { margin-left: auto; width: min(100%, 360px); }
+.stk-totaux .stk-total-bon { display: flex; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: var(--adm-radius); background: var(--adm-primary); color: #fff; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stk-apercu { width: 100%; height: 640px; border: 1px solid var(--adm-line); border-radius: var(--adm-radius); }
+
+@media (max-width: 991.98px) {
+  .stk-grille-2 { grid-template-columns: 1fr; }
+  .stk-lignes-tete { display: none; }
+  .stk-ligne { grid-template-columns: 1fr 1fr; padding: 16px 0; }
+  .stk-ligne .stk-col-large { grid-column: span 2; }
+  .stk-ligne .stk-lbl { position: static; width: auto; height: auto; overflow: visible; clip: auto; display: block; margin-bottom: 4px; font-weight: 600; font-size: 14px; }
+  .stk-ligne .stk-total { text-align: left; padding-top: 0; }
+}

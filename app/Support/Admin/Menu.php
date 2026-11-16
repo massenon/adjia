@@ -2,6 +2,7 @@
 
 namespace App\Support\Admin;
 
+use App\Services\Stock\StockAlertService;
 use Illuminate\Contracts\Auth\Access\Authorizable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -59,6 +60,19 @@ class Menu
                 ['label' => 'Taxes', 'route' => 'admin.country_taxation_list', 'can' => ['tax-list'], 'match' => ['admin.country_tax*']],
                 ['label' => 'Devises', 'route' => 'admin.currency_list', 'can' => ['currency-list'], 'match' => ['admin.currency_*', 'admin.*_currency']],
                 ['label' => 'Avis clients', 'route' => 'admin.reviews.index', 'can' => ['crm-list'], 'match' => ['admin.reviews.*']],
+            ]],
+
+            ['id' => 'achats-stock', 'label' => 'Achats & stock', 'icon' => 'fa-boxes-stacked', 'items' => [
+                ['label' => 'Tableau de bord stock', 'route' => 'admin.stock.dashboard', 'can' => ['stock-dashboard'], 'match' => ['admin.stock.dashboard']],
+                ['label' => 'Articles', 'route' => 'admin.stock.articles.index', 'can' => ['stock-list'], 'match' => ['admin.stock.articles.*']],
+                ['label' => 'Mouvements', 'route' => 'admin.stock.mouvements.index', 'can' => ['stock-list'], 'match' => ['admin.stock.mouvements.*']],
+                ['label' => 'Inventaires', 'route' => 'admin.stock.inventaires.index', 'can' => ['stock-inventory'], 'match' => ['admin.stock.inventaires.*']],
+                ['label' => 'Nomenclatures', 'route' => 'admin.stock.nomenclatures.index', 'can' => ['stock-bom'], 'match' => ['admin.stock.nomenclatures.*']],
+                ['label' => 'Ordres de fabrication', 'route' => 'admin.stock.ordres.index', 'can' => ['stock-manufacturing'], 'match' => ['admin.stock.ordres.*']],
+                ['label' => 'Fournisseurs', 'route' => 'admin.stock.fournisseurs.index', 'can' => ['achats-list'], 'match' => ['admin.stock.fournisseurs.*', 'admin.stock.prix.*']],
+                ['label' => 'Bons de commande', 'route' => 'admin.stock.bons.index', 'can' => ['achats-list'], 'match' => ['admin.stock.bons.*'], 'badge' => 'bons'],
+                ['label' => 'À réapprovisionner', 'route' => 'admin.stock.reappro.index', 'can' => ['achats-reorder'], 'match' => ['admin.stock.reappro.*'], 'badge' => 'articles'],
+                ['label' => 'Réglages du stock', 'route' => 'admin.stock.reglages.edit', 'can' => ['stock-settings'], 'match' => ['admin.stock.reglages.*']],
             ]],
 
             ['id' => 'crm', 'label' => 'CRM', 'icon' => 'fa-handshake', 'items' => [
@@ -133,6 +147,7 @@ class Menu
             }
             $group['items'] = $items;
             $group['active'] = (bool) array_filter($items, fn ($i) => $i['active']);
+            $group['badge_count'] = array_sum(array_column($items, 'badge_count'));
             $groups[] = $group;
         }
 
@@ -153,9 +168,20 @@ class Menu
         return $can === [] || (bool) array_filter($can, fn ($permission) => $user->can($permission));
     }
 
+    /** Pastille d'alerte du menu. Une erreur (module pas encore migré) ne doit jamais empêcher l'affichage de l'administration. */
+    private static function compteur(string $cle): int
+    {
+        try {
+            return (int) (app(StockAlertService::class)->compteurs()[$cle] ?? 0);
+        } catch (\Throwable) {
+            return 0;
+        }
+    }
+
     private function decorate(array $item, Request $request): array
     {
         $item['url'] = route($item['route'], $item['params'] ?? []);
+        $item['badge_count'] = isset($item['badge']) ? self::compteur($item['badge']) : 0;
         $item['active'] = $request->routeIs(...($item['match'] ?? [$item['route']]));
         foreach ($item['children'] ?? [] as $i => $child) {
             $child['url'] = route($child['route'], $child['params']);

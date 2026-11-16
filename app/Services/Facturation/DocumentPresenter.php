@@ -62,14 +62,14 @@ class DocumentPresenter
                 'paye' => Money::fcfa($d->montant_paye),
                 'solde' => Money::fcfa($d->solde()),
             ],
-            'logo' => $this->logoDataUri($d),
+            'logo' => $this->logoDataUri($d->societe['logo'] ?? null),
         ];
     }
 
     /** Logo en data URI (PDF autonome, aucune ressource distante) ; null si absent ou format non géré. */
-    public function logoDataUri(Document $d): ?string
+    public function logoDataUri(?string $logoDocument = null): ?string
     {
-        $chemin = $this->parametres->cheminLogo($d->societe['logo'] ?? null);
+        $chemin = $this->parametres->cheminLogo($logoDocument);
         if ($chemin === null || ! in_array(strtolower(pathinfo($chemin, PATHINFO_EXTENSION)), ['png', 'jpg', 'jpeg'], true)) {
             return null;
         }

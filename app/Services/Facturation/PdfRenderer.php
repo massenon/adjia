@@ -19,8 +19,16 @@ class PdfRenderer
 
     public function rendre(Document $document): string
     {
-        $html = view('facturation.pdf', $this->presentateur->donnees($document))->render();
+        return $this->depuisHtml(
+            view('facturation.pdf', $this->presentateur->donnees($document))->render(),
+            $document->libelleType() . ' ' . $document->reference(),
+            (string) ($document->societe['raison_sociale'] ?? config('app.name'))
+        );
+    }
 
+    /** Moteur dompdf commun (aussi utilisé par les bons de commande fournisseur) : A4, DejaVu Sans, aucune ressource distante. */
+    public function depuisHtml(string $html, string $titre, string $auteur): string
+    {
         $dossier = storage_path('app/dompdf');
         File::ensureDirectoryExists($dossier);
         $options = new Options();
@@ -38,8 +46,8 @@ class PdfRenderer
         $dompdf->setPaper('A4');
         $dompdf->loadHtml($html, 'UTF-8');
         $dompdf->render();
-        $dompdf->addInfo('Title', $document->libelleType() . ' ' . $document->reference());
-        $dompdf->addInfo('Author', (string) ($document->societe['raison_sociale'] ?? config('app.name')));
+        $dompdf->addInfo('Title', $titre);
+        $dompdf->addInfo('Author', $auteur);
 
         return $dompdf->output();
     }

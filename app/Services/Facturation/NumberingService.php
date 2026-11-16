@@ -19,8 +19,12 @@ class NumberingService
     {
     }
 
-    /** @return array{numero: string, annee: int, sequence: int} */
-    public function prochain(string $type, ?int $annee = null): array
+    /**
+     * Le préfixe vient des paramètres de facturation, sauf si l'appelant en fournit un (autres modules : bons de commande, ordres de fabrication).
+     *
+     * @return array{numero: string, annee: int, sequence: int}
+     */
+    public function prochain(string $type, ?int $annee = null, ?string $prefixe = null): array
     {
         if (DB::transactionLevel() < 1) {
             throw new LogicException('La numérotation doit être appelée dans la transaction d’émission du document.');
@@ -38,7 +42,7 @@ class NumberingService
         DB::table('fact_compteurs')->where('id', $ligne->id)->update(['derniere_valeur' => $sequence, 'updated_at' => now()]);
 
         return [
-            'numero' => $this->parametres->prefixe($type) . '-' . $annee . '-' . str_pad((string) $sequence, 4, '0', STR_PAD_LEFT),
+            'numero' => ($prefixe ?? $this->parametres->prefixe($type)) . '-' . $annee . '-' . str_pad((string) $sequence, 4, '0', STR_PAD_LEFT),
             'annee' => $annee,
             'sequence' => $sequence,
         ];

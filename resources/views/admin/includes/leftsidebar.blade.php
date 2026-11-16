@@ -22,12 +22,13 @@
                         <button type="button" class="adm-menu__toggle {{ $group['active'] ? 'is-active' : '' }}" aria-expanded="{{ $group['active'] ? 'true' : 'false' }}" aria-controls="{{ $gid }}">
                             <i class="fas {{ $group['icon'] }} adm-menu__icon" aria-hidden="true"></i>
                             <span class="adm-menu__label">{{ $group['label'] }}</span>
+                            @if (! empty($group['badge_count']))<span class="adm-menu__badge">{{ $group['badge_count'] }}<span class="adm-sr-only"> alerte(s)</span></span>@endif
                             <i class="fas fa-chevron-down adm-menu__caret" aria-hidden="true"></i>
                         </button>
                         <ul id="{{ $gid }}" class="adm-menu__sub" @unless ($group['active']) hidden @endunless>
                             @foreach ($group['items'] as $item)
                                 <li>
-                                    <a class="adm-menu__link" href="{{ $item['url'] }}" @if ($item['active']) aria-current="page" @endif>{{ $item['label'] }}</a>
+                                    <a class="adm-menu__link" href="{{ $item['url'] }}" @if ($item['active']) aria-current="page" @endif>{{ $item['label'] }}@if (! empty($item['badge_count']))<span class="adm-menu__badge">{{ $item['badge_count'] }}<span class="adm-sr-only"> alerte(s)</span></span>@endif</a>
                                     @if (! empty($item['children']) && $item['active'])
                                         <ul class="adm-menu__sub">
                                             @foreach ($item['children'] as $child)
