@@ -1,5 +1,6 @@
 @php
     $social = getSocialLink();
+    $ext = fn ($u) => preg_match('#^https?://#i', $u) ? $u : 'https://' . ltrim($u, '/');
     $tel = preg_replace('/\s+/', '', $allsettings['call_us']);
 @endphp
 <footer class="tf-footer footer-s5 type-2 bg-dark">
@@ -18,8 +19,8 @@
                             <a href="mailto:{{ $allsettings['email'] }}" class="cl-text-3 link">{{ $allsettings['email'] }}</a>
                             @if ($social)
                                 <ul class="tf-list mt-16">
-                                    @if ($social->Facebook)<li><a target="_blank" rel="noopener" href="{{ $social->Facebook }}" class="text-white link">Facebook</a></li>@endif
-                                    @if ($social->Instagram)<li><a target="_blank" rel="noopener" href="{{ $social->Instagram }}" class="text-white link">Instagram</a></li>@endif
+                                    @if ($social->Facebook)<li><a target="_blank" rel="noopener" href="{{ $ext($social->Facebook) }}" class="text-white link">Facebook</a></li>@endif
+                                    @if ($social->Instagram)<li><a target="_blank" rel="noopener" href="{{ $ext($social->Instagram) }}" class="text-white link">Instagram</a></li>@endif
                                 </ul>
                             @endif
                         </div>
