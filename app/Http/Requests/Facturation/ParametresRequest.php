@@ -26,6 +26,7 @@ class ParametresRequest extends FormRequest
             'tva_taux' => ['required', 'regex:/^\d{1,2}([.,]\d{1,2})?$/'],
             'mention_sans_tva' => ['nullable', 'string', 'max:255'],
             'mentions_legales' => ['nullable', 'string', 'max:2000'],
+            'mention_pro_forma' => ['required', 'string', 'max:500'],
             'conditions_paiement' => ['nullable', 'string', 'max:2000'],
             'conditions_devis' => ['nullable', 'string', 'max:2000'],
             'delai_echeance_jours' => ['required', 'integer', 'between:0,365'],
@@ -43,6 +44,7 @@ class ParametresRequest extends FormRequest
     {
         return [
             'raison_sociale.required' => 'La raison sociale est obligatoire.',
+            'mention_pro_forma.required' => 'La mention des factures pro forma est obligatoire.',
             'tva_taux.regex' => 'Taux de TVA invalide (ex. 18 ou 5,5).',
             'prefixe_devis.regex' => 'Préfixe invalide : 1 à 8 lettres majuscules ou chiffres.',
             'prefixe_facture.regex' => 'Préfixe invalide : 1 à 8 lettres majuscules ou chiffres.',

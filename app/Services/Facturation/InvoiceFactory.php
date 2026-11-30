@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Construit des brouillons pré-remplis : devis depuis une demande du site, une opportunité CRM ou un produit,
- * facture depuis un devis accepté ou une commande de la boutique, avoir (total ou partiel) depuis une facture.
+ * facture depuis un devis accepté ou une commande de la boutique, avoir (total ou partiel) depuis une facture pro forma.
  * Les documents créés sont des COPIES figées : modifier la source ensuite ne les change pas.
  */
 class InvoiceFactory
@@ -81,13 +81,13 @@ class InvoiceFactory
     public function factureDepuisDevis(Document $devis, ?int $userId): Document
     {
         if (! $devis->estDevis() || $devis->statut !== 'accepte') {
-            throw new FacturationException('Seul un devis accepté peut être converti en facture.');
+            throw new FacturationException('Seul un devis accepté peut être converti en facture pro forma.');
         }
 
         return DB::transaction(function () use ($devis, $userId) {
             $devis = Document::whereKey($devis->id)->lockForUpdate()->firstOrFail();
             if (Document::where('parent_id', $devis->id)->where('type', Document::FACTURE)->exists()) {
-                throw new FacturationException('Ce devis a déjà été converti en facture.');
+                throw new FacturationException('Ce devis a déjà été converti en facture pro forma.');
             }
             $lignes = $devis->lignes->map(fn (Ligne $l) => [
                 'designation' => $l->designation, 'description' => $l->description, 'quantite' => $l->quantite, 'unite' => $l->unite,
@@ -98,7 +98,7 @@ class InvoiceFactory
                 'client_id', 'client_nom', 'client_entreprise', 'client_adresse', 'client_email', 'client_telephone', 'client_ifu',
                 'objet', 'notes', 'opportunite_id', 'order_id',
             ]) + ['parent_id' => $devis->id], $lignes, $userId);
-            $this->journal->noter($devis, 'conversion', 'Converti en facture (brouillon n° ' . $facture->id . ')', $userId);
+            $this->journal->noter($devis, 'conversion', 'Converti en facture pro forma (brouillon n° ' . $facture->id . ')', $userId);
 
             return $facture;
         });
@@ -107,7 +107,7 @@ class InvoiceFactory
     public function factureDepuisCommande(Order $commande, ?int $userId): Document
     {
         if (Document::where('order_id', $commande->id)->where('type', Document::FACTURE)->exists()) {
-            throw new FacturationException('Une facture existe déjà pour cette commande.');
+            throw new FacturationException('Une facture pro forma existe déjà pour cette commande.');
         }
         $commande->loadMissing('order_details', 'user');
         if ($commande->order_details->isEmpty()) {
@@ -147,7 +147,7 @@ class InvoiceFactory
         $calcule = $this->totaux->calculer($lignes, $this->parametres->tvaActive())['total_ttc'];
         $notes = 'Commande boutique n° ' . ($commande->Order_Number ?: $commande->id) . '.';
         if ($calcule !== $attendu) {
-            $notes .= ' Attention : le total de la commande (' . Money::fcfa($attendu) . ') diffère du total calculé de cette facture ; vérifiez la TVA avant d’émettre.';
+            $notes .= ' Attention : le total de la commande (' . Money::fcfa($attendu) . ') diffère du total calculé de cette facture pro forma ; vérifiez la TVA avant d’émettre.';
         }
 
         // Les coordonnées saisies à la commande priment ; la fiche CRM complète les champs manquants.
@@ -166,14 +166,14 @@ class InvoiceFactory
     }
 
     /**
-     * Brouillon d'avoir sur une facture émise.
+     * Brouillon d'avoir sur une facture pro forma émise.
      *
-     * @param array<int|string, mixed>|null $quantites [id de ligne de facture => quantité à créditer] ; null = tout le restant
+     * @param array<int|string, mixed>|null $quantites [id de ligne de facture pro forma => quantité à créditer] ; null = tout le restant
      */
     public function avoirDepuisFacture(Document $facture, ?array $quantites, string $motif, ?int $userId): Document
     {
         if (! $facture->estFacture() || $facture->estBrouillon() || $facture->statut === 'annulee') {
-            throw new FacturationException('Un avoir se crée sur une facture émise non annulée.');
+            throw new FacturationException('Un avoir se crée sur une facture pro forma émise non annulée.');
         }
         if (trim($motif) === '') {
             throw new FacturationException('Indiquez le motif de l’avoir.');
@@ -196,12 +196,12 @@ class InvoiceFactory
             }
         }
         if ($lignes === []) {
-            throw new FacturationException('Aucune quantité à créditer : la facture est déjà entièrement couverte par des avoirs.');
+            throw new FacturationException('Aucune quantité à créditer : la facture pro forma est déjà entièrement couverte par des avoirs.');
         }
 
         $avoir = $this->documents->enregistrer(null, Document::AVOIR, $facture->only([
             'client_id', 'client_nom', 'client_entreprise', 'client_adresse', 'client_email', 'client_telephone', 'client_ifu',
-        ]) + ['parent_id' => $facture->id, 'motif' => mb_substr(trim($motif), 0, 255), 'objet' => 'Avoir sur la facture ' . $facture->numero], $lignes, $userId);
+        ]) + ['parent_id' => $facture->id, 'motif' => mb_substr(trim($motif), 0, 255), 'objet' => 'Avoir sur la facture pro forma ' . $facture->numero], $lignes, $userId);
         $this->journal->noter($facture, 'avoir', 'Brouillon d’avoir créé', $userId);
 
         return $avoir;

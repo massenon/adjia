@@ -5,7 +5,7 @@
     $urlStatut = fn (?string $statut) => route('admin.facturation.documents.index', array_filter(['segment' => $segment] + request()->except('statut', 'page') + ['statut' => $statut]));
     $tri = fn (string $colonne) => route('admin.facturation.documents.index', ['segment' => $segment] + request()->except('page') + ['tri' => $colonne, 'sens' => (request('tri') === $colonne && request('sens') === 'asc') ? 'desc' : 'asc']);
     $sensAria = fn (string $colonne) => request('tri') === $colonne ? (request('sens') === 'asc' ? 'ascending' : 'descending') : 'none';
-    $singulier = ['devis' => 'devis', 'factures' => 'facture', 'avoirs' => 'avoir'][$segment];
+    $nouveau = ['devis' => 'Nouveau devis', 'factures' => 'Nouvelle facture pro forma', 'avoirs' => 'Nouvel avoir'][$segment];
 @endphp
 @section('content')
     @include('admin.pages.facturation._nav', ['titre' => $title, 'actif' => $segment])
@@ -27,7 +27,7 @@
                 @endcan
                 @if ($type !== 'avoir')
                     @can('facturation-create')
-                        <a class="tf-btn btn-primary btn-sm" href="{{ route('admin.facturation.documents.create', $segment) }}"><i class="fas fa-plus" aria-hidden="true"></i> Nouveau {{ $singulier }}</a>
+                        <a class="tf-btn btn-primary btn-sm" href="{{ route('admin.facturation.documents.create', $segment) }}"><i class="fas fa-plus" aria-hidden="true"></i> {{ $nouveau }}</a>
                     @endcan
                 @endif
             </div>
@@ -67,7 +67,7 @@
                         <th scope="col" aria-sort="{{ $sensAria('numero') }}"><a href="{{ $tri('numero') }}">Numéro</a></th>
                         <th scope="col" aria-sort="{{ $sensAria('client_nom') }}"><a href="{{ $tri('client_nom') }}">Client</a></th>
                         <th scope="col" class="d-none d-md-table-cell" aria-sort="{{ $sensAria('date_emission') }}"><a href="{{ $tri('date_emission') }}">Émission</a></th>
-                        <th scope="col" class="d-none d-lg-table-cell">{{ $type === 'devis' ? 'Validité' : ($type === 'facture' ? 'Échéance' : 'Facture') }}</th>
+                        <th scope="col" class="d-none d-lg-table-cell">{{ $type === 'devis' ? 'Validité' : ($type === 'facture' ? 'Échéance' : 'Facture pro forma') }}</th>
                         <th scope="col" class="fact-num" aria-sort="{{ $sensAria('total_ttc') }}"><a href="{{ $tri('total_ttc') }}">Total TTC</a></th>
                         @if ($type === 'facture')<th scope="col" class="fact-num d-none d-md-table-cell">Reste dû</th>@endif
                         <th scope="col">Statut</th>

@@ -39,6 +39,7 @@ body.fc { margin: 0; font-family: "DM Sans", system-ui, -apple-system, "Segoe UI
 .fc-erreur { color: var(--fc-critical); font-weight: 600; }
 .fc-alerte { padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-weight: 600; }
 .fc-alerte.ok { background: var(--fc-success-soft); color: var(--fc-success); }
+.fc-alerte.note { background: #fff; border: 2px solid var(--fc-primary); color: var(--fc-primary-dark); }
 .fc-alerte.ko { background: var(--fc-critical-soft); color: var(--fc-critical); }
 .fc-pre { white-space: pre-line; margin: 0; }
 .fc-pied { text-align: center; color: var(--fc-text-2); font-size: 14px; }

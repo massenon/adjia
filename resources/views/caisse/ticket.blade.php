@@ -32,7 +32,7 @@
     @if (! $d->mecef_code)<div class="tk-mention">Ticket de caisse — non fiscal</div>@endif
 
     <div class="tk-row"><span>Ticket</span><span>{{ $vente->ticket_numero }}</span></div>
-    <div class="tk-row"><span>Facture</span><span>{{ $d->numero }}</span></div>
+    <div class="tk-row"><span>Pro forma</span><span>{{ $d->numero }}</span></div>
     <div class="tk-row"><span>Date</span><span>{{ $vente->vendu_le->format('d/m/Y H:i') }}</span></div>
     <div class="tk-row"><span>Caissier</span><span>{{ $vente->caissier?->name }}</span></div>
     @if ($vente->client_nom)<div class="tk-row"><span>Client</span><span>{{ $vente->client_nom }}</span></div>@endif
@@ -72,12 +72,12 @@
 
     @if ($d->mecef_code || $d->mecef_nim || $d->mecef_numero)
         <hr class="tk-sep">
-        @if ($d->mecef_numero)<div>Facture normalisée n° {{ $d->mecef_numero }}</div>@endif
+        @if ($d->mecef_numero)<div>N° facture normalisée : {{ $d->mecef_numero }}</div>@endif
         @if ($d->mecef_code)<div>Code MECeF/DGI : {{ $d->mecef_code }}</div>@endif
         @if ($d->mecef_nim)<div>NIM : {{ $d->mecef_nim }}</div>@endif
     @endif
 
-    @if ($qr)<div class="tk-qr" data-qr="{{ $qr }}" role="img" aria-label="QR code vers votre facture en ligne"></div>@endif
+    @if ($qr)<div class="tk-qr" data-qr="{{ $qr }}" role="img" aria-label="QR code vers votre facture pro forma en ligne"></div>@endif
     <hr class="tk-sep">
     <div class="tk-pied">
         @if ($remerciement !== ''){{ $remerciement }}<br>@endif

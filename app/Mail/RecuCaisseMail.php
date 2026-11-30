@@ -4,10 +4,11 @@ namespace App\Mail;
 
 use App\Models\Caisse\Vente;
 use App\Services\Caisse\ReceiptRenderer;
+use App\Services\Facturation\DocumentPresenter;
 use App\Support\Emails\EmailBrand;
 use App\Support\Facturation\Money;
 
-/** Reçu de caisse envoyé au client : reçu court en PDF joint et lien signé vers la facture. Message de service (pas de désinscription). */
+/** Reçu de caisse envoyé au client : reçu court en PDF joint et lien signé vers la facture pro forma. Message de service (pas de désinscription). */
 class RecuCaisseMail extends BrandedMail
 {
     public function __construct(public Vente $vente, public string $lien)
@@ -38,8 +39,9 @@ class RecuCaisseMail extends BrandedMail
             'ticket' => $v->reference(),
             'facture' => $v->document->numero,
             'montant' => Money::fcfa($v->total_ttc),
+            'mention' => app(DocumentPresenter::class)->mention($v->document),
             'ctaUrl' => $this->lien,
-            'ctaLabel' => 'Consulter la facture',
+            'ctaLabel' => 'Consulter la facture pro forma',
             'whatsappUrl' => EmailBrand::current()->whatsappUrl('Bonjour, je vous écris au sujet du ticket ' . $v->reference() . '.'),
         ];
     }

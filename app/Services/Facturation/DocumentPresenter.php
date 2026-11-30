@@ -6,6 +6,7 @@ use App\Models\Facturation\Document;
 use App\Support\Facturation\AmountInWords;
 use App\Support\Facturation\Decimals;
 use App\Support\Facturation\Money;
+use App\Support\Facturation\ProForma;
 
 /**
  * Prépare les données d'affichage d'un document (PDF, page client, écran admin, e-mail) : aucune règle de calcul
@@ -50,6 +51,8 @@ class DocumentPresenter
             'lignes' => $lignes,
             'tva' => $tva,
             'avecRemise' => $d->remise_total !== 0,
+            'mention' => $this->mention($d),
+            'acquittee' => $d->estFacture() && $d->statut === 'payee',
             'enLettres' => $enLettres,
             'enLettresMaj' => mb_strtoupper(mb_substr($enLettres, 0, 1)) . mb_substr($enLettres, 1),
             'montants' => [
@@ -64,6 +67,16 @@ class DocumentPresenter
             ],
             'logo' => $this->logoDataUri($d->societe['logo'] ?? null),
         ];
+    }
+
+    /** Mention « facture pro forma » (texte figé à l'émission, sinon paramètre actuel) ; null pour un devis. */
+    public function mention(Document $d): ?string
+    {
+        if (! $d->estProForma()) {
+            return null;
+        }
+
+        return ($d->societe['mention_pro_forma'] ?? $this->parametres->get('mention_pro_forma')) ?: ProForma::MENTION;
     }
 
     /** Logo en data URI (PDF autonome, aucune ressource distante) ; null si absent ou format non géré. */

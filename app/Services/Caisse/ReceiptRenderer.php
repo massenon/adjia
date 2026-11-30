@@ -6,6 +6,7 @@ use App\Exceptions\Caisse\CaisseException;
 use App\Mail\RecuCaisseMail;
 use App\Models\Caisse\Vente;
 use App\Services\Emails\SafeMailer;
+use App\Services\Facturation\DocumentPresenter;
 use App\Services\Facturation\LienClient;
 use App\Services\Facturation\Parametres;
 use App\Services\Facturation\PdfRenderer;
@@ -14,9 +15,9 @@ use App\Support\Facturation\Decimals;
 use App\Support\Facturation\Money;
 
 /**
- * Tout ce que le client emporte : ticket thermique 80/58 mm (HTML d'impression), reçu court PDF A5/A4, facture PDF,
+ * Tout ce que le client emporte : ticket thermique 80/58 mm (HTML d'impression), reçu court PDF A5/A4, facture pro forma PDF,
  * message WhatsApp avec lien signé, e-mail. Les mentions fiscales ne sont jamais inventées : tant qu'aucun code e-MECeF
- * n'est saisi sur la facture, le ticket porte « non fiscal ».
+ * n'est saisi sur la facture pro forma, le ticket porte « non fiscal ».
  */
 class ReceiptRenderer
 {
@@ -25,6 +26,7 @@ class ReceiptRenderer
         private CaisseSettings $reglages,
         private LienClient $liens,
         private PdfRenderer $pdf,
+        private DocumentPresenter $presentateur,
         private SafeMailer $mailer,
     ) {
     }
@@ -41,6 +43,7 @@ class ReceiptRenderer
             'vente' => $vente,
             'document' => $document,
             'societe' => $societe,
+            'mention' => $this->presentateur->mention($document),
             'logo' => $logo,
             'logoUrl' => $logo ? asset(ltrim(str_replace('\\', '/', substr($logo, strlen(public_path()))), '/')) : null,
             'duplicata' => $duplicata,
@@ -82,7 +85,7 @@ class ReceiptRenderer
         return view('caisse.ticket', $this->donnees($vente, $duplicata))->render();
     }
 
-    /** Reçu court (une page A5 par défaut) : distinct de la facture complète. */
+    /** Reçu court (une page A5 par défaut) : distinct de la facture pro forma complète. */
     public function recuPdf(Vente $vente, string $papier = 'A5'): string
     {
         $papier = in_array($papier, ['A4', 'A5'], true) ? $papier : 'A5';
@@ -107,7 +110,7 @@ class ReceiptRenderer
         $prenom = trim(explode(' ', trim((string) $vente->client_nom))[0]);
 
         return 'Bonjour' . ($prenom !== '' ? ' ' . $prenom : '') . ', merci pour votre achat chez ' . $societe . '. Ticket ' . $vente->reference()
-            . ' : ' . Money::fcfa($vente->total_ttc) . ' (facture ' . $vente->document->numero . '). Retrouvez votre facture ici : ' . $this->lienClient($vente);
+            . ' : ' . Money::fcfa($vente->total_ttc) . ' (facture pro forma ' . $vente->document->numero . '). Retrouvez votre facture pro forma ici : ' . $this->lienClient($vente);
     }
 
     /** Lien wa.me pré-rempli ; le numéro est saisi sur place (ou repris de la fiche client). */

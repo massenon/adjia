@@ -9,8 +9,8 @@ use App\Support\Facturation\Money;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Encaissements d'une facture. Règle de solde : solde = total TTC − avoirs émis − paiements ; un paiement ne peut
- * jamais dépasser le solde (pas de sur-paiement). Le statut de la facture suit automatiquement le solde.
+ * Encaissements d'une facture pro forma. Règle de solde : solde = total TTC − avoirs émis − paiements ; un paiement ne peut
+ * jamais dépasser le solde (pas de sur-paiement). Le statut de la facture pro forma suit automatiquement le solde.
  */
 class PaymentService
 {
@@ -24,7 +24,7 @@ class PaymentService
         return DB::transaction(function () use ($facture, $d, $userId) {
             $facture = Document::whereKey($facture->id)->lockForUpdate()->firstOrFail();
             if (! $facture->estFacture() || ! in_array($facture->statut, ['emise', 'partiellement_payee'], true)) {
-                throw new FacturationException('Seule une facture émise et non soldée peut recevoir un paiement.');
+                throw new FacturationException('Seule une facture pro forma émise et non soldée peut recevoir un paiement.');
             }
             if (! array_key_exists($d['mode'] ?? '', Paiement::MODES)) {
                 throw new FacturationException('Mode de paiement inconnu.');
@@ -63,7 +63,7 @@ class PaymentService
         });
     }
 
-    /** Recalcule paiements, avoirs et statut d'une facture émise (appelée aussi à l'émission d'un avoir). */
+    /** Recalcule paiements, avoirs et statut d'une facture pro forma émise (appelée aussi à l'émission d'un avoir). */
     public function recalculer(Document $facture): Document
     {
         if ($facture->estBrouillon()) {

@@ -19,7 +19,7 @@ class AccountMapping
             'client' => ['Clients (compte collectif, auxiliaire par client)', '4111'],
             'fournisseur' => ['Fournisseurs (compte collectif, auxiliaire par fournisseur)', '4011'],
         ],
-        'Ventes (selon le type de produit de la ligne de facture)' => [
+        'Ventes (selon le type de produit de la ligne de facture pro forma)' => [
             'vente.marchandise' => ['Marchandises revendues en l’état (article de stock acheté)', '701'],
             'vente.produit_fini' => ['Produits fabriqués (produit du catalogue ou article « produit fini »)', '702'],
             'vente.service' => ['Travaux, services et lignes libres', '706'],

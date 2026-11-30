@@ -10,7 +10,7 @@
         <div class="adm-grid">
             <section class="adm-card adm-col-8" aria-labelledby="map-titre">
                 <h2 class="adm-card__title" id="map-titre">Correspondance des comptes</h2>
-                <p class="tf-hint">Chaque événement de gestion (facture, règlement, réception d’achat…) utilise le compte indiqué ici. Un champ laissé vide n’est jamais deviné : l’écriture reste en brouillon avec un message.</p>
+                <p class="tf-hint">Chaque événement de gestion (facture pro forma, règlement, réception d’achat…) utilise le compte indiqué ici. Un champ laissé vide n’est jamais deviné : l’écriture reste en brouillon avec un message.</p>
                 @foreach ($definition as $groupe => $cles)
                     <fieldset class="mb-4">
                         <legend class="h6">{{ $groupe }}</legend>

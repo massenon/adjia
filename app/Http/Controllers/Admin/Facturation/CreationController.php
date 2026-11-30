@@ -34,7 +34,7 @@ class CreationController extends Controller
 
     public function depuisCommande(Request $request, Order $order, InvoiceFactory $factory)
     {
-        return $this->vers($factory->factureDepuisCommande($order, $this->auteur($request)), 'Facture pré-remplie depuis la commande : vérifiez-la puis émettez-la.');
+        return $this->vers($factory->factureDepuisCommande($order, $this->auteur($request)), 'Facture pro forma pré-remplie depuis la commande : vérifiez-la puis émettez-la.');
     }
 
     private function auteur(Request $request): int

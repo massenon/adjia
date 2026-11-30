@@ -14,7 +14,7 @@ class AvoirPoster extends Poster
         $avoir->loadMissing('parent:id,numero');
         $e = new EcritureAPoster(
             'VE', $avoir->date_emission, $avoir->numero,
-            'Avoir ' . $avoir->numero . ($avoir->parent ? ' sur facture ' . $avoir->parent->numero : '') . ' - ' . $avoir->client_nom,
+            'Avoir ' . $avoir->numero . ($avoir->parent ? ' sur facture pro forma ' . $avoir->parent->numero : '') . ' - ' . $avoir->client_nom,
             'fact_document', $avoir->id, self::EVENEMENT
         );
 

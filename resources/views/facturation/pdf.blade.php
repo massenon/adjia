@@ -15,7 +15,7 @@
         .logo { max-height: 56px; max-width: 190px; }
         .brand-name { font-size: 15px; font-weight: bold; color: #986848; }
         .titre { text-align: right; }
-        .titre h1 { font-size: 24px; letter-spacing: 1px; text-transform: uppercase; color: #986848; }
+        .titre h1 { font-size: 19px; letter-spacing: 1px; text-transform: uppercase; color: #986848; }
         .titre .numero { font-size: 12px; font-weight: bold; margin-top: 2px; }
         .badge { display: inline-block; margin-top: 6px; padding: 2px 9px; border: 1px solid #986848; color: #986848; font-size: 8.5px; font-weight: bold; text-transform: uppercase; }
         .bandeau { height: 4px; background: #986848; margin: 14px 0 16px; }
@@ -42,6 +42,8 @@
         .bloc { margin-top: 12px; page-break-inside: avoid; }
         .bloc h3 { font-size: 8.5px; text-transform: uppercase; letter-spacing: .6px; color: #986848; margin-bottom: 3px; }
         .bloc p { white-space: pre-line; }
+        .mention { margin: 0 0 12px; padding: 7px 10px; border: 1.5px solid #986848; color: #5B3F2A; font-size: 9px; font-weight: bold; }
+        .acquittee { display: inline-block; margin-top: 6px; padding: 3px 12px; border: 2px solid #2E7D32; color: #2E7D32; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
         .mecef { margin-top: 12px; padding: 6px 10px; border: 1px solid #E9E9E9; font-size: 8.5px; }
         .pied { position: fixed; left: 0; right: 0; bottom: -42px; font-size: 8px; color: #5B6066; border-top: 1px solid #E9E9E9; padding-top: 5px; }
         .pied .page:after { content: counter(page) " / " counter(pages); }
@@ -51,7 +53,6 @@
     @php
         $d = $document;
         $s = $societe;
-        $titres = ['devis' => 'Devis', 'facture' => 'Facture', 'avoir' => 'Avoir'];
     @endphp
 
     <table class="head" role="presentation">
@@ -61,13 +62,15 @@
                 <span class="brand-name">{{ $s['raison_sociale'] ?? '' }}</span>
             </td>
             <td class="titre">
-                <h1>{{ $titres[$d->type] }}</h1>
+                <h1>{{ $d->libelleType() }}</h1>
                 <p class="numero">{{ $d->numero ?? 'Brouillon' }}</p>
                 <span class="badge">{{ $d->libelleStatut() }}</span>
+                @if ($acquittee)<br><span class="acquittee">Acquittée</span>@endif
             </td>
         </tr>
     </table>
     <div class="bandeau"></div>
+    @if ($mention)<p class="mention">{{ $mention }}</p>@endif
 
     <table class="parties" role="presentation">
         <tr>
@@ -81,7 +84,7 @@
                 @if (! empty($s['rccm']))RCCM : {{ $s['rccm'] }}@endif
             </td>
             <td>
-                <h2>{{ $d->estDevis() ? 'Destinataire du devis' : ($d->estAvoir() ? 'Client crédité' : 'Facturé à') }}</h2>
+                <h2>{{ $d->estDevis() ? 'Destinataire du devis' : ($d->estAvoir() ? 'Client crédité' : 'Client') }}</h2>
                 <strong>{{ $d->client_nom }}</strong><br>
                 @if ($d->client_entreprise){{ $d->client_entreprise }}<br>@endif
                 @if ($d->client_adresse){{ $d->client_adresse }}<br>@endif
@@ -100,7 +103,7 @@
             @elseif ($d->estFacture())
                 <td><span class="label">Échéance</span>{{ $d->date_echeance?->format('d/m/Y') ?? 'à l’émission' }}</td>
             @else
-                <td><span class="label">Facture d’origine</span>{{ $d->parent?->numero ?? '—' }}</td>
+                <td><span class="label">Facture pro forma d’origine</span>{{ $d->parent?->numero ?? '—' }}</td>
             @endif
             @if ($d->estFacture() && $d->parent)
                 <td><span class="label">Devis d’origine</span>{{ $d->parent->numero }}</td>
@@ -159,7 +162,7 @@
                     @endif
                     <tr class="ttc"><td>{{ $d->tva_active ? 'Total TTC' : 'Total à payer' }}</td><td class="num">{{ $montants['total_ttc'] }}</td></tr>
                     @if ($d->estFacture() && ! $d->estBrouillon())
-                        @if ($d->montant_avoirs > 0)<tr><td>Avoirs</td><td class="num">- {{ $montants['avoirs'] }}</td></tr>@endif
+                        @if ($d->montant_avoirs > 0)<tr><td>Avoirs sur pro forma</td><td class="num">- {{ $montants['avoirs'] }}</td></tr>@endif
                         @if ($d->montant_paye > 0)<tr><td>Déjà réglé</td><td class="num">- {{ $montants['paye'] }}</td></tr>@endif
                         <tr class="reste"><td>Reste à payer</td><td class="num">{{ $montants['solde'] }}</td></tr>
                     @endif
@@ -188,7 +191,7 @@
     @endif
     @if ($d->mecef_numero || $d->mecef_code || $d->mecef_nim)
         <div class="mecef">
-            <strong>Facture normalisée</strong>
+            <strong>Identifiants de facturation normalisée</strong>
             @if ($d->mecef_numero) · N° {{ $d->mecef_numero }}@endif
             @if ($d->mecef_code) · Code MECeF : {{ $d->mecef_code }}@endif
             @if ($d->mecef_nim) · NIM : {{ $d->mecef_nim }}@endif

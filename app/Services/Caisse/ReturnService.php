@@ -88,7 +88,7 @@ class ReturnService
      * (le client ne se fait pas rembourser plus que ce qu'il a réellement payé).
      *
      * @param \Illuminate\Support\Collection<int, VenteLigne> $lignes
-     * @param array<int, int> $restants quantités encore créditables par ligne de facture (millièmes)
+     * @param array<int, int> $restants quantités encore créditables par ligne de facture pro forma (millièmes)
      * @return array<int, string> [id ligne facture => quantité]
      */
     private function quantitesFacture($lignes, ?array $quantites, array $restants): array

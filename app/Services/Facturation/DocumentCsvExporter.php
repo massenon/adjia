@@ -15,7 +15,7 @@ class DocumentCsvExporter
 {
     private const ENTETES = [
         'Numéro', 'Type', 'Statut', 'Client', 'Entreprise', 'E-mail', 'Téléphone', 'Objet', 'Date d’émission', 'Échéance / validité',
-        'Total HT (FCFA)', 'TVA (FCFA)', 'Total TTC (FCFA)', 'Avoirs (FCFA)', 'Payé (FCFA)', 'Solde (FCFA)', 'Facture ou devis d’origine',
+        'Total HT (FCFA)', 'TVA (FCFA)', 'Total TTC (FCFA)', 'Avoirs (FCFA)', 'Payé (FCFA)', 'Solde (FCFA)', 'Facture pro forma ou devis d’origine',
     ];
 
     public function telecharger(Builder $requete, string $nomFichier): StreamedResponse

@@ -3,6 +3,7 @@
 namespace App\Services\Facturation;
 
 use App\Models\Setting;
+use App\Support\Facturation\ProForma;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -26,13 +27,14 @@ class Parametres
         'tva_taux' => '18',
         'mention_sans_tva' => 'TVA non applicable',
         'mentions_legales' => '',
-        'conditions_paiement' => 'Paiement à réception de la facture, par Mobile Money, virement ou espèces.',
+        'mention_pro_forma' => ProForma::MENTION,
+        'conditions_paiement' => 'Paiement à réception de la facture pro forma, par Mobile Money, virement ou espèces.',
         'conditions_devis' => 'Devis valable pour la durée indiquée. Un acompte peut être demandé au lancement de la production.',
         'delai_echeance_jours' => '30',
         'validite_devis_jours' => '30',
         'lien_validite_jours' => '30',
         'prefixe_devis' => 'DEV',
-        'prefixe_facture' => 'FAC',
+        'prefixe_facture' => ProForma::PREFIXE,
         'prefixe_avoir' => 'AV',
         'logo' => '',
     ];
@@ -101,7 +103,7 @@ class Parametres
     public function societe(): array
     {
         return array_intersect_key($this->tous(), array_flip([
-            'raison_sociale', 'adresse', 'telephone', 'email', 'ifu', 'rccm', 'coordonnees_bancaires', 'mobile_money', 'mentions_legales', 'mention_sans_tva', 'logo',
+            'raison_sociale', 'adresse', 'telephone', 'email', 'ifu', 'rccm', 'coordonnees_bancaires', 'mobile_money', 'mentions_legales', 'mention_pro_forma', 'mention_sans_tva', 'logo',
         ]));
     }
 

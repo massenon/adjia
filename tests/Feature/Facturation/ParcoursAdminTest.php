@@ -67,7 +67,7 @@ class ParcoursAdminTest extends FacturationTestCase
 
         $this->post(route('admin.facturation.documents.emettre', $facture))->assertRedirect(route('admin.facturation.documents.show', $facture));
         $this->assertSame('emise', $facture->fresh()->statut);
-        $this->assertStringStartsWith('FAC-', $facture->fresh()->numero);
+        $this->assertStringStartsWith('PRO-', $facture->fresh()->numero);
 
         $this->putJson(route('admin.facturation.documents.update', $facture), $this->donnees(['client_nom' => 'Pirate']))->assertForbidden();
         $this->deleteJson(route('admin.facturation.documents.destroy', $facture))->assertForbidden();
@@ -80,14 +80,14 @@ class ParcoursAdminTest extends FacturationTestCase
         $this->devisEnvoye();
         $this->actingAs($this->adminFacturation());
 
-        $this->get(route('admin.facturation.dashboard'))->assertOk()->assertSee('Chiffre d’affaires facturé')->assertSee('chart.js@4.4.1', false);
+        $this->get(route('admin.facturation.dashboard'))->assertOk()->assertSee('Pro forma émises')->assertSee('chart.js@4.4.1', false);
         $this->get(route('admin.facturation.documents.index', 'factures'))->assertOk()->assertSee($facture->numero)->assertSee('Exporter en CSV');
         $this->get(route('admin.facturation.documents.index', 'devis'))->assertOk();
         $this->get(route('admin.facturation.documents.index', 'avoirs'))->assertOk()->assertSee('Aucun document');
         $this->get(route('admin.facturation.documents.create', 'devis'))->assertOk()->assertSee('Pré-remplir');
         $this->get(route('admin.facturation.documents.create', 'factures'))->assertSee('Commande de la boutique');
         $this->get(route('admin.facturation.documents.show', $facture))->assertOk()->assertSee('Enregistrer un paiement')->assertSee('modal-xl', false)->assertSee('Lien client');
-        $this->get(route('admin.facturation.parametres.edit'))->assertOk()->assertSee('Facturation normalisée');
+        $this->get(route('admin.facturation.parametres.edit'))->assertOk()->assertSee('Factures pro forma')->assertSee('ni des factures normalisées', false)->assertSee('mention_pro_forma', false);
         $this->get(route('admin.facturation.documents.index', 'avoirs'))->assertSee('<html lang="fr">', false);
     }
 
@@ -239,7 +239,7 @@ class ParcoursAdminTest extends FacturationTestCase
         $valides = [
             'raison_sociale' => 'ADJIA Test', 'adresse' => 'Abomey-Calavi', 'ifu' => '0000000000000', 'tva_active' => '0', 'tva_taux' => '18',
             'mention_sans_tva' => 'TVA non applicable', 'delai_echeance_jours' => '15', 'validite_devis_jours' => '20', 'lien_validite_jours' => '10',
-            'prefixe_devis' => 'DV', 'prefixe_facture' => 'FA', 'prefixe_avoir' => 'AV',
+            'prefixe_devis' => 'DV', 'prefixe_facture' => 'FA', 'prefixe_avoir' => 'AV', 'mention_pro_forma' => 'Mention personnalisée de test.',
         ];
 
         $this->put(route('admin.facturation.parametres.update'), array_merge($valides, ['prefixe_facture' => 'DV', 'tva_taux' => 'abc']))->assertSessionHasErrors(['prefixe_facture', 'tva_taux']);

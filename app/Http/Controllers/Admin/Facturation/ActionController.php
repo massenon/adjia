@@ -40,13 +40,13 @@ class ActionController extends Controller
             ->with('success', ['accepte' => 'Devis marqué comme accepté.', 'refuse' => 'Devis marqué comme refusé.', 'expire' => 'Devis marqué comme expiré.'][$decision]);
     }
 
-    /** Devis accepté → brouillon de facture (copie figée), à vérifier puis émettre. */
+    /** Devis accepté → brouillon de facture pro forma (copie figée), à vérifier puis émettre. */
     public function convertir(Request $request, Document $document, InvoiceFactory $factory)
     {
         $this->authorize('convert', $document);
         $facture = $factory->factureDepuisDevis($document, $request->user()->id);
 
-        return redirect()->route('admin.facturation.documents.show', $facture)->with('success', 'Brouillon de facture créé depuis le devis ' . $document->numero . '.');
+        return redirect()->route('admin.facturation.documents.show', $facture)->with('success', 'Brouillon de facture pro forma créé depuis le devis ' . $document->numero . '.');
     }
 
     public function avoir(AvoirRequest $request, Document $document, InvoiceFactory $factory)

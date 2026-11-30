@@ -60,7 +60,7 @@
                             <div class="sld-content">
                                 <div class="sld-image-abs d-md-none">
                                     <x-front.img class="scale-item" :path="$ph[$photoKey]['path']" :alt="$ph[$photoKey]['alt']" width="900" height="600"
-                                        sizes="100vw" :widths="[480, 800]" :priority="$i === 0" :lazy="$i > 0" />
+                                        sizes="100vw" :widths="[480, 960]" :priority="$i === 0" :lazy="$i > 0" />
                                 </div>
                                 <div class="content-sld_wrap text-center mx-auto">
                                     <p class="h6 text-white mb-16 fade-item fade-item-1">{{ $i === 0 ? __('Fabriqué à Abomey-Calavi') : __('Sur mesure, de la conception à la pose') }}</p>

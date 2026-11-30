@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use LogicException;
 
 /**
- * Numérotation séquentielle SANS TROU, par type et par année : « FAC-2026-0001 ».
+ * Numérotation séquentielle SANS TROU, par type et par année : « PRO-2026-0001 ».
  *
  * Le compteur est lu avec un verrou de ligne (SELECT … FOR UPDATE) et incrémenté dans la transaction qui
  * attribue le numéro au document : si cette transaction échoue, le compteur est annulé avec elle, donc aucun

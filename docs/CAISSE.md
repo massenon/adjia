@@ -2,9 +2,13 @@
 
 Module de l'administration (menu **Ventes > Caisse**). Il encaisse les ventes de l'atelier et de la boutique, imprime les tickets, et continue de fonctionner quand Internet tombe. Montants en FCFA, sans décimales. Un seul caissier à la fois par point de vente.
 
-## Limite importante : ticket non fiscal, pas d'e-MECeF
+## Limite importante : facture pro forma, ticket non fiscal, pas d'e-MECeF
 
-Le Bénin impose la facturation électronique normalisée (e-MECeF, DGI). **Ce module ne s'y connecte pas.** Le ticket thermique porte donc la mention « Ticket de caisse — non fiscal ». Les champs facultatifs de la facture (numéro de facture normalisée, code MECeF, NIM, QR) existent mais ne sont jamais remplis ni inventés par le module ; s'ils sont saisis sur la facture, le ticket et le reçu les impriment à la place de la mention « non fiscal ». À confirmer avec votre comptable : ce qui est obligatoire pour une vente comptoir, et comment obtenir les accès e-MECeF.
+Le Bénin impose la facturation électronique normalisée (e-MECeF, DGI). **Ce module ne s'y connecte pas** (décision du client, voir docs/FACTURATION.md, section « Pro forma et facturation normalisée »). Chaque vente de caisse génère donc une **facture pro forma** (numéro `PRO-AAAA-0001`, créée émise puis acquittée), qui n'est **pas** une facture normalisée ni une pièce fiscale et ne remplace pas la facture normalisée exigée pour une vente réalisée : à confirmer avec votre comptable.
+
+- Le **ticket thermique** conserve la mention « Ticket de caisse — non fiscal ».
+- Le **reçu PDF** porte la mention des factures pro forma (modifiable dans Facturation > Paramètres) et « Acquittée : reçu de paiement, sans valeur fiscale ».
+- Les champs facultatifs (numéro de facture normalisée, code MECeF, NIM, QR) existent mais ne sont jamais remplis ni inventés par le module ; masqués tant qu'ils sont vides, ils sont imprimés s'ils sont saisis.
 
 ## Ouvrir la caisse
 
@@ -20,9 +24,9 @@ Le Bénin impose la facturation électronique normalisée (e-MECeF, DGI). **Ce m
 - **Mettre en attente** (F8) : suspend le ticket pour servir quelqu'un d'autre ; « Tickets en attente » le reprend. **Annuler** vide le panier avant paiement.
 - **Payer** (F9) : espèces (avec **rendu de monnaie**), Mobile Money (opérateur MTN ou Moov + référence de transaction saisie, aucune intégration API), carte/TPE (référence), virement (référence), chèque (référence). Le **paiement mixte** s'obtient en ajoutant plusieurs paiements. Les modes autres que les espèces doivent être exacts.
 
-À la validation, le serveur crée une **facture émise et payée** (numéro FAC sans trou, non modifiable ensuite), enregistre chaque paiement, fait sortir du **stock** les seuls articles suivis (les produits fabriqués sur commande restent non suivis), note une interaction dans la fiche du client, et attribue un numéro de **ticket TK-AAAA-NNNN**, distinct du numéro de facture. Un stock insuffisant **avertit sans bloquer** : la vente est encaissée, l'écart est signalé sur la vente et dans les journaux.
+À la validation, le serveur crée une **facture émise et payée** (numéro PRO sans trou, non modifiable ensuite), enregistre chaque paiement, fait sortir du **stock** les seuls articles suivis (les produits fabriqués sur commande restent non suivis), note une interaction dans la fiche du client, et attribue un numéro de **ticket TK-AAAA-NNNN**, distinct du numéro de facture pro forma. Un stock insuffisant **avertit sans bloquer** : la vente est encaissée, l'écart est signalé sur la vente et dans les journaux.
 
-Les prix du catalogue sont traités comme **prix hors taxes** (même règle que la facture depuis une commande) ; la TVA des paramètres de Facturation s'y ajoute (désactivable). Hypothèse à valider avec votre comptable : vos prix affichés sont-ils TTC ?
+Les prix du catalogue sont traités comme **prix hors taxes** (même règle que la facture pro forma depuis une commande) ; la TVA des paramètres de Facturation s'y ajoute (désactivable). Hypothèse à valider avec votre comptable : vos prix affichés sont-ils TTC ?
 
 ### Raccourcis clavier
 
@@ -34,7 +38,7 @@ L'écran fonctionne sans Internet après une première ouverture en ligne : l'in
 
 - Le bandeau indique **EN LIGNE** ou **HORS LIGNE**, et la pastille de « Synchroniser » le nombre de ventes en attente.
 - Une vente hors ligne est d'abord **enregistrée dans l'appareil** avec un identifiant unique, puis envoyée automatiquement au retour du réseau (et par le bouton Synchroniser ou F10). L'envoi est **idempotent** : renvoyer la même vente ne crée jamais un second ticket, une seconde facture ni un second paiement.
-- Le ticket imprimé hors ligne est **provisoire** (« HORS LIGNE — n° provisoire LOC-0001 »). Les vrais numéros de ticket et de facture sont attribués à la synchronisation ; réimprimez ensuite depuis l'historique.
+- Le ticket imprimé hors ligne est **provisoire** (« HORS LIGNE — n° provisoire LOC-0001 »). Les vrais numéros de ticket et de facture pro forma sont attribués à la synchronisation ; réimprimez ensuite depuis l'historique.
 - Une vente refusée par le serveur (ex. : caisse fermée entre-temps, remise au-delà du plafond) **n'est jamais supprimée** : elle reste visible dans Menu > Ventes de cet appareil, avec le motif, et se renvoie après correction. On peut aussi l'exporter en JSON.
 - La **clôture est bloquée** tant que des ventes de l'appareil ne sont pas synchronisées.
 - **Session expirée** : une fenêtre de reconnexion apparaît sans quitter l'écran ; la file est conservée. Seul le propriétaire de la file peut se reconnecter.
@@ -55,12 +59,12 @@ Après coup, **uniquement par avoir** : `Caisse > Ventes`, ouvrir la vente, « E
 
 ## Impression et reçus
 
-- **Ticket thermique 80 mm ou 58 mm** (format réglé par point de vente dans Paramètres) : raison sociale, adresse, téléphone, IFU, RCCM et logo (en noir et blanc) viennent des paramètres de Facturation ; lignes, totaux, modes de paiement, rendu, n° de ticket et de facture, remerciement, QR code facultatif vers la facture en ligne du client (lien signé, option dans Paramètres). L'impression passe par la boîte d'impression du navigateur : installez l'imprimante thermique dans Windows.
+- **Ticket thermique 80 mm ou 58 mm** (format réglé par point de vente dans Paramètres) : raison sociale, adresse, téléphone, IFU, RCCM et logo (en noir et blanc) viennent des paramètres de Facturation ; lignes, totaux, modes de paiement, rendu, n° de ticket et de facture pro forma, remerciement, QR code facultatif vers la facture pro forma en ligne du client (lien signé, option dans Paramètres). L'impression passe par la boîte d'impression du navigateur : installez l'imprimante thermique dans Windows.
 - **Impression silencieuse (sans boîte de dialogue)** : lancer Chrome avec l'option `--kiosk-printing`, par exemple `chrome.exe --kiosk-printing --app=https://votre-site/admin/caisse/pos`, et définir l'imprimante thermique comme imprimante par défaut. À réserver au poste de caisse.
 - **Réimpression** depuis l'historique (« Réimprimer le ticket »), avec la mention **DUPLICATA**, tracée dans le journal d'audit.
 - **Reçu PDF** A5 ou A4 (reçu court) et **facture PDF**, depuis la fiche de la vente.
-- **WhatsApp** : saisir le numéro (ou reprendre celui du client) ; le lien `wa.me` s'ouvre avec le résumé de l'achat et le lien signé vers la facture.
-- **E-mail** : reçu PDF joint et lien vers la facture, au style des autres e-mails du site.
+- **WhatsApp** : saisir le numéro (ou reprendre celui du client) ; le lien `wa.me` s'ouvre avec le résumé de l'achat et le lien signé vers la facture pro forma.
+- **E-mail** : reçu PDF joint et lien vers la facture pro forma, au style des autres e-mails du site.
 - Évolutions possibles, non faites : impression ESC/POS brute et ouverture du tiroir-caisse.
 
 ## Droits d'accès
@@ -92,4 +96,4 @@ Services dans `app/Services/Caisse` : `PosSaleService` (validation d'une vente, 
 - Les paniers mis en attente restent dans l'appareil (non partagés entre postes).
 - Hors ligne, si le prix du catalogue a changé entre-temps, le prix vu par le client est respecté et un avertissement est inscrit sur la vente.
 - La remise globale « en FCFA » s'applique au total hors taxes.
-- Le montant du remboursement d'un retour n'est pas écrit dans la facture (comme pour tout avoir), seulement dans le mouvement de caisse.
+- Le montant du remboursement d'un retour n'est pas écrit dans la facture pro forma (comme pour tout avoir), seulement dans le mouvement de caisse.

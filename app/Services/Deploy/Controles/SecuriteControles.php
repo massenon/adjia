@@ -2,6 +2,7 @@
 
 namespace App\Services\Deploy\Controles;
 
+use App\Services\Deploy\ComptesDemo;
 use App\Services\Deploy\Controle;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -9,11 +10,6 @@ use Illuminate\Support\Facades\Hash;
 /** Comptes de démonstration, mots de passe faibles, secrets versionnés, fichiers exposés et en-têtes HTTP. Aucun secret n'est jamais affiché. */
 class SecuriteControles extends Verification
 {
-    /** Adresses des comptes de démonstration livrés avec le thème (user1 à user4, admin et superadmin chez gmail.com). */
-    public const EMAILS_DEMO = '/^(user[1-4]|admin|superadmin)@gmail\.com$/i';
-
-    public const NOMS_DEMO = ['William Smith', 'Roger Rover', 'John Doe'];
-
     /** Mots de passe courants testés sur les comptes administrateurs (jamais affichés, jamais enregistrés). */
     public const MOTS_DE_PASSE_FAIBLES = ['password', '123456', 'admin', '12345678', 'qwerty', '123456789', 'admin123', 'password1', '111111', '000000', 'azerty', 'motdepasse', '1234', 'abc123', 'adjia', 'adjia2024'];
 
@@ -63,7 +59,7 @@ class SecuriteControles extends Verification
             foreach (DB::table($table)->get($colonnes) as $u) {
                 $admin = $table === 'admins' || (int) $u->is_admin === 1;
                 $id = $prefixe . $u->id;
-                if (preg_match(self::EMAILS_DEMO, (string) $u->email) === 1 || in_array($u->name, self::NOMS_DEMO, true)) {
+                if (ComptesDemo::estDemo($u->email, $u->name)) {
                     $demo[] = $id;
                     if ($admin) {
                         $demoAdmin[] = $id;
@@ -78,8 +74,8 @@ class SecuriteControles extends Verification
         $horsAdmin = array_values(array_diff($demo, $demoAdmin));
 
         return [
-            $this->selon($demoAdmin === [], Controle::BLOQUANT, 'Compte administrateur de démonstration', '', count($demoAdmin) . ' compte(s) administrateur de démonstration (identifiants internes : ' . $this->liste($demoAdmin) . ') : changer l\'identifiant et le mot de passe, ou supprimer.'),
-            $this->selon($horsAdmin === [], Controle::AVERTISSEMENT, 'Comptes clients de démonstration', '', count($horsAdmin) . ' compte(s) de démonstration (identifiants internes : ' . $this->liste($horsAdmin) . ') : les supprimer ou les neutraliser.'),
+            $this->selon($demoAdmin === [], Controle::BLOQUANT, 'Compte administrateur de démonstration', '', count($demoAdmin) . ' compte(s) administrateur de démonstration (identifiants internes : ' . $this->liste($demoAdmin) . ') : 1) créer votre administrateur (php artisan adjia:creer-admin), 2) vous connecter avec, 3) supprimer ces comptes (php artisan adjia:supprimer-comptes-demo), 4) relancer ce contrôle.'),
+            $this->selon($horsAdmin === [], Controle::AVERTISSEMENT, 'Comptes clients de démonstration', '', count($horsAdmin) . ' compte(s) de démonstration (identifiants internes : ' . $this->liste($horsAdmin) . ') : php artisan adjia:supprimer-comptes-demo (les comptes ayant des commandes, devis, factures pro forma ou ventes sont conservés et listés : les neutraliser à la main).'),
             $this->selon($faibles === [], Controle::BLOQUANT, 'Mots de passe administrateur robustes', '', count($faibles) . ' compte(s) administrateur avec un mot de passe courant (identifiants internes : ' . $this->liste($faibles) . ') : le changer immédiatement.'),
         ];
     }

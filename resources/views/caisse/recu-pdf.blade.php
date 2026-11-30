@@ -19,6 +19,7 @@
         .num { text-align: right; white-space: nowrap; }
         .totaux td { padding: 3px 6px; }
         .totaux .ttc td { background: #986848; color: #fff; font-weight: bold; font-size: 11px; padding: 6px; }
+        .mention { margin-bottom: 10px; padding: 6px 9px; border: 1.5px solid #986848; color: #5B3F2A; font-size: 8.5px; font-weight: bold; }
         .note { margin-top: 12px; padding: 6px 9px; border: 1px solid #E9E9E9; background: #F7F7F7; font-size: 8.5px; }
     </style>
 </head>
@@ -36,11 +37,12 @@
         <td class="titre" style="vertical-align: top;">
             <h1>Reçu</h1>
             <p><strong>{{ $vente->reference() }}</strong></p>
-            <p class="muted">Facture {{ $d->numero }}<br>{{ $vente->vendu_le->format('d/m/Y H:i') }}<br>{{ $vente->pointVente?->nom }}</p>
+            <p class="muted">Facture pro forma {{ $d->numero }}<br>{{ $vente->vendu_le->format('d/m/Y H:i') }}<br>{{ $vente->pointVente?->nom }}</p>
         </td>
     </tr>
 </table>
 <div class="bandeau"></div>
+<p class="mention">{{ $mention }} Acquittée : reçu de paiement, sans valeur fiscale.</p>
 @if ($vente->client_nom)<p style="margin-bottom: 8px;">Client : <strong>{{ $vente->client_nom }}</strong></p>@endif
 
 <table class="lignes" role="presentation">
@@ -70,7 +72,7 @@
 </table>
 
 <div class="note">
-    @unless ($d->mecef_code)Reçu de caisse — document non fiscal. La facture complète est disponible auprès de {{ $s['raison_sociale'] ?? 'nous' }}.@else Facture normalisée : code MECeF/DGI {{ $d->mecef_code }} @if ($d->mecef_nim) · NIM {{ $d->mecef_nim }}@endif @endunless
+    @unless ($d->mecef_code)Reçu de caisse — document non fiscal. La facture pro forma complète est disponible auprès de {{ $s['raison_sociale'] ?? 'nous' }}.@else Facture normalisée : code MECeF/DGI {{ $d->mecef_code }} @if ($d->mecef_nim) · NIM {{ $d->mecef_nim }}@endif @endunless
     @if ($remerciement !== '')<br>{{ $remerciement }}@endif
 </div>
 </body>

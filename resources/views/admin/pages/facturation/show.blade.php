@@ -24,10 +24,10 @@
             <button type="button" class="tf-btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-paiement"><i class="fas fa-coins" aria-hidden="true"></i> Enregistrer un paiement</button>
         @endcan
         @can('credit', $d)
-            <button type="button" class="tf-btn btn-stroke btn-sm" data-bs-toggle="modal" data-bs-target="#modal-avoir"><i class="fas fa-rotate-left" aria-hidden="true"></i> Créer un avoir</button>
+            <button type="button" class="tf-btn btn-stroke btn-sm" data-bs-toggle="modal" data-bs-target="#modal-avoir"><i class="fas fa-rotate-left" aria-hidden="true"></i> Créer un avoir sur facture pro forma</button>
         @endcan
         @can('convert', $d)
-            <form method="post" action="{{ $post('convertir') }}">@csrf<button type="submit" class="tf-btn btn-primary btn-sm"><i class="fas fa-file-invoice" aria-hidden="true"></i> Convertir en facture</button></form>
+            <form method="post" action="{{ $post('convertir') }}">@csrf<button type="submit" class="tf-btn btn-primary btn-sm"><i class="fas fa-file-invoice" aria-hidden="true"></i> Convertir en facture pro forma</button></form>
         @endcan
         @can('decide', $d)
             <form method="post" action="{{ $post('decision', ['decision' => 'accepte']) }}" data-confirmer="Marquer ce devis comme accepté par le client ?" data-confirmer-bouton="Marquer accepté">@csrf<button type="submit" class="tf-btn btn-success btn-sm">Marquer accepté</button></form>
@@ -75,7 +75,7 @@
                         <h3 class="h6 text-muted mb-1">Émetteur</h3>
                         <strong>{{ $societe['raison_sociale'] ?? '' }}</strong><br>
                         @if (! empty($societe['adresse'])){{ $societe['adresse'] }}<br>@endif
-                        @if (! empty($societe['ifu']))IFU : {{ $societe['ifu'] }}@else<span class="text-muted">IFU non renseigné (Facturation, Paramètres)</span>@endif
+                        @if (! empty($societe['ifu']))IFU : {{ $societe['ifu'] }}@endif
                     </div>
                     <div class="col-md-6">
                         <h3 class="h6 text-muted mb-1">Client</h3>

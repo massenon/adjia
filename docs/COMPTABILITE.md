@@ -8,6 +8,7 @@ Module de l'administration (menu **Comptabilité**). Il tient les écritures en 
 - Ce module **ne produit pas** les états financiers légaux SYSCOHADA (bilan, compte de résultat, TAFIRE, notes annexes), ni les déclarations fiscales : la « déclaration de TVA » est un calcul d'aide, pas un formulaire de la DGI.
 - L'export « FEC-like » n'est **pas un fichier FEC réglementaire** : c'est un journal détaillé pour votre expert-comptable.
 - Aucune conformité fiscale (DGI, e-MECeF) n'est vérifiée ici.
+- **Écritures préliminaires, générées depuis des factures pro forma.** Les ventes comptabilisées automatiquement viennent des factures pro forma de la Facturation et de la Caisse. Une facture pro forma n'est **pas** une pièce comptable ni fiscale et ne remplace pas la facture normalisée (e-MECeF) exigée par la réglementation béninoise pour une vente réalisée. Les écritures de vente, de TVA, de règlement et d'avoir qui en découlent sont donc **préliminaires** : un bandeau « Générées depuis des factures pro forma » le rappelle dans la Comptabilité, et la mention figure sur les états exportés. La logique de comptabilisation n'a pas changé. Le client assume cette décision et doit la confirmer avec son comptable avant de s'appuyer sur ces écritures (déclarations, clôture).
 
 ## Le plan comptable
 
@@ -19,7 +20,7 @@ Le plan SYSCOHADA fourni (`database/data/syscohada_plan_comptable.csv`, 1 332 co
 
 ## Journaux
 
-VE ventes, AC achats, BQ banque, CA caisse, MM Mobile Money, OD opérations diverses, AN à-nouveaux. Chaque écriture validée reçoit un numéro `JOURNAL-ANNÉE-0001`, **sans trou**, par journal et par exercice (même mécanisme que la numérotation des factures).
+VE ventes, AC achats, BQ banque, CA caisse, MM Mobile Money, OD opérations diverses, AN à-nouveaux. Chaque écriture validée reçoit un numéro `JOURNAL-ANNÉE-0001`, **sans trou**, par journal et par exercice (même mécanisme que la numérotation des factures pro forma).
 
 ## Écritures : brouillon, validée, extourne
 
@@ -30,13 +31,13 @@ VE ventes, AC achats, BQ banque, CA caisse, MM Mobile Money, OD opérations dive
 
 ## Flux automatiques
 
-À chaque événement, l'écriture est créée et validée sans intervention. **Une erreur de comptabilisation ne bloque jamais la facture, la vente ou la réception** : elle est journalisée et l'écriture reste en brouillon avec un message clair (compte manquant, exercice fermé, période verrouillée…).
+À chaque événement, l'écriture est créée et validée sans intervention. **Une erreur de comptabilisation ne bloque jamais la facture pro forma, la vente ou la réception** : elle est journalisée et l'écriture reste en brouillon avec un message clair (compte manquant, exercice fermé, période verrouillée…).
 
 | Événement | Écriture |
 |---|---|
-| Facture émise | Débit 4111 Clients (TTC, auxiliaire du client) ; crédit 701 / 702 / 706 (HT selon le produit) ; crédit 4431 TVA collectée |
-| Paiement d'une facture | Débit caisse 5711 (espèces), Mobile Money 551, banque 521 (virement, carte, chèque) ; crédit 4111 |
-| Avoir émis | Contre-passation de la vente |
+| Facture pro forma émise | Débit 4111 Clients (TTC, auxiliaire du client) ; crédit 701 / 702 / 706 (HT selon le produit) ; crédit 4431 TVA collectée |
+| Paiement d'une facture pro forma | Débit caisse 5711 (espèces), Mobile Money 551, banque 521 (virement, carte, chèque) ; crédit 4111 |
+| Avoir sur facture pro forma émis | Contre-passation de la vente |
 | Réception d'un bon de commande | Débit stock (321, 331, 323, 361 selon l'article) au coût de réception ; débit 4452 si le bon porte une TVA ; crédit 4011 (auxiliaire du fournisseur). Une écriture par mouvement de stock |
 | Dépôt / retrait de caisse | Caisse contre 585 Virements de fonds |
 | Dépense de caisse | Brouillon sur 6588 : **choisir la vraie nature de la charge, puis valider** |
@@ -44,7 +45,7 @@ VE ventes, AC achats, BQ banque, CA caisse, MM Mobile Money, OD opérations dive
 | Clôture de caisse avec écart | Manquant : 6588 / 5711 ; excédent : 5711 / 7588 |
 | Paiement supprimé | Écriture supprimée si brouillon, extournée si validée |
 
-Compte de vente selon la ligne de facture : ligne libre = 706 services ; produit du catalogue ou article « produit fini » = 702 ; autre article de stock revendu = 701. Les taux de TVA viennent des documents (Facturation > Paramètres) : aucun taux n'est écrit dans le code. Les sorties de stock (consommation, vente) ne sont **pas** comptabilisées automatiquement : le stock comptable ne diminue pas tout seul. La clôture signale l'écart entre la valeur du module Stock et les comptes 31 à 38 ; une écriture de variation des stocks (603x) est à passer avec votre comptable.
+Compte de vente selon la ligne de facture pro forma : ligne libre = 706 services ; produit du catalogue ou article « produit fini » = 702 ; autre article de stock revendu = 701. Les taux de TVA viennent des documents (Facturation > Paramètres) : aucun taux n'est écrit dans le code. Les sorties de stock (consommation, vente) ne sont **pas** comptabilisées automatiquement : le stock comptable ne diminue pas tout seul. La clôture signale l'écart entre la valeur du module Stock et les comptes 31 à 38 ; une écriture de variation des stocks (603x) est à passer avec votre comptable.
 
 **TVA sur achats** : le bon de commande a un champ facultatif « TVA sur achats (%) » ; vide, aucune TVA n'est récupérée.
 
@@ -58,7 +59,7 @@ Menu Dépenses > **Nouvelle dépense** : date, libellé, compte de charge (class
 
 ## Lettrage, balance âgée, rapprochement
 
-- **Lettrage** : on associe d'une même lettre (A, B… AA) une facture et ses règlements dont les montants s'annulent, pour un même compte et un même tiers. Sélection manuelle avec écart en direct, ou « Proposer des lettrages » (même montant, référence citée, plusieurs acomptes). Un lettrage se défait ; une écriture lettrée ne s'extourne qu'après délettrage. Le lettrage partiel n'existe pas.
+- **Lettrage** : on associe d'une même lettre (A, B… AA) une facture pro forma et ses règlements dont les montants s'annulent, pour un même compte et un même tiers. Sélection manuelle avec écart en direct, ou « Proposer des lettrages » (même montant, référence citée, plusieurs acomptes). Un lettrage se défait ; une écriture lettrée ne s'extourne qu'après délettrage. Le lettrage partiel n'existe pas.
 - **Balance âgée** (clients, fournisseurs) : lignes non lettrées, règlements imputés sur les pièces les plus anciennes, tranches 0-30, 31-60, 61-90, plus de 90 jours **depuis la date de la pièce** (l'échéance n'est pas dans l'écriture).
 - **Rapprochement bancaire simple** : créer un rapprochement (compte 52/55, date et solde du relevé), importer le relevé CSV (modèle téléchargeable : `Date;Libellé;Débit;Crédit;Référence`), pointer les lignes comptables (à la main ou automatiquement par montant), contrôler l'**écart** (solde du relevé − lignes pointées), valider quand il est nul.
 
@@ -83,7 +84,7 @@ Journal, grand livre (par compte, soldes cumulés), balance générale (mouvemen
 1. `php artisan migrate`
 2. `php artisan db:seed --class=ComptaPermissionsSeeder`, `--class=ComptaPlanComptableSeeder`, `--class=ComptaDefaultsSeeder` (tous idempotents).
 3. Ouvrir l'exercice (menu Exercices), saisir les soldes d'ouverture en journal AN si besoin, vérifier **Paramètres** avec votre expert-comptable.
-4. `php artisan compta:generer` (ou `--depuis=2026-01-01`) rattrape les factures, avoirs, paiements, réceptions et mouvements de caisse existants. Idempotent : à relancer sans risque ; il retente aussi les brouillons une fois leur cause corrigée. Il est planifié chaque nuit à 02:30 (le cron `schedule:run` doit tourner, voir docs/EMAILS.md). `COMPTA_AUTO=false` suspend la comptabilisation en direct.
+4. `php artisan compta:generer` (ou `--depuis=2026-01-01`) rattrape les factures pro forma, avoirs, paiements, réceptions et mouvements de caisse existants. Idempotent : à relancer sans risque ; il retente aussi les brouillons une fois leur cause corrigée. Il est planifié chaque nuit à 02:30 (le cron `schedule:run` doit tourner, voir docs/EMAILS.md). `COMPTA_AUTO=false` suspend la comptabilisation en direct.
 5. Tests : `php artisan test --filter=Compta`.
 
 ## Limites connues

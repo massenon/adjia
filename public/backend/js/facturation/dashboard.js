@@ -21,7 +21,7 @@
             data: {
                 labels: data.mois.map(function (m) { return m.label; }),
                 datasets: [
-                    { label: 'Facturé (FCFA)', data: data.mois.map(function (m) { return m.facture; }), backgroundColor: '#986848', borderRadius: 4 },
+                    { label: 'Pro forma émises (FCFA)', data: data.mois.map(function (m) { return m.facture; }), backgroundColor: '#986848', borderRadius: 4 },
                     { label: 'Encaissé (FCFA)', data: data.mois.map(function (m) { return m.encaisse; }), backgroundColor: '#2B7A1A', borderRadius: 4 }
                 ]
             },

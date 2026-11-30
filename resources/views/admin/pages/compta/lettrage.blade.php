@@ -12,7 +12,7 @@
             <button type="submit" class="tf-btn btn-primary">Afficher</button>
             <button type="submit" name="proposer" value="1" class="tf-btn btn-stroke">Proposer des lettrages</button>
         </form>
-        <p class="tf-hint">Lettrer, c’est rapprocher une facture et ses règlements dont les montants s’annulent. Seules les lignes d’écritures validées sont proposées.</p>
+        <p class="tf-hint">Lettrer, c’est rapprocher une facture pro forma et ses règlements dont les montants s’annulent. Seules les lignes d’écritures validées sont proposées.</p>
 
         @if ($propositions !== null)
             <section class="adm-card mb-3" aria-labelledby="prop-titre">

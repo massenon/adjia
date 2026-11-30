@@ -27,6 +27,8 @@
                     <h1 id="titre">{{ $d->libelleType() }} {{ $d->numero }}</h1>
                     <span class="fc-badge {{ in_array($d->statut, ['accepte', 'payee'], true) ? 'ok' : (in_array($d->statut, ['refuse', 'expire', 'annulee'], true) ? 'ko' : '') }}">{{ $d->libelleStatut() }}</span>
                 </div>
+                @if ($mention)<p class="fc-alerte note" role="note">{{ $mention }}</p>@endif
+                @if ($acquittee)<p class="fc-alerte ok" role="status"><strong>Acquittée</strong> : reçu de paiement, sans valeur fiscale.</p>@endif
                 @if ($d->objet)<p><strong>Objet :</strong> {{ $d->objet }}</p>@endif
 
                 <div class="fc-cols">

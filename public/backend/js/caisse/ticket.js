@@ -37,7 +37,7 @@
         if (ctx.duplicata) { l.push('<div class="tk-duplicata">DUPLICATA</div>'); }
         l.push('<div class="tk-mention">Ticket de caisse — non fiscal</div>');
         if (ctx.ticketNumero) { l.push('<div class="tk-row"><span>Ticket</span><span>' + esc(ctx.ticketNumero) + '</span></div>'); }
-        if (ctx.factureNumero) { l.push('<div class="tk-row"><span>Facture</span><span>' + esc(ctx.factureNumero) + '</span></div>'); }
+        if (ctx.factureNumero) { l.push('<div class="tk-row"><span>Pro forma</span><span>' + esc(ctx.factureNumero) + '</span></div>'); }
         l.push('<div class="tk-row"><span>Date</span><span>' + esc(new Date(vente.vendu_le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })) + '</span></div>');
         l.push('<div class="tk-row"><span>Caissier</span><span>' + esc(vente.caissier) + '</span></div>');
         if (vente.client) { l.push('<div class="tk-row"><span>Client</span><span>' + esc(vente.client) + '</span></div>'); }

@@ -33,8 +33,8 @@
                     <div class="tf-field"><label for="ticket_entete">Message sous l’adresse (en-tête)</label><input id="ticket_entete" name="ticket_entete" maxlength="300" value="{{ old('ticket_entete', $valeurs['ticket_entete']) }}"></div>
                     <div class="tf-field"><label for="ticket_remerciement">Remerciement</label><input id="ticket_remerciement" name="ticket_remerciement" maxlength="200" value="{{ old('ticket_remerciement', $valeurs['ticket_remerciement']) }}"></div>
                     <div class="tf-field"><label for="ticket_pied">Pied de ticket (retours, horaires…)</label><input id="ticket_pied" name="ticket_pied" maxlength="300" value="{{ old('ticket_pied', $valeurs['ticket_pied']) }}"></div>
-                    <div class="stk-cases"><label><input type="checkbox" name="ticket_qr" value="1" @checked(old('ticket_qr', $valeurs['ticket_qr']) == '1')> Imprimer un QR code vers la facture en ligne du client</label></div>
-                    <p class="tf-hint mb-0">La raison sociale, l’adresse, l’IFU, le RCCM, le logo et la TVA viennent des paramètres de Facturation. Le ticket porte la mention « non fiscal » tant qu’aucun code e-MECeF n’est renseigné sur la facture.</p>
+                    <div class="stk-cases"><label><input type="checkbox" name="ticket_qr" value="1" @checked(old('ticket_qr', $valeurs['ticket_qr']) == '1')> Imprimer un QR code vers la facture pro forma en ligne du client</label></div>
+                    <p class="tf-hint mb-0">La raison sociale, l’adresse, l’IFU, le RCCM, le logo et la TVA viennent des paramètres de Facturation. Le ticket porte la mention « non fiscal » tant qu’aucun code e-MECeF n’est renseigné sur la facture pro forma.</p>
                 </section>
             </div>
         </div>

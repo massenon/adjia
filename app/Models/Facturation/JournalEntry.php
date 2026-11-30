@@ -13,7 +13,7 @@ class JournalEntry extends Model
         'creation' => 'Création', 'modification' => 'Modification', 'emission' => 'Émission', 'envoi' => 'Envoi par e-mail',
         'consultation' => 'Consultation par le client', 'acceptation' => 'Acceptation', 'refus' => 'Refus', 'expiration' => 'Expiration',
         'conversion' => 'Conversion', 'duplication' => 'Duplication', 'paiement' => 'Paiement enregistré',
-        'paiement_supprime' => 'Paiement supprimé', 'avoir' => 'Avoir', 'relance' => 'Relance', 'statut' => 'Changement de statut',
+        'paiement_supprime' => 'Paiement supprimé', 'avoir' => 'Avoir sur facture pro forma', 'relance' => 'Relance', 'statut' => 'Changement de statut',
     ];
 
     public $timestamps = false;

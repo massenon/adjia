@@ -31,3 +31,6 @@
         @endcan
     </ul>
 </nav>
+@if ($actif !== 'rapports')
+    <p class="cpt-mention" role="note"><strong>Générées depuis des factures pro forma.</strong> {{ \App\Support\Facturation\ProForma::BANDEAU_COMPTA }} Une facture pro forma n’est pas une pièce comptable ni fiscale et ne remplace pas la facture normalisée exigée par la réglementation béninoise pour une vente réalisée.</p>
+@endif

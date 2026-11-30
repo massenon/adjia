@@ -168,16 +168,16 @@ class DocumentService
         });
     }
 
-    /** Un avoir ne peut pas créditer plus que le solde créditable de sa facture. */
+    /** Un avoir ne peut pas créditer plus que le solde créditable de sa facture pro forma. */
     private function verifierAvoir(Document $avoir, int $total): void
     {
         $facture = $avoir->parent_id ? Document::lockForUpdate()->find($avoir->parent_id) : null;
         if ($facture === null || ! $facture->estFacture() || $facture->estBrouillon()) {
-            throw new FacturationException('Un avoir doit référencer une facture émise.');
+            throw new FacturationException('Un avoir doit référencer une facture pro forma émise.');
         }
         $deja = (int) Document::where('parent_id', $facture->id)->where('type', Document::AVOIR)->where('statut', 'emis')->sum('total_ttc');
         if ($deja + $total > $facture->total_ttc) {
-            throw new FacturationException('L’avoir dépasse le montant restant à créditer de la facture (' . Money::fcfa($facture->total_ttc - $deja) . ').');
+            throw new FacturationException('L’avoir dépasse le montant restant à créditer de la facture pro forma (' . Money::fcfa($facture->total_ttc - $deja) . ').');
         }
     }
 
@@ -237,7 +237,7 @@ class DocumentService
     public function dupliquer(Document $source, ?int $userId): Document
     {
         if ($source->estAvoir()) {
-            throw new FacturationException('Un avoir ne peut pas être dupliqué : créez-le depuis la facture.');
+            throw new FacturationException('Un avoir ne peut pas être dupliqué : créez-le depuis la facture pro forma.');
         }
         $lignes = $source->lignes->map(fn (Ligne $l) => [
             'designation' => $l->designation, 'description' => $l->description, 'quantite' => $l->quantite, 'unite' => $l->unite,

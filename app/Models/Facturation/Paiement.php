@@ -5,7 +5,7 @@ namespace App\Models\Facturation;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
-/** Encaissement (total ou partiel) d'une facture. Créé et supprimé uniquement par PaymentService. */
+/** Encaissement (total ou partiel) d'une facture pro forma. Créé et supprimé uniquement par PaymentService. */
 class Paiement extends Model
 {
     public const MODES = [

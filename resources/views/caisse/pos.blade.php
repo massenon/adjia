@@ -239,7 +239,7 @@
                 <div class="pos-champ"><label for="mvt-motif">Motif</label><input id="mvt-motif" maxlength="255" required autocomplete="off"></div>
             </div>
             <div>
-                <div class="pos-champ"><label for="mvt-just">Justificatif (n° de facture, de reçu…)</label><input id="mvt-just" maxlength="190" autocomplete="off"></div>
+                <div class="pos-champ"><label for="mvt-just">Justificatif (n° de facture pro forma, de reçu…)</label><input id="mvt-just" maxlength="190" autocomplete="off"></div>
                 <div class="pos-champ"><label for="mvt-fichier">Pièce jointe (JPG, PNG ou PDF, 2 Mo)</label><input id="mvt-fichier" type="file" accept=".jpg,.jpeg,.png,.pdf"></div>
                 <p class="pos-aide">Nécessite une connexion Internet. Dépenses et retraits sont tracés dans le journal d’audit.</p>
                 <p id="mvt-erreur" class="pos-erreur" role="alert" hidden></p>

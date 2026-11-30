@@ -8,7 +8,7 @@ use Dompdf\Options;
 use Illuminate\Support\Facades\File;
 
 /**
- * Rendu PDF (dompdf) d'un devis, d'une facture ou d'un avoir. Police DejaVu Sans, fournie avec dompdf (DM Sans n'est
+ * Rendu PDF (dompdf) d'un devis, d'une facture pro forma ou d'un avoir. Police DejaVu Sans, fournie avec dompdf (DM Sans n'est
  * disponible qu'en WOFF2, format que dompdf ne sait pas embarquer) ; texte réel, aucune ressource distante.
  */
 class PdfRenderer

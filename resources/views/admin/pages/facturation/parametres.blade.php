@@ -6,9 +6,6 @@
 @section('content')
     @include('admin.pages.facturation._nav', ['titre' => $title, 'actif' => 'parametres'])
 
-    <div class="adm-alert mb-30" role="note"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
-        <span><strong>Facturation normalisée (e-MECeF / DGI) :</strong> ce module ne s’y connecte pas. Les documents émis ici ne remplacent pas une facture normalisée. Confirmez avec votre comptable ce qui est obligatoire pour votre activité (voir docs/FACTURATION.md).</span></div>
-
     <form method="post" action="{{ route('admin.facturation.parametres.update') }}" enctype="multipart/form-data" novalidate>
         @csrf @method('PUT')
         <div class="fact-grid mb-30">
@@ -55,7 +52,7 @@
                 <h2 class="adm-card__title mt-4" id="s-num">Numérotation</h2>
                 <p class="tf-hint">Format : PRÉFIXE-ANNÉE-0001, séquentiel sans trou, par type et par année. Un changement de préfixe ne touche que les prochains documents.</p>
                 <div class="d-flex flex-wrap gap-3">
-                    @foreach ([['prefixe_devis', 'Devis'], ['prefixe_facture', 'Factures'], ['prefixe_avoir', 'Avoirs']] as [$nom, $libelle])
+                    @foreach ([['prefixe_devis', 'Devis'], ['prefixe_facture', 'Factures pro forma'], ['prefixe_avoir', 'Avoirs']] as [$nom, $libelle])
                         <div class="tf-field" style="flex:1 1 120px">
                             <label for="{{ $nom }}">{{ $libelle }}</label>
                             <input id="{{ $nom }}" name="{{ $nom }}" value="{{ $val($nom) }}" maxlength="8" required @error($nom) aria-invalid="true" aria-describedby="{{ $nom }}-e" @enderror>
@@ -69,18 +66,24 @@
                 <h2 class="adm-card__title" id="s-paiement">Encaissement</h2>
                 <div class="tf-field"><label for="coordonnees_bancaires">Coordonnées bancaires (banque, RIB / IBAN)</label><textarea id="coordonnees_bancaires" name="coordonnees_bancaires" rows="3">{{ $val('coordonnees_bancaires') }}</textarea></div>
                 <div class="tf-field"><label for="mobile_money">Mobile Money (opérateur, numéro, nom du compte)</label><textarea id="mobile_money" name="mobile_money" rows="3">{{ $val('mobile_money') }}</textarea></div>
-                <div class="tf-field"><label for="conditions_paiement">Conditions de paiement par défaut (factures)</label><textarea id="conditions_paiement" name="conditions_paiement" rows="3">{{ $val('conditions_paiement') }}</textarea></div>
+                <div class="tf-field"><label for="conditions_paiement">Conditions de paiement par défaut (factures pro forma)</label><textarea id="conditions_paiement" name="conditions_paiement" rows="3">{{ $val('conditions_paiement') }}</textarea></div>
                 <div class="tf-field"><label for="conditions_devis">Conditions par défaut (devis)</label><textarea id="conditions_devis" name="conditions_devis" rows="3">{{ $val('conditions_devis') }}</textarea></div>
             </section>
 
             <section class="adm-card span-6" aria-labelledby="s-mentions">
                 <h2 class="adm-card__title" id="s-mentions">Mentions et délais</h2>
                 <div class="tf-field">
+                    <label for="mention_pro_forma">Mention des factures pro forma (PDF, page client, reçu) *</label>
+                    <textarea id="mention_pro_forma" name="mention_pro_forma" rows="2" maxlength="500" required @error('mention_pro_forma') aria-invalid="true" aria-describedby="mention_pro_forma-e" @enderror>{{ $val('mention_pro_forma') }}</textarea>
+                    @error('mention_pro_forma')<span class="tf-error" id="mention_pro_forma-e">{{ $message }}</span>@enderror
+                    <span class="tf-hint">Imprimée de façon visible sur chaque facture pro forma. La modifier ne change que les prochains documents émis.</span>
+                </div>
+                <div class="tf-field">
                     <label for="mentions_legales">Mentions légales (pied de page des documents)</label>
                     <textarea id="mentions_legales" name="mentions_legales" rows="4">{{ $val('mentions_legales') }}</textarea>
                     <span class="tf-hint">Forme juridique, capital, pénalités de retard… à faire valider par votre comptable.</span>
                 </div>
-                @foreach ([['delai_echeance_jours', 'Délai de paiement par défaut des factures (jours)'], ['validite_devis_jours', 'Durée de validité des devis (jours)'], ['lien_validite_jours', 'Durée de validité du lien client (jours)']] as [$nom, $libelle])
+                @foreach ([['delai_echeance_jours', 'Délai de paiement par défaut des factures pro forma (jours)'], ['validite_devis_jours', 'Durée de validité des devis (jours)'], ['lien_validite_jours', 'Durée de validité du lien client (jours)']] as [$nom, $libelle])
                     <div class="tf-field">
                         <label for="{{ $nom }}">{{ $libelle }}</label>
                         <input id="{{ $nom }}" name="{{ $nom }}" inputmode="numeric" value="{{ $val($nom) }}" required @error($nom) aria-invalid="true" aria-describedby="{{ $nom }}-e" @enderror>

@@ -112,7 +112,7 @@ class Vente extends Model
         return $this->ticket_numero ?? ($this->numero_provisoire ?? ('#' . $this->id));
     }
 
-    /** valide | retour_partiel | annulee, d'après la facture liée (qui doit être chargée). */
+    /** valide | retour_partiel | annulee, d'après la facture pro forma liée (qui doit être chargée). */
     public function etat(): string
     {
         $doc = $this->document;

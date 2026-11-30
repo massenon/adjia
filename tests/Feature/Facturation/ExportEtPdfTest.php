@@ -20,7 +20,7 @@ class ExportEtPdfTest extends FacturationTestCase
             $this->assertStringStartsWith('%PDF-', $pdf);
             $this->assertStringContainsString('%%EOF', $pdf);
         }
-        $this->assertSame('FAC-' . now()->year . '-0001.pdf', $renderer->nomFichier($facture));
+        $this->assertSame('PRO-' . now()->year . '-0001.pdf', $renderer->nomFichier($facture));
     }
 
     public function test_le_pdf_est_servi_en_ligne_ou_en_telechargement_aux_admins()
@@ -71,7 +71,9 @@ class ExportEtPdfTest extends FacturationTestCase
     {
         $facture = $this->factureEmise();
         $sans = view('facturation.pdf', app(DocumentPresenter::class)->donnees($facture))->render();
-        $this->assertStringNotContainsString('MECeF', $sans);
+        $this->assertStringNotContainsString('Code MECeF', $sans);
+        $this->assertStringNotContainsString('NIM', $sans);
+        $this->assertStringNotContainsString('Identifiants de facturation normalisée', $sans);
 
         $facture->forceFill(['mecef_numero' => 'TEST-123', 'mecef_nim' => 'NIM-TEST'])->save(); // champs modifiables après émission
         $avec = view('facturation.pdf', app(DocumentPresenter::class)->donnees($facture->fresh()))->render();

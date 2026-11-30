@@ -3,12 +3,13 @@
 namespace App\Mail;
 
 use App\Models\Facturation\Document;
+use App\Services\Facturation\DocumentPresenter;
 use App\Services\Facturation\PdfRenderer;
 use App\Support\Emails\EmailBrand;
 use App\Support\Facturation\Money;
 
 /**
- * Envoi d'un devis, d'une facture ou d'un avoir (PDF joint, lien client signé), ou relance d'une facture impayée.
+ * Envoi d'un devis, d'une facture pro forma ou d'un avoir (PDF joint, lien client signé), ou relance d'une facture pro forma impayée.
  * Message de service : pas de désinscription.
  */
 class DocumentMail extends BrandedMail
@@ -29,7 +30,7 @@ class DocumentMail extends BrandedMail
     {
         $d = $this->document;
         if ($this->mode === self::RELANCE) {
-            return 'Rappel : facture ' . $d->numero . ' en attente de règlement';
+            return 'Rappel : facture pro forma ' . $d->numero . ' en attente de règlement';
         }
 
         return $d->libelleType() . ' ' . $d->numero . ' - ' . EmailBrand::current()->name;
@@ -38,7 +39,7 @@ class DocumentMail extends BrandedMail
     protected function preheader(): string
     {
         return $this->mode === self::RELANCE
-            ? 'Votre facture reste à régler : montant et coordonnées de paiement à l’intérieur.'
+            ? 'Votre facture pro forma reste à régler : montant et coordonnées de paiement à l’intérieur.'
             : 'Votre document est joint à ce message au format PDF.';
     }
 
@@ -55,6 +56,7 @@ class DocumentMail extends BrandedMail
             'montant' => Money::fcfa($this->mode === self::RELANCE ? $d->solde() : $d->total_ttc),
             'echeance' => $d->estDevis() ? $d->validite_jusqu_au?->format('d/m/Y') : $d->date_echeance?->format('d/m/Y'),
             'estDevis' => $d->estDevis(),
+            'mention' => app(DocumentPresenter::class)->mention($d),
             'ctaUrl' => $this->lien,
             'ctaLabel' => $d->estDevis() ? 'Consulter et accepter le devis' : 'Consulter la ' . mb_strtolower($d->libelleType()),
             'whatsappUrl' => $brand->whatsappUrl('Bonjour, je vous écris au sujet du document ' . $d->numero . '.'),

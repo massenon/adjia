@@ -7,6 +7,7 @@ use App\Models\Compta\Compte;
 use App\Models\Compta\Ecriture;
 use App\Models\Compta\Exercice;
 use App\Models\Compta\Journal;
+use App\Support\Facturation\ProForma;
 use Carbon\Carbon;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -22,7 +23,7 @@ use Illuminate\Support\Facades\DB;
  */
 class ReportService
 {
-    public const MENTION = 'État de gestion préliminaire, non certifié : à valider par un expert-comptable. Il ne remplace pas les états financiers SYSCOHADA ni les déclarations fiscales.';
+    public const MENTION = 'État de gestion préliminaire, non certifié : à valider par un expert-comptable. Il ne remplace pas les états financiers SYSCOHADA ni les déclarations fiscales. ' . ProForma::BANDEAU_COMPTA;
 
     public const TYPES = [
         'journal' => 'Journal', 'grand-livre' => 'Grand livre', 'balance' => 'Balance générale', 'balance-clients' => 'Balance auxiliaire clients',

@@ -21,7 +21,7 @@
         @endcan
         @can('facturation-list')
             <li><a href="{{ route('admin.facturation.documents.index', 'devis') }}" @if ($actif === 'devis') aria-current="page" @endif>Devis</a></li>
-            <li><a href="{{ route('admin.facturation.documents.index', 'factures') }}" @if ($actif === 'factures') aria-current="page" @endif>Factures</a></li>
+            <li><a href="{{ route('admin.facturation.documents.index', 'factures') }}" @if ($actif === 'factures') aria-current="page" @endif>Factures pro forma</a></li>
             <li><a href="{{ route('admin.facturation.documents.index', 'avoirs') }}" @if ($actif === 'avoirs') aria-current="page" @endif>Avoirs</a></li>
         @endcan
         @can('facturation-settings')
@@ -29,3 +29,5 @@
         @endcan
     </ul>
 </nav>
+<div class="adm-alert my-3" role="note"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+    <span><strong>Factures pro forma :</strong> les documents émis par ce module sont des documents commerciaux. Ils ne sont ni des factures normalisées (e-MECeF / DGI), ni des pièces comptables ou fiscales, et ne remplacent pas la facture normalisée exigée par la réglementation béninoise pour une vente réalisée. Cette décision est assumée par ADJIA Company et à confirmer avec votre comptable (voir docs/FACTURATION.md).</span></div>

@@ -8,13 +8,14 @@ use App\Models\Crm\Client;
 use App\Models\Crm\Opportunite;
 use App\Models\DevisDemande;
 use App\Models\User;
+use App\Support\Facturation\ProForma;
 use App\Support\Crm\PhoneNumber;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 /**
- * Devis, facture ou avoir. Un document n'est librement modifiable qu'à l'état de brouillon : dès qu'il est émis
+ * Devis, facture (pro forma : le type technique reste « facture ») ou avoir. Un document n'est librement modifiable qu'à l'état de brouillon : dès qu'il est émis
  * (numéro attribué), seuls le statut, les montants encaissés et quelques horodatages peuvent encore changer.
  */
 class Document extends Model
@@ -23,7 +24,7 @@ class Document extends Model
     public const FACTURE = 'facture';
     public const AVOIR = 'avoir';
 
-    public const TYPES = [self::DEVIS => 'Devis', self::FACTURE => 'Facture', self::AVOIR => 'Avoir'];
+    public const TYPES = [self::DEVIS => 'Devis', self::FACTURE => ProForma::LIBELLE, self::AVOIR => ProForma::LIBELLE_AVOIR];
 
     /** Segment d'URL (pluriel) => type. */
     public const SEGMENTS = ['devis' => self::DEVIS, 'factures' => self::FACTURE, 'avoirs' => self::AVOIR];
@@ -32,7 +33,7 @@ class Document extends Model
 
     public const STATUTS = [
         self::DEVIS => ['brouillon' => 'Brouillon', 'envoye' => 'Envoyé', 'accepte' => 'Accepté', 'refuse' => 'Refusé', 'expire' => 'Expiré'],
-        self::FACTURE => ['brouillon' => 'Brouillon', 'emise' => 'Émise', 'partiellement_payee' => 'Partiellement payée', 'payee' => 'Payée', 'annulee' => 'Annulée par avoir'],
+        self::FACTURE => ['brouillon' => 'Brouillon', 'emise' => 'Émise', 'partiellement_payee' => 'Partiellement payée', 'payee' => ProForma::ACQUITTEE, 'annulee' => 'Annulée'],
         self::AVOIR => ['brouillon' => 'Brouillon', 'emis' => 'Émis'],
     ];
 
@@ -84,13 +85,13 @@ class Document extends Model
                 return;
             }
             if (array_diff(array_keys($d->getDirty()), self::MUTABLES) !== []) {
-                throw new DocumentImmuableException('Ce document est émis : il ne peut plus être modifié. Corrigez-le par un avoir.');
+                throw new DocumentImmuableException('Ce document est émis : il ne peut plus être modifié. Corrigez-le par un avoir sur facture pro forma.');
             }
         });
 
         static::deleting(function (self $d) {
             if ($d->getOriginal('statut') !== self::BROUILLON || $d->numero !== null) {
-                throw new DocumentImmuableException('Un document émis ne peut pas être supprimé. Annulez une facture par un avoir.');
+                throw new DocumentImmuableException('Un document émis ne peut pas être supprimé. Annulez une facture pro forma par un avoir.');
             }
         });
     }
@@ -155,6 +156,12 @@ class Document extends Model
         return $this->type === self::FACTURE;
     }
 
+    /** Facture pro forma ou avoir sur facture pro forma : documents qui portent la mention « non valable comme facture normalisée ». */
+    public function estProForma(): bool
+    {
+        return $this->estFacture() || $this->estAvoir();
+    }
+
     public function estAvoir(): bool
     {
         return $this->type === self::AVOIR;
@@ -181,7 +188,7 @@ class Document extends Model
         return $this->numero ?? ('Brouillon (' . Str::lower($this->libelleType()) . ')');
     }
 
-    /** Solde restant dû d'une facture (négatif : trop-perçu à rembourser après un avoir). */
+    /** Solde restant dû d'une facture pro forma (négatif : trop-perçu à rembourser après un avoir). */
     public function solde(): int
     {
         return $this->total_ttc - $this->montant_avoirs - $this->montant_paye;
@@ -206,7 +213,7 @@ class Document extends Model
         return $this->estDevis() && $this->statut === 'envoye' && ! $this->estPerime();
     }
 
-    /** Factures à encaisser (émises ou partiellement payées). */
+    /** Factures pro forma à encaisser (émises ou partiellement payées). */
     public function scopeAEncaisser(Builder $q): Builder
     {
         return $q->where('type', self::FACTURE)->whereIn('statut', ['emise', 'partiellement_payee']);

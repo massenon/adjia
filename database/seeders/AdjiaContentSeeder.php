@@ -127,10 +127,10 @@ class AdjiaContentSeeder extends Seeder
             ["Quels matériaux pouvez-vous découper ou graver ?", "Bois, MDF, contreplaqué, acrylique, plexiglass, cuir, verre (gravure), carton et certains métaux pour le marquage. Contactez-nous pour valider un matériau précis."],
             ["Quels sont vos délais de fabrication ?", "De 48 h pour un article simple à 7 jours ouvrés pour une série ou une pièce complexe. Le délai exact figure dans votre devis et dépend de la quantité et de la finition."],
             ["Puis-je commander une seule pièce ?", "Oui. L'impression à la demande permet de produire un exemplaire unique comme une série, sans minimum de commande."],
-            ["Comment puis-je payer ?", "Paiement sécurisé en ligne par FedaPay ou KKiaPay (Mobile Money, cartes), ou commande confirmée via WhatsApp avec acompte. Une facture PDF vous est remise."],
+            ["Comment puis-je payer ?", "Paiement sécurisé en ligne par FedaPay ou KKiaPay (Mobile Money, cartes), ou commande confirmée via WhatsApp avec acompte. Une facture pro forma vous est remise."],
             ["Livrez-vous partout ?", "Nous livrons depuis Abomey-Calavi vers Cotonou et dans tout le Bénin, avec des expéditions possibles vers d'autres pays de la sous-région. Les frais sont indiqués avant validation."],
             ["Puis-je modifier ou annuler ma commande ?", "Une commande peut être modifiée ou annulée tant que la fabrication n'a pas commencé. Passé ce stade, la pièce étant personnalisée, nous étudions chaque cas avec vous."],
-            ["Proposez-vous des tarifs pour les entreprises et les revendeurs ?", "Oui : remises sur volume, facturation professionnelle et suivi dédié pour les enseignes, trophées, goodies et cadeaux d'entreprise."],
+            ["Proposez-vous des tarifs pour les entreprises et les revendeurs ?", "Oui : remises sur volume, devis détaillé et facture pro forma, suivi dédié pour les enseignes, trophées, goodies et cadeaux d'entreprise."],
         ];
         foreach ($faqs as [$q, $a]) {
             DB::table('faqs')->updateOrInsert(

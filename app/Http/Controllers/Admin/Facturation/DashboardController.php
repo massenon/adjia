@@ -17,7 +17,7 @@ class DashboardController extends Controller
         $debut = $periode === 'annee' ? now()->startOfYear() : now()->subDays((int) $periode - 1)->startOfDay();
 
         return view('admin.pages.facturation.dashboard', [
-            'title' => 'Facturation',
+            'title' => 'Facturation pro forma',
             'periode' => $periode,
             'periodes' => self::PERIODES,
             'kpis' => $stats->tableauDeBord($debut, $fin),

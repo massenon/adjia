@@ -140,7 +140,8 @@ class AutorisationEtEcransTest extends ComptaTestCase
         foreach (['dashboard', 'plan.index', 'ecritures.index', 'ecritures.create', 'lettrage.index', 'rapprochements.index', 'depenses.index', 'exercices.index', 'rapports.index', 'parametres.edit'] as $nom) {
             $this->get(route('admin.compta.' . $nom))->assertOk();
         }
-        $this->get(route('admin.compta.dashboard'))->assertSee('préliminaires', false)->assertSee('Créances clients');
+        $this->get(route('admin.compta.dashboard'))->assertSee('préliminaires', false)->assertSee('Créances clients')->assertSee('Générées depuis des factures pro forma')->assertSee('ne remplace pas la facture normalisée', false);
+        $this->get(route('admin.compta.rapports.index'))->assertSee('factures pro forma', false);
         $this->get(route('admin.compta.plan.index', ['q' => 'Clients']))->assertSee('4111');
         $this->get(route('admin.compta.ecritures.show', Ecriture::first()))->assertOk();
         $this->get(route('admin.compta.rapprochements.show', Rapprochement::create(['compte_id' => Compte::where('code', '521')->value('id'), 'date_releve' => today(), 'solde_releve' => 0])))->assertOk();

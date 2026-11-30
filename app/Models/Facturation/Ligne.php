@@ -20,7 +20,7 @@ class Ligne extends Model
         $garde = function (self $ligne) {
             $document = $ligne->relationLoaded('document') ? $ligne->document : $ligne->document()->first();
             if ($document !== null && $document->getOriginal('statut') !== Document::BROUILLON) {
-                throw new DocumentImmuableException('Les lignes d’un document émis ne peuvent plus être modifiées. Corrigez-le par un avoir.');
+                throw new DocumentImmuableException('Les lignes d’un document émis ne peuvent plus être modifiées. Corrigez-le par un avoir sur facture pro forma.');
             }
         };
         static::creating($garde);

@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  */
 class CaisseCsvExporter
 {
-    private const ENTETES_VENTES = ['Ticket', 'Facture', 'Date', 'Point de vente', 'Caissier', 'Client', 'Total HT (FCFA)', 'TVA (FCFA)', 'Total TTC (FCFA)', 'Remises (FCFA)', 'Paiements', 'Statut', 'Hors ligne'];
+    private const ENTETES_VENTES = ['Ticket', 'Facture pro forma', 'Date', 'Point de vente', 'Caissier', 'Client', 'Total HT (FCFA)', 'TVA (FCFA)', 'Total TTC (FCFA)', 'Remises (FCFA)', 'Paiements', 'Statut', 'Hors ligne'];
 
     private const ENTETES_SESSIONS = ['Z', 'Point de vente', 'Caissier', 'Ouverture', 'Clôture', 'Fond de caisse (FCFA)', 'Ventes', 'Total TTC (FCFA)', 'Espèces théoriques (FCFA)', 'Espèces comptées (FCFA)', 'Écart (FCFA)', 'Statut'];
 

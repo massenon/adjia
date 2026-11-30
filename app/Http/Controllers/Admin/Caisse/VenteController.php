@@ -78,7 +78,7 @@ class VenteController extends Controller
         ]);
     }
 
-    /** Redirige vers wa.me avec le message pré-rempli (résumé et lien signé vers la facture). */
+    /** Redirige vers wa.me avec le message pré-rempli (résumé et lien signé vers la facture pro forma). */
     public function whatsapp(Request $request, Vente $vente, ReceiptRenderer $recus)
     {
         $this->authorize('view', $vente);

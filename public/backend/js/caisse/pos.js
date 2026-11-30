@@ -341,7 +341,7 @@
         var res = d.resultat;
         var ap = d.apercu;
         $('suc-resume').innerHTML = res
-            ? 'Ticket <strong>' + esc(res.ticket_numero) + '</strong> · facture <strong>' + esc(res.facture_numero) + '</strong> · ' + esc(fcfa(res.total_ttc))
+            ? 'Ticket <strong>' + esc(res.ticket_numero) + '</strong> · facture pro forma <strong>' + esc(res.facture_numero) + '</strong> · ' + esc(fcfa(res.total_ttc))
             : (d.erreur ? '<strong>Vente refusée par le serveur</strong> : ' + esc(d.erreur) + ' Elle reste visible dans « Ventes de cet appareil ».' : 'Vente enregistrée <strong>hors ligne</strong> sur cet appareil (n° provisoire <strong>' + esc(ap.numero_provisoire) + '</strong>) : ' + esc(fcfa(ap.totaux.totalTtc)) + '. Elle sera envoyée dès le retour du réseau.');
         $('suc-rendu').hidden = !(ap.rendu > 0);
         $('suc-rendu').textContent = 'Monnaie à rendre : ' + fcfa(ap.rendu);

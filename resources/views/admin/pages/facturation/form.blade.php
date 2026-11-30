@@ -50,7 +50,7 @@
                                     <option value="">Choisir une commande</option>
                                     @foreach ($sources['commandes'] as $o)<option value="{{ $o->id }}">n° {{ $o->Order_Number ?: $o->id }} · {{ $o->created_at?->format('d/m/Y') }} · {{ \App\Support\Facturation\Money::fcfa((int) round($o->Grand_Total)) }}</option>@endforeach
                                 </select></div>
-                            <button class="tf-btn btn-stroke btn-sm" type="submit">Créer la facture</button>
+                            <button class="tf-btn btn-stroke btn-sm" type="submit">Créer la facture pro forma</button>
                         </form>
                     @endif
                 </div>

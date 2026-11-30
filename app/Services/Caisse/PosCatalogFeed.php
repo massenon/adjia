@@ -75,7 +75,7 @@ class PosCatalogFeed
     }
 
     /**
-     * Paramètres d'affichage : société (déjà publique sur les factures), TVA, modes d'encaissement, plafonds de remise.
+     * Paramètres d'affichage : société (déjà publique sur les factures pro forma), TVA, modes d'encaissement, plafonds de remise.
      *
      * @return array<string, mixed>
      */

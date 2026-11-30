@@ -23,7 +23,7 @@ class NumerotationTest extends FacturationTestCase
             $numeros[] = $service->emettre($this->brouillon($type), null)->numero;
         }
 
-        $this->assertSame(['FAC-2026-0001', 'FAC-2026-0002', 'DEV-2026-0001', 'FAC-2026-0003', 'DEV-2026-0002'], $numeros);
+        $this->assertSame(['PRO-2026-0001', 'PRO-2026-0002', 'DEV-2026-0001', 'PRO-2026-0003', 'DEV-2026-0002'], $numeros);
     }
 
     public function test_un_brouillon_n_a_pas_de_numero_et_sa_suppression_ne_laisse_pas_de_trou()
@@ -32,15 +32,15 @@ class NumerotationTest extends FacturationTestCase
         $this->assertNull($brouillon->numero);
         app(DocumentService::class)->supprimerBrouillon($brouillon);
 
-        $this->assertSame('FAC-' . now()->year . '-0001', app(DocumentService::class)->emettre($this->brouillon(), null)->numero);
+        $this->assertSame('PRO-' . now()->year . '-0001', app(DocumentService::class)->emettre($this->brouillon(), null)->numero);
     }
 
     public function test_la_numerotation_repart_de_un_chaque_annee()
     {
         Carbon::setTestNow('2026-12-31 23:00:00');
-        $this->assertSame('FAC-2026-0001', app(DocumentService::class)->emettre($this->brouillon(), null)->numero);
+        $this->assertSame('PRO-2026-0001', app(DocumentService::class)->emettre($this->brouillon(), null)->numero);
         Carbon::setTestNow('2027-01-01 08:00:00');
-        $this->assertSame('FAC-2027-0001', app(DocumentService::class)->emettre($this->brouillon(), null)->numero);
+        $this->assertSame('PRO-2027-0001', app(DocumentService::class)->emettre($this->brouillon(), null)->numero);
         $this->assertSame('AV-2027-0001', DB::transaction(fn () => app(NumberingService::class)->prochain('avoir', 2027)['numero']));
     }
 

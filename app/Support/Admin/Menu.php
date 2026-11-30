@@ -52,7 +52,7 @@ class Menu
 
             ['id' => 'ventes', 'label' => 'Ventes', 'icon' => 'fa-cart-shopping', 'items' => [
                 ['label' => 'Commandes', 'route' => 'admin.orders', 'params' => ['all'], 'can' => ['order-list'], 'match' => ['admin.orders', 'admin.order.*', 'admin.order_*', 'admin.digital_product_send'], 'children' => $children(self::ORDER_STATUSES, 'admin.orders')],
-                ['label' => 'Facturation', 'route' => 'admin.facturation.dashboard', 'can' => ['facturation-dashboard', 'facturation-list'], 'match' => ['admin.facturation.*']],
+                ['label' => 'Facturation pro forma', 'route' => 'admin.facturation.dashboard', 'can' => ['facturation-dashboard', 'facturation-list'], 'match' => ['admin.facturation.*']],
                 ['label' => 'Caisse', 'route' => 'admin.caisse.dashboard', 'can' => ['caisse-voir', 'caisse-vendre', 'caisse-rapports'], 'match' => ['admin.caisse.*']],
                 ['label' => 'Transactions', 'route' => 'admin.transactions', 'can' => ['transaction-list'], 'match' => ['admin.transactions']],
                 ['label' => 'Passerelles de paiement', 'route' => 'admin.payment_gateway_list', 'can' => ['payment-gateway-list'], 'match' => ['admin.payment_gateway_*']],

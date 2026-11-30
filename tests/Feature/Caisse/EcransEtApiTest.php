@@ -52,6 +52,7 @@ class EcransEtApiTest extends CaisseTestCase
         $this->assertStringContainsString($vente->ticket_numero, $html);
         $this->assertStringContainsString($vente->document->numero, $html);
         $this->assertStringContainsString('size: 80mm auto', $html);
+        $this->assertStringContainsString('Pro forma', $html);
         $this->assertStringNotContainsString('DUPLICATA', $html);
 
         $dupli = $this->get(route('admin.caisse.ventes.ticket', ['vente' => $vente, 'duplicata' => 1]))->assertOk()->getContent();
@@ -87,6 +88,12 @@ class EcransEtApiTest extends CaisseTestCase
 
         $mail = new RecuCaisseMail($vente->load('document', 'lignes', 'paiements', 'pointVente'), 'https://exemple.test/lien');
         $this->assertStringContainsString('Merci pour votre achat', $mail->render());
+        $this->assertStringContainsString(e(\App\Support\Facturation\ProForma::MENTION), $mail->render());
+
+        $recu = view('caisse.recu-pdf', app(\App\Services\Caisse\ReceiptRenderer::class)->donnees($vente))->render();
+        $this->assertStringContainsString(e(\App\Support\Facturation\ProForma::MENTION), $recu);
+        $this->assertStringContainsString('Facture pro forma ' . $vente->document->numero, $recu);
+        $this->assertStringContainsString('Acquittée', $recu);
 
         Mail::fake();
         $this->post(route('admin.caisse.ventes.email', $vente), ['email' => 'awa@exemple.test'])->assertRedirect()->assertSessionHas('success');
@@ -104,7 +111,7 @@ class EcransEtApiTest extends CaisseTestCase
         $this->assertStringStartsWith("\xEF\xBB\xBF", $csv);
         $this->assertStringContainsString("'=HYPERLINK(", $csv);
         $this->assertStringNotContainsString(";=HYPERLINK", $csv);
-        $this->assertStringContainsString('Ticket;Facture;Date', $csv);
+        $this->assertStringContainsString('Ticket;"Facture pro forma";Date', $csv);
 
         $z = app(CashSessionService::class)->cloturer($session, $this->caissier, 20000, null);
         $this->assertStringContainsString("'=HYPERLINK(", $this->get(route('admin.caisse.sessions.csv', $z))->streamedContent());

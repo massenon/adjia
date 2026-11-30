@@ -15,7 +15,7 @@ Pour mettre le site en ligne, commencez par **[DEPLOIEMENT.md](DEPLOIEMENT.md)**
 | CRM | Clients, interactions, opportunités, relances, import de contacts | [CRM.md](CRM.md) | `app/Services/Crm`, `app/Support/Crm`, `config/crm.php`, `routes/admin/crm.php` |
 | E-mails et relances de panier | Messages transactionnels, paniers abandonnés, désinscription | [EMAILS.md](EMAILS.md) | `app/Mail`, `app/Services/Emails`, `routes/emails.php` |
 | Avis clients | Collecte, modération, demandes après livraison | [AVIS.md](AVIS.md) | `app/Services/Reviews`, `app/Http/Controllers/Admin/ReviewController.php` |
-| Facturation | Devis, factures, avoirs, PDF, liens clients, paiements | [FACTURATION.md](FACTURATION.md) | `app/Services/Facturation`, `routes/facturation.php`, `routes/admin/facturation.php` |
+| Facturation | Devis, factures pro forma, avoirs, PDF, liens clients, paiements | [FACTURATION.md](FACTURATION.md) | `app/Services/Facturation`, `routes/facturation.php`, `routes/admin/facturation.php` |
 | Stock et achats | Articles, fournisseurs, bons de commande, inventaires, fabrication | [STOCK.md](STOCK.md) | `app/Services/Stock`, `app/Models/Stock`, `routes/admin/stock.php` |
 | Caisse (point de vente) | Caisse en ligne et hors ligne (PWA), sessions, tickets | [CAISSE.md](CAISSE.md) | `app/Services/Caisse`, `resources/views/caisse`, `routes/admin/caisse.php`, `tests/js` |
 | Comptabilité SYSCOHADA | Plan comptable, journaux, écritures automatiques, clôture, FEC | [COMPTABILITE.md](COMPTABILITE.md) | `app/Services/Compta`, `config/compta.php`, `routes/admin/comptabilite.php` |

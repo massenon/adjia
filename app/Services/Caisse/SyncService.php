@@ -11,7 +11,7 @@ use Throwable;
 /**
  * Réception des ventes envoyées par l'appareil (en ligne comme hors ligne). Chaque vente est traitée dans sa propre transaction :
  * une vente en erreur n'empêche pas les autres, et le rapport détaille le sort de chacune. Idempotent : un UUID déjà enregistré
- * renvoie la même vente (statut « doublon »), sans nouveau ticket, nouvelle facture ni nouveau paiement.
+ * renvoie la même vente (statut « doublon »), sans nouveau ticket, nouvelle facture pro forma ni nouveau paiement.
  */
 class SyncService
 {

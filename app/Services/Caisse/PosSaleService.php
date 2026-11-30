@@ -150,7 +150,7 @@ class PosSaleService
     }
 
     /**
-     * @return array{0: array<int, array<string, mixed>>, 1: int} lignes de facture (avec clé « type »), nombre de lignes remisées
+     * @return array{0: array<int, array<string, mixed>>, 1: int} lignes de facture pro forma (avec clé « type »), nombre de lignes remisées
      */
     private function lignes(array $entrees, bool $horsLigne, User $user, array &$avertissements): array
     {
@@ -373,7 +373,7 @@ class PosSaleService
         }
     }
 
-    /** Enregistre chaque paiement dans la facture (Facturation) et dans la vente. */
+    /** Enregistre chaque paiement dans la facture pro forma (Facturation) et dans la vente. */
     private function encaisser(Vente $vente, Document $facture, array $lignes, User $user): void
     {
         foreach ($lignes as $p) {

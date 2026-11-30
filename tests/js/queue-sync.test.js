@@ -24,7 +24,7 @@ function faux() {
             if (s.refuser.has(v.uuid)) { return { uuid: v.uuid, statut: 'erreur', erreur: 'Paiement insuffisant.', reessayer: false }; }
             if (s.vues.has(v.uuid)) { return { ...s.vues.get(v.uuid), statut: 'doublon' }; }
             const k = s.vues.size + 1;
-            const r = { uuid: v.uuid, statut: 'ok', vente_id: k, ticket_numero: 'TK-2026-' + String(k).padStart(4, '0'), facture_numero: 'FAC-2026-' + String(k).padStart(4, '0') };
+            const r = { uuid: v.uuid, statut: 'ok', vente_id: k, ticket_numero: 'TK-2026-' + String(k).padStart(4, '0'), facture_numero: 'PRO-2026-' + String(k).padStart(4, '0') };
             s.vues.set(v.uuid, r);
             return r;
         });

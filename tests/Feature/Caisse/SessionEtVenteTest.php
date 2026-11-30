@@ -99,7 +99,7 @@ class SessionEtVenteTest extends CaisseTestCase
         $this->assertMatchesRegularExpression('/^TK-\d{4}-0001$/', $vente->ticket_numero);
         $facture = $vente->document;
         $this->assertSame('payee', $facture->statut);
-        $this->assertMatchesRegularExpression('/^FAC-\d{4}-0001$/', $facture->numero);
+        $this->assertMatchesRegularExpression('/^PRO-\d{4}-0001$/', $facture->numero);
         $this->assertSame(11800, $facture->montant_paye);
         $this->assertSame([['especes', 11800]], $facture->paiements->map(fn ($p) => [$p->mode, $p->montant])->all());
         $this->assertSame(11800, $vente->paiements->first()->montant);

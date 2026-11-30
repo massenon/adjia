@@ -504,10 +504,18 @@ Avant d'ouvrir : clés **live** dans `.env` (`FEDAPAY_ENV=live`, `KKIAPAY_SANDBO
 
 ## 14. Comptes à traiter
 
-La base importée de production contient des comptes de démonstration du thème. **La commande de contrôle les repère** (par identifiant interne, sans jamais afficher d'adresse ni de mot de passe). À traiter **avant l'ouverture** :
+La base importée de production contient des comptes de démonstration du thème (adresses `admin@gmail.com`, `superadmin@gmail.com`, `user1@gmail.com` à `user4@gmail.com`, noms « John Doe », « William Smith » et « Roger Rover », et la table `admins` du thème, qui ne sert pas à la connexion). **Décision du client : on les supprime et on crée un compte administrateur.** Les commandes ci-dessous désignent les comptes par identifiant interne, sans jamais afficher d'adresse ni de mot de passe. À faire **avant l'ouverture**, dans cet ordre :
 
-- [ ] **Administrateurs : changer le mot de passe** de chaque compte (profil admin) pour un mot de passe long et unique. La commande teste les mots de passe les plus courants sur les comptes administrateurs et signale en `BLOQUANT` les comptes concernés (identifiant interne seulement). Le contrôle porte sur la table `users` (colonne `is_admin`) **et** sur la table `admins` du thème d'origine.
-- [ ] **Supprimer ou neutraliser** les comptes de démonstration : adresses `admin@gmail.com`, `superadmin@gmail.com`, `user1@gmail.com` à `user4@gmail.com`, noms « John Doe », « William Smith » et « Roger Rover ». D'abord vérifier qu'ils n'ont ni commande ni document : `php artisan tinker` puis `App\Models\Admin\Order::whereIn('user_id', [IDENTIFIANTS])->count()`. Sans historique : suppression depuis l'administration (gestion des utilisateurs). Avec historique : changer l'adresse e-mail et le mot de passe, ou mettre `status` à 0.
+1. **Sauvegarder la base** (`mysqldump`, voir la section 15).
+2. **Créer votre administrateur** (rôle Super Admin, toutes les permissions des modules) : `php artisan adjia:creer-admin votre-adresse@exemple.bj --nom="Prénom Nom"`. Le mot de passe n'est **jamais** passé en argument (historique du shell) : il est saisi deux fois en masqué (12 caractères minimum, majuscule, minuscule, chiffre, symbole, pas un mot de passe courant), ou généré avec `--generer` (affiché une seule fois, à noter dans un gestionnaire de mots de passe puis à changer). Sans terminal interactif, `--generer` est obligatoire. Pour promouvoir un compte existant : `--promouvoir` (son mot de passe est conservé). L'action est inscrite dans le journal Laravel sans aucun secret.
+3. **Se connecter avec ce compte** à l'administration et vérifier l'accès aux modules.
+4. **Lister les comptes de démonstration** (lecture seule) : `php artisan adjia:comptes-demo`.
+5. **Les supprimer** : `php artisan adjia:supprimer-comptes-demo --dry-run` (simulation), puis `php artisan adjia:supprimer-comptes-demo --confirmer`. La suppression se fait dans une transaction, avec leurs données liées (favoris, comparaisons, avis, commentaires, jetons d'accès, rôles et permissions). Garde-fous : elle est refusée si elle supprimerait le **dernier administrateur actif** (d'où l'étape 2), et un compte ayant des **commandes, devis, factures pro forma ou ventes** (ou un historique lié : articles, comptabilité, clients CRM) n'est jamais effacé : il est listé avec son motif et ignoré. Pour ceux-là, changer l'adresse et le mot de passe, ou mettre `status` à 0.
+6. **Relancer le contrôle** : `php artisan adjia:verifier-production` (les contrôles « Compte administrateur de démonstration » et « Comptes clients de démonstration » doivent passer au vert).
+
+Les autres points :
+
+- [ ] **Administrateurs : mot de passe robuste** pour chaque compte (profil admin). La commande de contrôle teste les mots de passe les plus courants sur les comptes administrateurs et signale en `BLOQUANT` les comptes concernés (identifiant interne seulement).
 - [ ] Vérifier que le **gérant** a bien le rôle **Super Admin** (les permissions des modules lui sont attribuées par les seeders) et créer les comptes des collaborateurs avec des rôles limités (caissier, comptable, magasinier).
 - [ ] Supprimer les **faux témoignages** (texte arabe) et les **avis** des comptes de démonstration, depuis l'administration (voir la section 7, `RemoveDemoSocialProofSeeder`).
 
@@ -667,14 +675,14 @@ Cochez chaque case, dans l'ordre.
 - [ ] FedaPay : clés live, `FEDAPAY_ENV=live`, webhook déclaré (`/webhooks/fedapay`) avec son secret
 - [ ] KKiaPay : clés live, `KKIAPAY_SANDBOX=false`, webhook déclaré (`/webhooks/kkiapay`) avec le même secret
 - [ ] Un paiement réel de faible montant vérifié de bout en bout
-- [ ] Facturation : IFU, RCCM et mentions légales saisis (Administration > Facturation > Paramètres) ; logo, coordonnées bancaires et Mobile Money
+- [ ] Facturation pro forma : mention des factures pro forma, mentions légales, logo, coordonnées bancaires et Mobile Money saisis (Administration > Facturation pro forma > Paramètres) ; **décision « pro forma au lieu de la facture normalisée e-MECeF » confirmée avec le comptable** (une facture pro forma n'est ni une pièce comptable ni fiscale)
 - [ ] Adresse de réception des alertes de stock renseignée ; réglages de contact (appel, WhatsApp, e-mail, adresse) vérifiés
 - [ ] Cron `* * * * * php artisan schedule:run` installé
 - [ ] Clé IA facultative : décidée (présente ou volontairement absente)
 
 **Comptes et données**
 - [ ] Mot de passe de chaque administrateur changé
-- [ ] Comptes de démonstration supprimés ou neutralisés ; faux témoignages et avis de démonstration supprimés
+- [ ] Administrateur créé (`adjia:creer-admin`), comptes de démonstration supprimés (`adjia:supprimer-comptes-demo`) ou neutralisés ; faux témoignages et avis de démonstration supprimés
 - [ ] Comptes des collaborateurs créés avec les bons rôles
 - [ ] Page « Politique de confidentialité » à jour
 

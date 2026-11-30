@@ -121,8 +121,8 @@ class AutorisationTest extends FacturationTestCase
     {
         $menu = fn ($user) => collect((new Menu())->build($user, Request::create('/')))->pluck('items')->flatten(1)->pluck('label');
 
-        $this->assertTrue($menu($this->adminFacturation())->contains('Facturation'));
-        $this->assertFalse($menu($this->adminAvec(['product-list']))->contains('Facturation'));
+        $this->assertTrue($menu($this->adminFacturation())->contains('Facturation pro forma'));
+        $this->assertFalse($menu($this->adminAvec(['product-list']))->contains('Facturation pro forma'));
     }
 
     public function test_les_seeders_sont_idempotents()

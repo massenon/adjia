@@ -1,4 +1,4 @@
-{{-- Modale XL à deux colonnes : récapitulatif de la facture, puis formulaire d'encaissement. $document, $modes, $montants --}}
+{{-- Modale XL à deux colonnes : récapitulatif de la facture pro forma, puis formulaire d'encaissement. $document, $modes, $montants --}}
 @php $ouvrir = $errors->any() && old('mode') !== null; @endphp
 <div class="modal fade" id="modal-paiement" tabindex="-1" aria-labelledby="modal-paiement-titre" aria-hidden="true" @if ($ouvrir) data-ouvrir-erreur @endif>
     <div class="modal-dialog modal-xl modal-dialog-scrollable modal-dialog-centered">
@@ -12,7 +12,7 @@
                 <div class="modal-body">
                     <div class="fact-modal-cols">
                         <section aria-labelledby="pay-resume">
-                            <h3 class="h6 mb-3" id="pay-resume">Situation de la facture</h3>
+                            <h3 class="h6 mb-3" id="pay-resume">Situation de la facture pro forma</h3>
                             <div class="fact-modal-resume">
                                 <p class="mb-1 text-muted">Reste à payer</p>
                                 <p class="fact-solde mb-3">{{ $montants['solde'] }}</p>
@@ -32,7 +32,7 @@
                                 <label for="p-montant">Montant (FCFA) *</label>
                                 <input id="p-montant" name="montant" inputmode="numeric" value="{{ old('montant', $document->solde()) }}" required @error('montant') aria-invalid="true" aria-describedby="p-montant-e" @enderror>
                                 @error('montant')<span class="tf-error" id="p-montant-e">{{ $message }}</span>@enderror
-                                <span class="tf-hint"><button type="button" class="btn btn-link p-0" data-montant-solde="{{ $document->solde() }}">Solder la facture</button></span>
+                                <span class="tf-hint"><button type="button" class="btn btn-link p-0" data-montant-solde="{{ $document->solde() }}">Solder la facture pro forma</button></span>
                             </div>
                             <div class="tf-field">
                                 <label for="p-date">Date du paiement *</label>

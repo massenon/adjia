@@ -1,10 +1,10 @@
-{{-- Création d'un avoir (total ou partiel) sur une facture émise. $document, $restants (id de ligne => quantité encore créditable) --}}
+{{-- Création d'un avoir (total ou partiel) sur une facture pro forma émise. $document, $restants (id de ligne => quantité encore créditable) --}}
 @php $ouvrir = $errors->has('motif') || $errors->has('quantites.*'); @endphp
 <div class="modal fade" id="modal-avoir" tabindex="-1" aria-labelledby="modal-avoir-titre" aria-hidden="true" @if ($ouvrir) data-ouvrir-erreur @endif>
     <div class="modal-dialog modal-xl modal-dialog-scrollable modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title h5" id="modal-avoir-titre">Créer un avoir sur la facture {{ $document->numero }}</h2>
+                <h2 class="modal-title h5" id="modal-avoir-titre">Créer un avoir sur la facture pro forma {{ $document->numero }}</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
             </div>
             <form method="post" action="{{ route('admin.facturation.documents.avoir', $document) }}" id="form-avoir" novalidate>
@@ -23,7 +23,7 @@
                                 <input id="av-motif" name="motif" maxlength="255" value="{{ old('motif') }}" required @error('motif') aria-invalid="true" aria-describedby="av-motif-e" @enderror>
                                 @error('motif')<span class="tf-error" id="av-motif-e">{{ $message }}</span>@enderror
                             </div>
-                            <p class="adm-note">L’avoir est créé en brouillon : vérifiez-le puis émettez-le. Une fois émis, la facture d’origine reste inchangée et son solde est ajusté automatiquement.</p>
+                            <p class="adm-note">L’avoir est créé en brouillon : vérifiez-le puis émettez-le. Une fois émis, la facture pro forma d’origine reste inchangée et son solde est ajusté automatiquement.</p>
                         </section>
                         <section aria-labelledby="av-lignes" id="av-zone-lignes" hidden>
                             <h3 class="h6 mb-3" id="av-lignes">Quantités à créditer</h3>

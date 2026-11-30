@@ -15,6 +15,7 @@ use App\Services\Facturation\LienClient;
 use App\Services\Facturation\Parametres;
 use App\Services\Facturation\PdfRenderer;
 use App\Support\Facturation\Decimals;
+use App\Support\Facturation\ProForma;
 use App\Models\Admin\Order;
 use App\Models\Crm\Opportunite;
 use App\Models\DevisDemande;
@@ -27,7 +28,7 @@ class DocumentController extends Controller
 
     private const PAR_PAGE = 20;
 
-    private const TITRES = ['devis' => 'Devis', 'factures' => 'Factures', 'avoirs' => 'Avoirs'];
+    private const TITRES = ['devis' => 'Devis', 'factures' => ProForma::LIBELLE_PLURIEL, 'avoirs' => ProForma::LIBELLE_AVOIR_PLURIEL];
 
     public function index(Request $request, string $segment)
     {
@@ -152,7 +153,7 @@ class DocumentController extends Controller
     private function donneesFormulaire(Document $document, Parametres $parametres): array
     {
         return [
-            'title' => $document->exists ? 'Modifier le brouillon' : 'Nouveau ' . mb_strtolower($document->libelleType()),
+            'title' => $document->exists ? 'Modifier le brouillon' : ($document->estDevis() ? 'Nouveau devis' : 'Nouvelle ' . mb_strtolower($document->libelleType())),
             'document' => $document,
             'tauxDefaut' => $parametres->tauxTva(),
             'tvaActive' => $parametres->tvaActive(),

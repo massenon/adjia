@@ -5,8 +5,8 @@
     $e = $ecriture;
     $extournee = $e->extourne !== null;
     $source = match ($e->source_type) {
-        'fact_document' => 'Facture ou avoir de la facturation',
-        'fact_paiement' => 'Paiement de facture',
+        'fact_document' => 'Facture pro forma ou avoir sur facture pro forma',
+        'fact_paiement' => 'Paiement de facture pro forma',
         'stock_mouvement' => 'Réception d’achat (stock)',
         'caisse_mouvement' => 'Mouvement de caisse',
         'caisse_session' => 'Clôture de caisse',

@@ -6,7 +6,7 @@
 
     <div class="bg-style p-3 mb-30">
         <form method="get" class="fact-filtres" role="search" aria-label="Filtrer les ventes">
-            <div class="tf-field grow"><label for="f-q">Recherche</label><input id="f-q" type="search" name="q" value="{{ $filtres['q'] ?? '' }}" placeholder="Ticket, facture, client, téléphone"></div>
+            <div class="tf-field grow"><label for="f-q">Recherche</label><input id="f-q" type="search" name="q" value="{{ $filtres['q'] ?? '' }}" placeholder="Ticket, facture pro forma, client, téléphone"></div>
             <div class="tf-field"><label for="f-du">Du</label><input id="f-du" type="date" name="du" value="{{ $filtres['du'] ?? '' }}"></div>
             <div class="tf-field"><label for="f-au">Au</label><input id="f-au" type="date" name="au" value="{{ $filtres['au'] ?? '' }}"></div>
             <div class="tf-field"><label for="f-pv">Point de vente</label><select id="f-pv" name="point_vente_id"><option value="">Tous</option>@foreach ($pointsVente as $pv)<option value="{{ $pv->id }}" @selected((int) ($filtres['point_vente_id'] ?? 0) === $pv->id)>{{ $pv->nom }}</option>@endforeach</select></div>
