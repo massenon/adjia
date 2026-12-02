@@ -11,8 +11,7 @@ Formation : {!! $formation !!}
 @endif
 @if ($lieu)Lieu : {!! $lieu !!}
 @endif
-@if ($prix)Prix indicatif : {!! $prix !!}
-@endif
+Prix : sur demande
 
 Votre inscription n'est définitive qu'après confirmation de notre part.
 

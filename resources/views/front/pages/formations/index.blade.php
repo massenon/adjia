@@ -19,7 +19,7 @@
         [__('Où ont lieu les formations ?'), __('Dans notre atelier d’Abomey-Calavi, sur les machines utilisées au quotidien pour fabriquer les commandes.')],
         [__('Faut-il apporter du matériel ?'), __('Non. Le matériel et les matières d’exercice sont fournis ; vous pouvez emporter les pièces réalisées.')],
         [__('Reçoit-on un diplôme ?'), __('Vous recevez une attestation de fin de formation ADJIA. Il ne s’agit pas d’un diplôme ou d’une certification officielle.')],
-        [__('Les prix sont-ils définitifs ?'), __('Les prix affichés sont indicatifs. Contactez-nous pour une formation en groupe, pour votre équipe ou sur mesure.')],
+        [__('Quel est le prix d’une formation ?'), __('Le prix est communiqué sur demande, selon le thème, la durée et le nombre de participants. Contactez-nous pour une formation en groupe, pour votre équipe ou sur mesure.')],
     ];
 @endphp
 
@@ -83,7 +83,7 @@
         <div class="container">
             <div class="sect-heading type-2 text-center">
                 <h2 class="s-title" id="themes-title">{{ __('Nos formations') }}</h2>
-                <p class="s-desc text-body-1 cl-text-2">{{ __('Cinq thèmes alignés sur les savoir-faire de l’atelier. Prix indicatifs en FCFA.') }}</p>
+                <p class="s-desc text-body-1 cl-text-2">{{ __('Cinq thèmes alignés sur les savoir-faire de l’atelier. Prix sur demande.') }}</p>
             </div>
             @if ($formations->count())
                 <div class="tf-grid-layout sm-col-2 lg-col-3 formation-grid">
@@ -101,7 +101,7 @@
                                 <ul class="formation-facts">
                                     @if ($f->duree())<li><i class="icon-CalendarBlank" aria-hidden="true"></i> {{ $f->duree() }}</li>@endif
                                     @if ($f->effectif_max)<li><i class="icon-Users" aria-hidden="true"></i> {{ __('Jusqu’à :n personnes', ['n' => $f->effectif_max]) }}</li>@endif
-                                    @if ($f->prix)<li><i class="icon-Tag" aria-hidden="true"></i> {{ __('Prix indicatif :') }} {{ currencyConverter($f->prix) }}</li>@endif
+                                    <li><i class="icon-Tag" aria-hidden="true"></i> {{ __('Prix :') }} {{ __('Sur demande') }}</li>
                                 </ul>
                                 <a href="{{ route('formations.show', $f->slug) }}" class="tf-btn btn-stroke" title="{{ __('Programme de la formation :t', ['t' => $f->titre]) }}">{{ __('Voir le programme') }}</a>
                             </div>

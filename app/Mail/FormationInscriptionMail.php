@@ -38,8 +38,7 @@ class FormationInscriptionMail extends BrandedMail
             'formation' => $f->titre,
             'duree' => $f->duree(),
             'lieu' => $f->lieu,
-            'prix' => $f->prix ? number_format($f->prix, 0, ',', ' ') . ' FCFA' : null,
-            'session' => $i->session ? $i->session->date_debut->locale('fr')->translatedFormat('j F Y') : null,
+                        'session' => $i->session ? $i->session->date_debut->locale('fr')->translatedFormat('j F Y') : null,
             'ctaUrl' => $brand->whatsappUrl('Bonjour, j’ai demandé mon inscription à la formation « ' . $f->titre . ' ».') ?? $brand->siteUrl,
             'ctaLabel' => $brand->whatsappUrl() ? 'Échanger sur WhatsApp' : 'Visiter le site',
         ];

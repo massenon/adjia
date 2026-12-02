@@ -21,7 +21,7 @@
 
     <div class="bg-style p-3 mb-30">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <p class="text-muted mb-0">Seules les formations publiées apparaissent sur la page /formations du site. Les prix et durées sont des propositions indicatives à ajuster.</p>
+            <p class="text-muted mb-0">Seules les formations publiées apparaissent sur la page /formations du site. Le site affiche « Sur demande » à la place du prix.</p>
             @can('cms-create')
                 <a href="{{ route('admin.formations.create') }}" class="btn btn-primary">Nouvelle formation</a>
             @endcan
@@ -35,7 +35,7 @@
                         <th scope="col">Formation</th>
                         <th scope="col">Niveau</th>
                         <th scope="col">Durée</th>
-                        <th scope="col">Prix (FCFA)</th>
+                        <th scope="col">Prix interne (FCFA)</th>
                         <th scope="col">Sessions</th>
                         <th scope="col">Inscriptions</th>
                         <th scope="col">Statut</th>

@@ -84,7 +84,7 @@
                             @if ($formation->effectif_max)<dt>{{ __('Effectif') }}</dt><dd>{{ __('Jusqu’à :n personnes', ['n' => $formation->effectif_max]) }}</dd>@endif
                             @if ($formation->lieu)<dt>{{ __('Lieu') }}</dt><dd>{{ $formation->lieu }}</dd>@endif
                             @if ($formation->livrable)<dt>{{ __('Livrable') }}</dt><dd>{{ $formation->livrable }}</dd>@endif
-                            @if ($formation->prix)<dt>{{ __('Prix indicatif') }}</dt><dd class="fw-semibold text-primary">{{ currencyConverter($formation->prix) }}</dd>@endif
+                            <dt>{{ __('Prix') }}</dt><dd class="fw-semibold text-primary">{{ __('Sur demande') }}</dd>
                         </dl>
                         <h3 class="h6 mb-8">{{ __('Prochaines sessions') }}</h3>
                         @if ($sessions->count())

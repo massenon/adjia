@@ -66,3 +66,8 @@ Une seconde demande du même client pour la même formation ne crée ni opportun
 ```bash
 php vendor/bin/phpunit tests/Feature/Formations
 ```
+
+
+## Prix
+
+Le site n'affiche **aucun prix** de formation : chaque fiche, la liste, les données structurées et l'e-mail d'inscription indiquent « Sur demande ». Le champ « Prix interne » de l'administration reste disponible pour votre usage, mais il n'est jamais publié. Les montants du tableau ci-dessus sont des repères internes.

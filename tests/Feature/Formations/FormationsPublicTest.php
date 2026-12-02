@@ -32,6 +32,19 @@ class FormationsPublicTest extends SeoTestCase
         $this->assertSame(1, substr_count($html, '<h1'));
     }
 
+    public function test_aucun_prix_n_est_affiche_meme_si_un_prix_interne_existe()
+    {
+        $f = $this->formation(['prix' => 70000]);
+
+        foreach ([route('formations.index'), route('formations.show', $f->slug)] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertStringContainsString('Sur demande', $html);
+            $this->assertStringNotContainsString('70 000', $html);
+            $this->assertStringNotContainsString('70000', $html);
+            $this->assertStringNotContainsString('"offers"', $html);
+        }
+    }
+
     public function test_les_formations_publiees_sont_affichees_avec_json_ld_course()
     {
         $f = $this->formation();
@@ -43,8 +56,7 @@ class FormationsPublicTest extends SeoTestCase
         $this->assertStringNotContainsString('Autre brouillon', $html);
         $course = collect($this->jsonLd($html))->firstWhere('@type', 'Course');
         $this->assertSame('Découpe laser test', $course['name']);
-        $this->assertSame('XOF', $course['offers']['priceCurrency']);
-        $this->assertSame(70000, $course['offers']['price']);
+        $this->assertArrayNotHasKey('offers', $course);
         $this->assertStringContainsString(route('formations.show', $f->slug), $html);
     }
 

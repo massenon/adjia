@@ -10,7 +10,7 @@
                 @if ($duree) Durée : {{ $duree }}<br> @endif
                 @if ($session) Session souhaitée : {{ $session }}<br> @endif
                 @if ($lieu) Lieu : {{ $lieu }}<br> @endif
-                @if ($prix) Prix indicatif : {{ $prix }}<br> @endif
+                Prix : sur demande<br>
             </td>
         </tr>
     </table>

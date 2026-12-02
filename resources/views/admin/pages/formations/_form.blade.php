@@ -111,7 +111,7 @@
             </div>
             <div class="input__group mb-25"><label for="effectif_max">Effectif maximum</label><input type="number" min="1" id="effectif_max" name="effectif_max" value="{{ $v('effectif_max') }}"></div>
             <div class="input__group mb-25"><label for="lieu">Lieu</label><input type="text" id="lieu" name="lieu" value="{{ $v('lieu') }}" maxlength="190"></div>
-            <div class="input__group mb-25"><label for="prix">Prix indicatif (FCFA)</label><input type="number" min="0" id="prix" name="prix" value="{{ $v('prix') }}"></div>
+            <div class="input__group mb-25"><label for="prix">Prix interne (FCFA, jamais affiché : le site indique « Sur demande »)</label><input type="number" min="0" id="prix" name="prix" value="{{ $v('prix') }}"></div>
             <div class="input__group mb-25"><label for="livrable">Livrable</label><input type="text" id="livrable" name="livrable" value="{{ $v('livrable') }}" maxlength="255" aria-describedby="aide-liv"><p class="small text-muted" id="aide-liv">Ex. attestation de fin de formation. Ne mentionnez pas de certification officielle.</p></div>
             @foreach (['duree_jours', 'duree_heures', 'effectif_max', 'prix', 'niveau'] as $k)
                 @error($k)<p class="text-danger small" role="alert">{{ $message }}</p>@enderror
