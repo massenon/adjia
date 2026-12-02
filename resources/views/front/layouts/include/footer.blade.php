@@ -42,7 +42,6 @@
                                     <li><a href="{{ route('services') }}" class="cl-text-3 link">{{ __('Nos services') }}</a></li>
                                     <li><a href="{{ route('realisations.index') }}" class="cl-text-3 link">{{ __('Nos réalisations') }}</a></li>
                                     <li><a href="{{ route('contact.us') }}#contact-form" class="cl-text-3 link" data-quote-open>{{ __('Demander un devis gratuit') }}</a></li>
-                                    <li><a href="{{ route('about.us') }}" class="cl-text-3 link">{{ __('À propos') }}</a></li>
                                     <li><a href="{{ route('faq') }}" class="cl-text-3 link">{{ __('FAQ') }}</a></li>
                                     <li><a href="{{ route('shipping.return') }}" class="cl-text-3 link">{{ __('Livraison & retours') }}</a></li>
                                     <li><a href="{{ route('privacy.policy') }}" class="cl-text-3 link">{{ __('Confidentialité') }}</a></li>
@@ -78,7 +77,7 @@
         </div>
     </div>
     <div class="footer-hero-text">
-        <div class="container-full"><span class="text-white fw-semibold text-uppercase">ADJIA</span></div>
+        <div class="container-full"><img src="{{ asset('frontend/amerce/images/logo/logo-adjia-bois.png') }}" alt="ADJIA" class="footer-logo-bois" width="483" height="137" loading="lazy" decoding="async"></div>
     </div>
     <div class="footer-bottom position-relative">
         <div class="br-line fake-class top-0 bg-white_10"></div>
