@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Payments;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use App\Http\Services\Payments\PaymentConfirmation;
 use App\Http\Services\Payments\VerifiedTransaction;
 
@@ -25,9 +27,7 @@ class PaymentConfirmationTest extends PaymentsTestCase
         $this->assertSame(PaymentConfirmation::ALREADY_PAID, $this->confirmation()->confirm($order->fresh(), FEDAPAY, $tx));
     }
 
-    /**
-     * @dataProvider transactionsIncorrectes
-     */
+    #[DataProvider('transactionsIncorrectes')]
     public function test_une_transaction_incorrecte_est_rejetee(array $override)
     {
         $order = $this->makeOrder($this->makeUser(), KKIAPAY, 10000);
@@ -38,7 +38,7 @@ class PaymentConfirmationTest extends PaymentsTestCase
         $this->assertFalse($order->fresh()->isPaid());
     }
 
-    public function transactionsIncorrectes(): array
+    public static function transactionsIncorrectes(): array
     {
         return [
             'montant inférieur' => [['amount' => 100]],

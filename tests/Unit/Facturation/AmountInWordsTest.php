@@ -2,6 +2,8 @@
 
 namespace Tests\Unit\Facturation;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use App\Support\Facturation\AmountInWords;
 use App\Support\Facturation\Decimals;
 use App\Support\Facturation\Money;
@@ -9,13 +11,13 @@ use PHPUnit\Framework\TestCase;
 
 class AmountInWordsTest extends TestCase
 {
-    /** @dataProvider montants */
+    #[DataProvider('montants')]
     public function test_montant_en_lettres(int $montant, string $attendu)
     {
         $this->assertSame($attendu, AmountInWords::francs($montant));
     }
 
-    public function montants(): array
+    public static function montants(): array
     {
         return [
             [0, 'zéro franc CFA'],

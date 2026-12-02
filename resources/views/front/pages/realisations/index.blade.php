@@ -15,7 +15,7 @@
     @include('front.pages.partials.breadcrumb_ld', ['crumbs' => $crumbs])
     <script type="application/ld+json">
     {!! json_encode([
-        '@context' => 'https://schema.org',
+        '@' . 'context' => 'https://schema.org',
         '@type' => 'CollectionPage',
         'name' => $pageTitle,
         'url' => route('realisations.index'),
@@ -26,7 +26,7 @@
     @foreach ($videos as $v)
         <script type="application/ld+json">
         {!! json_encode(array_filter([
-            '@context' => 'https://schema.org',
+            '@' . 'context' => 'https://schema.org',
             '@type' => 'VideoObject',
             'name' => $v->titre,
             'description' => $v->description ?: $v->titre,

@@ -9,7 +9,7 @@
     @endif
     <script type="application/ld+json">
     {!! json_encode([
-        '@context' => 'https://schema.org',
+        '@' . 'context' => 'https://schema.org',
         '@type' => 'WebSite',
         'name' => $allsettings['app_title'],
         'url' => url('/'),

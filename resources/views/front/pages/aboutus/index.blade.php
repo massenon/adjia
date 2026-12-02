@@ -40,7 +40,7 @@
     @include('front.pages.partials.breadcrumb_ld', ['crumbs' => $crumbs])
     <script type="application/ld+json">
     {!! json_encode([
-        '@context' => 'https://schema.org',
+        '@' . 'context' => 'https://schema.org',
         '@type' => 'AboutPage',
         'name' => __('À propos d’Adjia Company'),
         'url' => route('about.us'),

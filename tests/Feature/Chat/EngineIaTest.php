@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Chat;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use App\Models\Chat\ChatKbArticle;
 use App\Models\Chat\ChatMessage;
 use App\Services\Chat\ChatEngine;
@@ -133,7 +135,7 @@ class EngineIaTest extends ChatTestCase
         $this->assertStringNotContainsString('pirate.example', $reponse->contenu);
     }
 
-    /** @dataProvider erreursApi */
+    #[DataProvider('erreursApi')]
     public function test_erreur_ou_limite_de_l_api_repli_sur_la_base_de_connaissances(int $statut)
     {
         $this->activerIa();
@@ -146,7 +148,7 @@ class EngineIaTest extends ChatTestCase
         $this->assertFalse($reponse->sans_reponse);
     }
 
-    public function erreursApi(): array
+    public static function erreursApi(): array
     {
         return [[429], [500], [529]];
     }

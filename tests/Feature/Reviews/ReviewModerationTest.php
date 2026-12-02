@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Reviews;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use App\Models\Admin\Product;
 use App\Models\ProductReview;
 use App\Services\Reviews\ReviewService;
@@ -28,7 +30,7 @@ class ReviewModerationTest extends ShopTestCase
         $this->assertSame(0, productReviewerNumber($productId));
     }
 
-    /** @dataProvider invalidRatings */
+    #[DataProvider('invalidRatings')]
     public function test_une_note_hors_de_1_a_5_est_refusee($rating)
     {
         $productId = $this->makeProduct();
@@ -39,7 +41,7 @@ class ReviewModerationTest extends ShopTestCase
         $this->assertSame(0, ProductReview::count());
     }
 
-    public function invalidRatings(): array
+    public static function invalidRatings(): array
     {
         return [[15], [55], [0], [6], [-1], ['abc'], [4.5]];
     }

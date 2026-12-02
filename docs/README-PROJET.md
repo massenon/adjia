@@ -1,6 +1,6 @@
 # ADJIA Company : carte du projet
 
-Site e-commerce et outil de gestion d'ADJIA Company (Abomey-Calavi, Bénin ; montants en FCFA ; interface **100 % française**). Application **Laravel 8.83** (PHP 8.2+), base MySQL, thème Amerce pour le site public et l'administration.
+Site e-commerce et outil de gestion d'ADJIA Company (Abomey-Calavi, Bénin ; montants en FCFA ; interface **100 % française**). Application **Laravel 12** (PHP 8.2+), base MySQL, thème Amerce pour le site public et l'administration.
 
 Pour mettre le site en ligne, commencez par **[DEPLOIEMENT.md](DEPLOIEMENT.md)**.
 

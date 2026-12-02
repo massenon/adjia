@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Deploy;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use App\Services\Deploy\Controle;
 use App\Services\Deploy\Controles\EnvironnementControles;
 use Illuminate\Support\Facades\File;
@@ -27,7 +29,7 @@ class EnvironnementControlesTest extends DeployTestCase
         }
     }
 
-    public function donneesDefaillantes(): array
+    public static function donneesDefaillantes(): array
     {
         return [
             'APP_ENV' => ['APP_ENV = production', function () { config(['app.env' => 'local']); }, Controle::BLOQUANT],
@@ -40,7 +42,7 @@ class EnvironnementControlesTest extends DeployTestCase
         ];
     }
 
-    /** @dataProvider donneesDefaillantes */
+    #[DataProvider('donneesDefaillantes')]
     public function test_chaque_reglage_defaillant_est_signale(string $libelle, \Closure $casser, string $niveau)
     {
         $this->sain();

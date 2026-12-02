@@ -62,7 +62,7 @@ class HomePageTest extends SeoTestCase
             $this->assertStringContainsString($texte, $html);
         }
         $this->assertContains('FAQPage', array_column($this->jsonLd($html), '@type'));
-        $this->assertStringNotContainsString('-50', $html);
+        $this->assertDoesNotMatchRegularExpression('/-\s?\d{1,2}\s?%/', strip_tags($html));
         $this->assertStringNotContainsString('js-countdown', $html);
         // Aucune section de preuve sociale sans avis publié ni témoignage.
         $this->assertStringNotContainsString('Avis de nos clients', $html);

@@ -26,7 +26,7 @@
     @include('front.pages.partials.breadcrumb_ld', ['crumbs' => $crumbs])
     <script type="application/ld+json">
     {!! json_encode([
-        '@context' => 'https://schema.org',
+        '@' . 'context' => 'https://schema.org',
         '@type' => 'ItemList',
         'name' => __('Services Adjia Company'),
         'itemListElement' => array_map(fn ($s, $i) => [

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Catalog;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use App\Support\Catalog\ProductClassifier;
 use App\Support\Catalog\ProductCopy;
 use Illuminate\Support\Str;
@@ -28,13 +30,13 @@ class CatalogDataTest extends TestCase
         return require database_path('data/adjia_catalogue_snapshot.php');
     }
 
-    /** @dataProvider titres */
+    #[DataProvider('titres')]
     public function test_regles_de_classement(string $titre, int $categorie)
     {
         $this->assertSame($categorie, ProductClassifier::classify($titre), $titre);
     }
 
-    public function titres(): array
+    public static function titres(): array
     {
         return [
             'horloge' => ['Horloge murale en bois', 5],

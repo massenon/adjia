@@ -25,7 +25,7 @@
     @include('front.pages.partials.breadcrumb_ld', ['crumbs' => $crumbs])
     <script type="application/ld+json">
     {!! json_encode([
-        '@context' => 'https://schema.org',
+        '@' . 'context' => 'https://schema.org',
         '@type' => 'Article',
         'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => route('blog.details', $blog->slug)],
         'headline' => \Illuminate\Support\Str::limit($bTitle, 110, ''),

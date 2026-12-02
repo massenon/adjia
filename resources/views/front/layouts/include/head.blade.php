@@ -58,7 +58,7 @@
     @yield('json_ld')
     <script type="application/ld+json">
     {!! json_encode(array_filter([
-        '@context' => 'https://schema.org',
+        '@' . 'context' => 'https://schema.org',
         '@type' => ['Organization', 'LocalBusiness'],
         '@id' => url('/') . '#organization',
         'name' => $seoSite,

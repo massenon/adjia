@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Deploy;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use App\Services\Deploy\Controle;
 use App\Services\Deploy\Controles\BaseDeDonneesControles;
 use App\Services\Deploy\Controles\ReferenceControles;
@@ -69,7 +71,7 @@ class BaseEtReferenceControlesTest extends DeployTestCase
         }
     }
 
-    public function donneesDefaillantes(): array
+    public static function donneesDefaillantes(): array
     {
         return [
             'permission chat' => ['Permissions du module chat', function () { DB::table('permissions')->where('name', 'chat-list')->delete(); }, Controle::BLOQUANT],
@@ -86,7 +88,7 @@ class BaseEtReferenceControlesTest extends DeployTestCase
         ];
     }
 
-    /** @dataProvider donneesDefaillantes */
+    #[DataProvider('donneesDefaillantes')]
     public function test_chaque_donnee_de_reference_manquante_est_signalee(string $libelle, \Closure $casser, string $niveau)
     {
         $this->etatSain();

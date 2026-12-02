@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Deploy;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use App\Services\Deploy\Controle;
 use App\Services\Deploy\Controles\ConfigurationControles;
 use Database\Seeders\LocalPaymentPlatformsSeeder;
@@ -44,7 +46,7 @@ class ConfigurationControlesTest extends DeployTestCase
         }
     }
 
-    public function donneesDefaillantes(): array
+    public static function donneesDefaillantes(): array
     {
         return [
             'FedaPay absente' => ['Passerelle FedaPay', function () { config(['services.fedapay.public_key' => null, 'services.fedapay.secret_key' => '', 'services.fedapay.webhook_secret' => null]); }, Controle::AVERTISSEMENT],
@@ -68,7 +70,7 @@ class ConfigurationControlesTest extends DeployTestCase
         ];
     }
 
-    /** @dataProvider donneesDefaillantes */
+    #[DataProvider('donneesDefaillantes')]
     public function test_chaque_configuration_defaillante_est_signalee(string $libelle, \Closure $casser, string $niveau)
     {
         $casser();

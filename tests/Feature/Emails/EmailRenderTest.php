@@ -2,12 +2,14 @@
 
 namespace Tests\Feature\Emails;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use App\Support\Emails\EmailSamples;
 use Tests\Feature\ShopTestCase;
 
 class EmailRenderTest extends ShopTestCase
 {
-    /** @dataProvider keys */
+    #[DataProvider('keys')]
     public function test_chaque_email_se_rend_en_html_et_en_texte_avec_la_marque_et_les_coordonnees($key)
     {
         $mail = EmailSamples::make($key);
@@ -26,7 +28,7 @@ class EmailRenderTest extends ShopTestCase
         $this->assertStringNotContainsString('&#039;', $text);
     }
 
-    public function keys(): array
+    public static function keys(): array
     {
         return array_map(fn ($k) => [$k], array_keys(EmailSamples::labels()));
     }

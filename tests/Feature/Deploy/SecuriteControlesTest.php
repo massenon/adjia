@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Deploy;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 use App\Services\Deploy\Controle;
 use App\Services\Deploy\Controles\SecuriteControles;
 use Illuminate\Support\Facades\DB;
@@ -70,12 +72,12 @@ class SecuriteControlesTest extends DeployTestCase
         $this->assertStringContainsString('2 compte(s)', $this->detail($controles, 'Compte administrateur de démonstration'));
     }
 
-    public function donneesMotsDePasseFaibles(): array
+    public static function donneesMotsDePasseFaibles(): array
     {
         return [['password'], ['123456'], ['admin'], ['12345678'], ['qwerty']];
     }
 
-    /** @dataProvider donneesMotsDePasseFaibles */
+    #[DataProvider('donneesMotsDePasseFaibles')]
     public function test_un_mot_de_passe_courant_est_bloquant_et_jamais_affiche(string $faible)
     {
         $id = $this->utilisateur('Gérant', 'gerant@adjia-exemple.bj', $faible, 1);
@@ -106,7 +108,7 @@ class SecuriteControlesTest extends DeployTestCase
         $this->assertSame(Controle::OK, $this->niveau($this->controles(), 'Mots de passe administrateur'));
     }
 
-    public function donneesSecretsEnvExemple(): array
+    public static function donneesSecretsEnvExemple(): array
     {
         return [
             'Stripe live' => ['STRIPE_KEY=' . 'sk_' . 'live_' . 'abcdefghijklmnopqrstuvwx'],
@@ -120,7 +122,7 @@ class SecuriteControlesTest extends DeployTestCase
         ];
     }
 
-    /** @dataProvider donneesSecretsEnvExemple */
+    #[DataProvider('donneesSecretsEnvExemple')]
     public function test_un_secret_dans_env_example_est_bloquant_et_jamais_affiche(string $ligne)
     {
         File::append($this->racine . '/.env.example', $ligne . "\n");
@@ -145,12 +147,12 @@ class SecuriteControlesTest extends DeployTestCase
         $this->assertSame(Controle::OK, $this->niveau($controles, '.env.example'));
     }
 
-    public function donneesFichiersExposes(): array
+    public static function donneesFichiersExposes(): array
     {
         return [['.env'], ['.env.production'], ['base.sql'], ['sauvegarde.sql.gz'], ['phpinfo.php'], ['db_dump.txt'], ['backup-2026.zip'], ['index.php.bak'], ['.git']];
     }
 
-    /** @dataProvider donneesFichiersExposes */
+    #[DataProvider('donneesFichiersExposes')]
     public function test_un_fichier_sensible_dans_public_est_bloquant(string $nom)
     {
         File::ensureDirectoryExists($this->racine . '/public/sous-dossier');

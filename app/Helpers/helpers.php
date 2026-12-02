@@ -15,7 +15,8 @@ use App\Models\Front\CompareList;
 use App\Models\Front\Wishlist;
 use App\Models\ProductReview;
 use Illuminate\Support\Facades\Auth;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\Drivers\Gd\Driver as ImageDriver;
+use Intervention\Image\ImageManager;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use App\Models\Admin\Billing;
@@ -45,14 +46,14 @@ if (!function_exists('fileUpload')) {
         $imgName = $defaultFileName ? $defaultFileName . '.' . $img->getClientOriginalExtension() : uniqid() . time() . '.' . $img->getClientOriginalExtension();
         $imgPath = public_path($path . $imgName);
         // making image
-        $makeImg = Image::make($img)->orientate();
+        $makeImg = (new ImageManager(new ImageDriver()))->read($img->getRealPath());
+        $makeImg->orient();
         if ($width != null && $height != null && is_int($width) && is_int($height)) {
-            $makeImg->fit($width, $height);
+            $makeImg->cover($width, $height);
         }
-        if ($makeImg->save($imgPath)) {
-            return $imgName;
-        }
-        return false;
+        $makeImg->save($imgPath);
+
+        return file_exists($imgPath) ? $imgName : false;
     }
 }
 

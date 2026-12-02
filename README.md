@@ -4,7 +4,7 @@
 
 **Boutique en ligne et outil de gestion d'un atelier de fabrication** : enseignes, trophées, objets et décoration
 personnalisés (impression grand format, 3D et UV, découpe laser CO2, CNC, gravure). Site public, administration,
-caisse, facturation, stock et comptabilité, construits avec Laravel 8 et le thème Amerce, **entièrement en français**.
+caisse, facturation, stock et comptabilité, construits avec Laravel 12 et le thème Amerce, **entièrement en français**.
 
 Domaine : **adjiacompany.com** · Abomey-Calavi, Bénin · Montants en FCFA · Projet de l'entreprise ADJIA.
 
@@ -53,13 +53,13 @@ back-office qui suit le client du premier message jusqu'à l'écriture comptable
 
 | Couche | Choix |
 |---|---|
-| Back-end | **Laravel 8.83**, PHP 8.2+, MySQL |
+| Back-end | **Laravel 12**, PHP 8.2+, MySQL |
 | Site public | Blade, thème **Amerce** (Bootstrap 5, Swiper), JavaScript sans framework applicatif |
 | Images | WebP à la demande en plusieurs largeurs, chargement différé |
 | Paiements | FedaPay, KKiaPay, WhatsApp (liens `wa.me`) |
 | Documents | dompdf (factures pro forma, tickets, reçus) |
 | Droits | spatie/laravel-permission |
-| Panier | bumbummen99/shoppingcart |
+| Panier | hardevine/shoppingcart |
 | Caisse hors ligne | Service Worker, IndexedDB, synchronisation idempotente |
 | Qualité | PHPUnit, tests Node pour la caisse, Lighthouse |
 
@@ -74,4 +74,4 @@ back-office qui suit le client du premier message jusqu'à l'écriture comptable
 
 ---
 
-<sub>Projet ADJIA Company · Abomey-Calavi, Bénin · Fondé sur Laravel 8 et le thème Amerce</sub>
+<sub>Projet ADJIA Company · Abomey-Calavi, Bénin · Fondé sur Laravel 12 et le thème Amerce</sub>

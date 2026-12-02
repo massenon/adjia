@@ -7,7 +7,7 @@
         'location' => ['@type' => 'Place', 'name' => $formation->lieu ?: 'Atelier ADJIA', 'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Abomey-Calavi', 'addressCountry' => 'BJ']],
     ])->values()->all();
     $course = [
-        '@context' => 'https://schema.org',
+        '@' . 'context' => 'https://schema.org',
         '@type' => 'Course',
         'name' => $formation->titre,
         'description' => $formation->resume ?: $formation->titre,
