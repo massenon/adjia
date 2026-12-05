@@ -45,7 +45,7 @@
                             <tr class="compare-row">
                                 <th scope="row" class="compare-col compare-title">{{ __('Prix') }}</th>
                                 @foreach ($items as $item)
-                                    <td class="compare-col compare-value"><span class="fw-semibold text-primary">{{ currencyConverter($item->product->Discount_Price ?: $item->product->Price) }}</span></td>
+                                    <td class="compare-col compare-value"><span class="fw-semibold text-primary">{{ $item->product->isOnRequest() ? __('Sur demande') : currencyConverter($item->product->Discount_Price ?: $item->product->Price) }}</span></td>
                                 @endforeach
                             </tr>
                             <tr class="compare-row">
@@ -70,7 +70,11 @@
                                 <th scope="row" class="compare-col compare-title">{{ __('Panier') }}</th>
                                 @foreach ($items as $item)
                                     <td class="compare-col">
-                                        <button type="button" class="tf-btn animate-btn small js-add-to-cart" data-id="{{ $item->product->id }}">{{ __('Ajouter au panier') }}</button>
+                                        @if ($item->product->isOnRequest())
+                                            <a href="{{ route('single.product', $item->product->en_Product_Slug) }}" class="tf-btn animate-btn small">{{ __('Demander un devis') }}</a>
+                                        @else
+                                            <button type="button" class="tf-btn animate-btn small js-add-to-cart" data-id="{{ $item->product->id }}">{{ __('Ajouter au panier') }}</button>
+                                        @endif
                                     </td>
                                 @endforeach
                             </tr>

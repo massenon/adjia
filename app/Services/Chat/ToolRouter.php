@@ -81,7 +81,7 @@ class ToolRouter
             if ($hit['type'] === 'produit') {
                 $carte['url'] = route('single.product', $extra['slug'], false);
                 $carte['image'] = $extra['image'] ? ResponsiveImage::url(ProductImage() . $extra['image'], 160) : null;
-                $carte['prix'] = ($extra['a_partir_de'] ? 'Dès ' : '') . currencyConverter($extra['prix']);
+                $carte['prix'] = $extra['prix'] <= 0 ? 'Sur demande' : ($extra['a_partir_de'] ? 'Dès ' : '') . currencyConverter($extra['prix']);
                 $carte['whatsapp'] = $this->whatsapp->isConfigured() ? $this->whatsapp->link('Bonjour ADJIA Company, je souhaite commander : ' . $hit['titre']) : null;
                 $carte['devis_produit'] = $hit['titre'];
             } elseif ($hit['type'] === 'categorie') {

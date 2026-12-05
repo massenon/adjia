@@ -6,7 +6,7 @@
 .tk--58 { width: 48mm; font-size: 10px; }
 .tk * { box-sizing: border-box; }
 .tk-c { text-align: center; }
-.tk-logo { display: block; max-width: 44mm; max-height: 18mm; margin: 0 auto 2mm; filter: grayscale(1) contrast(1000%); }
+.tk-logo { display: block; max-width: 44mm; max-height: 18mm; margin: 0 auto 2mm; filter: grayscale(1) brightness(.5) contrast(1000%); }
 .tk-nom { font-weight: 700; font-size: 1.25em; text-transform: uppercase; }
 .tk-sep { margin: 1.5mm 0; border: 0; border-top: 1px dashed #000; }
 .tk-mention { margin: 1.5mm 0; padding: 1mm; border: 1px solid #000; text-align: center; font-weight: 700; text-transform: uppercase; font-size: .9em; }

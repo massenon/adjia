@@ -127,7 +127,7 @@ class Retriever
                 'titre' => $nom,
                 'categorie' => [$nomCategorie[$p->Category_Id] ?? ''],
                 'corps' => [mb_substr(strip_tags((string) ($p->fr_About ?: $p->en_About)), 0, 400)],
-            ], 5, ['slug' => $p->en_Product_Slug, 'prix' => (float) ($p->Discount_Price ?: $p->Price), 'a_partir_de' => (bool) $p->price_from, 'image' => $p->Primary_Image]);
+            ], 5, ['slug' => $p->en_Product_Slug, 'prix' => (float) ($p->Discount_Price > 0 ? $p->Discount_Price : $p->Price), 'a_partir_de' => (bool) $p->price_from, 'image' => $p->Primary_Image]);
         }
         foreach (Formation::publiees()->get() as $f) {
             $docs[] = $this->doc('formation', $f->id, $f->titre, [

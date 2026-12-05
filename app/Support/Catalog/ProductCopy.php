@@ -16,7 +16,7 @@ class ProductCopy
     public const META_MAX = 155;
 
     /** Description HTML : Attention (accroche) puis Intérêt/Désir (FAB) puis Action (parcours + appel à l'action). */
-    public static function description(string $accroche, array $atouts): string
+    public static function description(string $accroche, array $atouts, bool $surDemande = false): string
     {
         $items = '';
         foreach ($atouts as [$feature, $benefit]) {
@@ -29,7 +29,7 @@ class ProductCopy
             . '<li>Vous nous écrivez sur WhatsApp avec votre logo, votre texte ou votre idée.</li>'
             . '<li>Nous vous proposons un visuel et un devis clair.</li>'
             . '<li>Nous fabriquons dans notre atelier d’Abomey-Calavi, puis nous livrons.</li></ol>'
-            . '<p><strong>Prêt à vous démarquer ?</strong> Commandez en ligne ou demandez votre devis gratuit sur WhatsApp : nous vous répondons rapidement.</p>';
+            . '<p><strong>Prêt à vous démarquer ?</strong> ' . ($surDemande ? 'Demandez votre devis gratuit sur le site ou sur WhatsApp' : 'Commandez en ligne ou demandez votre devis gratuit sur WhatsApp') . ' : nous vous répondons rapidement.</p>';
     }
 
     public static function infos(array $fiche): string
@@ -67,9 +67,9 @@ class ProductCopy
     }
 
     /** Colonnes textuelles communes (le site est entièrement en français : colonnes en_ et fr_ identiques). */
-    public static function columns(string $nom, string $slug, string $accroche, array $atouts, array $fiche, string $meta): array
+    public static function columns(string $nom, string $slug, string $accroche, array $atouts, array $fiche, string $meta, bool $surDemande = false): array
     {
-        $html = self::description($accroche, $atouts);
+        $html = self::description($accroche, $atouts, $surDemande);
 
         return [
             'en_Product_Name' => $nom, 'fr_Product_Name' => $nom,

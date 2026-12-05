@@ -173,8 +173,8 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 /* Espace sous le diaporama d'accueil, avant la rangée de catégories */
 .adjia-slideshow { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 
-/* Grand logo ADJIA du pied de page : lettres bois du logo officiel, sur pastille claire pour le contraste */
-.footer-hero-text .footer-logo-bois{display:block;width:min(100%,440px);height:auto;margin:0 auto;padding:clamp(.6rem,1.5vw,1rem) clamp(1rem,3vw,2rem);background:#F4EBE4;border-radius:1.25rem}
+/* Logo ADJIA du pied de page : texte noir et triangle jaune, sur pastille blanche car le fond du pied de page est sombre */
+.footer-hero-text .footer-logo-adjia{display:block;width:clamp(150px,18vw,220px);height:auto;margin:0 auto;padding:clamp(.75rem,1.5vw,1.25rem);background:#fff;border-radius:1.25rem}
 
 .footer-hero-text::after{display:none}
 

@@ -15,6 +15,7 @@
 
     $hasDiscount = $p->Discount_Price && $p->Price && $p->Discount_Price < $p->Price;
     $unitPrice = $p->Discount_Price ?: $p->Price;
+    $onRequest = $p->isOnRequest();
     $inStock = $p->Quantity > 0;
     $reviews = $p->product_reviews;
     $reviewCount = $reviews->count();
@@ -51,7 +52,7 @@
                 'url' => $productUrl,
                 'category' => $catName,
                 'brand' => $brandName ? ['@type' => 'Brand', 'name' => $brandName] : null,
-                'offers' => [
+                'offers' => $onRequest ? null : [
                     '@type' => 'Offer',
                     'url' => $productUrl,
                     'priceCurrency' => 'XOF',
@@ -172,8 +173,8 @@
                                     @endif
                                 </div>
                                 <div class="product-infor-price mb-12">
-                                    <p class="product-price-now">@if ($p->price_from)<span class="text-caption-01 cl-text-2 fw-normal">À partir de </span>@endif{{ currencyConverter($unitPrice) }}</p>
-                                    @if ($hasDiscount)
+                                    <p class="product-price-now">@if ($onRequest){{ __('Sur demande') }}@else @if ($p->price_from)<span class="text-caption-01 cl-text-2 fw-normal">À partir de </span>@endif{{ currencyConverter($unitPrice) }}@endif</p>
+                                    @if ($hasDiscount && ! $onRequest)
                                         <div class="br-line type-vertical"></div>
                                         <p class="cl-text-3 text-decoration-line-through">{{ currencyConverter($p->Price) }}</p>
                                         <span class="badge-sale text-white fw-semibold text-caption-02">-{{ round((1 - $p->Discount_Price / $p->Price) * 100) }}%</span>
@@ -224,6 +225,7 @@
                                     </div>
                                 @endif
                                 <div class="tf-product-total-quantity">
+                                    @unless ($onRequest)
                                     <p>{{ __('Quantité :') }}</p>
                                     <div class="group-action">
                                         <div class="wg-quantity">
@@ -236,18 +238,21 @@
                                             {{ __('Ajouter au panier') }}
                                         </button>
                                     </div>
+                                    @endunless
                                     <div class="product-order-row">
+                                        @unless ($onRequest)
                                         <button type="button" class="js-add-to-cart tf-btn type-xl btn-primary animate-btn"
                                             data-id="{{ $p->id }}" data-qty-input="#productQty" data-redirect="{{ route('checkout') }}" {{ !$inStock ? 'disabled' : '' }}>
                                             {{ __('Commander') }}
                                         </button>
+                                        @endunless
                                         @if ($waNumber)
                                             <a href="https://wa.me/{{ $waNumber }}?text={{ $waText }}" target="_blank" rel="noopener"
                                                 class="tf-btn type-xl btn-whatsapp" title="{{ __('Commander via WhatsApp') }}"><i class="icon-whatsapp-brand" aria-hidden="true"></i>
                                                 {{ __('Commander via WhatsApp') }}
                                             </a>
                                         @endif
-                                        <a href="{{ route('contact.us') }}#contact-form" class="tf-btn type-xl btn-stroke" data-quote-open data-quote-service="autre" data-quote-product="{{ $name }}"
+                                        <a href="{{ route('contact.us') }}#contact-form" class="tf-btn type-xl {{ $onRequest ? 'btn-primary animate-btn' : 'btn-stroke' }}" data-quote-open data-quote-service="autre" data-quote-product="{{ $name }}"
                                             title="{{ __('Demander un devis gratuit pour ce produit') }}">{{ __('Demander un devis') }}</a>
                                     </div>
                                 </div>
@@ -299,15 +304,19 @@
                         </div>
                         <div class="prd_info d-none d-lg-grid">
                             <p class="name__prd fw-medium lh-24">{{ $name }}</p>
-                            <p class="price__prd fw-semibold">{{ currencyConverter($unitPrice) }}</p>
+                            <p class="price__prd fw-semibold">{{ $onRequest ? __('Sur demande') : currencyConverter($unitPrice) }}</p>
                         </div>
                     </div>
                 </div>
                 <div class="tf-sticky-atc-infos">
-                    <button type="button" class="tf-btn animate-btn btn-add-to-cart js-add-to-cart"
-                        data-id="{{ $p->id }}" data-qty-input="#productQty" {{ !$inStock ? 'disabled' : '' }}>
-                        {{ __('Ajouter au panier') }} — {{ currencyConverter($unitPrice) }}
-                    </button>
+                    @if ($onRequest)
+                        <a href="{{ route('contact.us') }}#contact-form" class="tf-btn animate-btn btn-add-to-cart" data-quote-open data-quote-service="autre" data-quote-product="{{ $name }}">{{ __('Demander un devis') }}</a>
+                    @else
+                        <button type="button" class="tf-btn animate-btn btn-add-to-cart js-add-to-cart"
+                            data-id="{{ $p->id }}" data-qty-input="#productQty" {{ !$inStock ? 'disabled' : '' }}>
+                            {{ __('Ajouter au panier') }} — {{ currencyConverter($unitPrice) }}
+                        </button>
+                    @endif
                 </div>
             </div>
         </div>

@@ -202,9 +202,15 @@
                                         <h3 class="title h5 mb-8"><a href="{{ $phUrl }}" class="link text-line-clamp-2">{{ $phName }}</a></h3>
                                         <p class="text-body-1 cl-text-2 text-line-clamp-3">{{ \Illuminate\Support\Str::limit(strip_tags((string) langConverter($ph2->en_About, $ph2->fr_About)), 140) }}</p>
                                     </div>
+                                    @if ($ph2->isOnRequest())
+                                        <a href="{{ $phUrl }}" class="tf-btn animate-btn small-2" title="{{ $phName }}">
+                                            <span class="text-caption-01">{{ __('Sur demande') }}</span>
+                                        </a>
+                                    @else
                                     <button type="button" class="tf-btn animate-btn small-2 js-add-to-cart" data-id="{{ $ph2->id }}" data-redirect="{{ route('checkout') }}">
                                         <span class="text-caption-01">{{ __('Commander') }} — @if ($ph2->price_from){{ __('dès') }} @endif{{ currencyConverter($phPrice) }}</span>
                                     </button>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -313,7 +319,9 @@
 
     {{-- Produit vedette : modèle « banner-product-single style-6 » de home-garden.html --}}
     @php
-        $bp = $trend->first(fn ($x) => $x->Image3 && $x->Status == 1) ?: $trend->first();
+        // Produit vedette : un produit au prix connu, car il se commande directement depuis ce bloc.
+        $achetables = $trend->reject(fn ($x) => $x->isOnRequest());
+        $bp = $achetables->first(fn ($x) => $x->Image3 && $x->Status == 1) ?: $achetables->first();
         if ($bp) {
             $bpName = langConverter($bp->en_Product_Name, $bp->fr_Product_Name);
             $bpFiles = array_values(array_filter([$bp->Primary_Image, $bp->Image2, $bp->Image3, $bp->Image4, $bp->Image5]));

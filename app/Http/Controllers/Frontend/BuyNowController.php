@@ -18,6 +18,9 @@ class BuyNowController extends Controller
         if (Auth::check()){
             if ($request->ajax()) {
                 $product=Product::with('colors','sizes',)->where('id',$request->product_id)->first();
+                if (! $product || $product->isOnRequest()) {
+                    return response()->json(['message' => __('Ce produit est vendu sur devis : demandez un devis ou écrivez-nous sur WhatsApp.')], 422);
+                }
                 $color_id = DB::table('color_product')->where('Product_Id', $request->product_id)->where('Color_Id', $request->color_id)->count();
                 $size_id = DB::table('size_product')->where('Product_Id', $request->product_id)->where('Size_Id', $request->size_id)->count();
                 if($color_id == 0 ){

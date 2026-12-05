@@ -7,7 +7,7 @@
     <title>@yield('title') {{ '| ' . $allsettings['app_title'] }}</title>
 
     <link rel="shortcut icon" href="{{ asset(IMG_FAVICON_PATH . $allsettings['favicon']) }}" type="image/x-icon">
-    <link rel="apple-touch-icon" href="{{ asset(IMG_FAVICON_PATH . $allsettings['favicon']) }}">
+    <link rel="apple-touch-icon" href="{{ asset('frontend/amerce/images/logo/apple-touch-icon.png') }}">
 
     <link rel="stylesheet" href="{{ asset('admin/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/bootstrap.min.css') }}">

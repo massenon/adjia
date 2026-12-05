@@ -59,6 +59,13 @@ Les règles ont été vérifiées visuellement sur des planches-contacts de tout
 
 Quand un prix est confirmé : modifiez-le dans l'administration (ou dans le fichier `snapshot` pour qu'il survive aux relances) et passez « à partir de » à 0 s'il s'agit d'un prix ferme. Le seeder le fait tout seul pour tout prix différent de 10 000 : le prix apparaît alors dans la méta description.
 
+## 4 bis. Produits « sur demande » et ordre de la boutique
+
+- **Prix 0 = sur demande** (`Product::isOnRequest()`). La fiche, la carte, le comparateur, les favoris et l'assistant de chat affichent « Sur demande » ; le panier et l'achat direct refusent le produit (réponse 422), il n'est donc jamais gratuit. Seuls « Demander un devis » et WhatsApp sont proposés ; la fiche n'émet pas d'`offers` JSON-LD. Un produit sur demande n'est jamais choisi comme produit vedette de l'accueil.
+- Dans `adjia_products.php` : `prix => 0` ; `nouvelles` = nombre d'images `{slug}-vN.jpg` extraites des vidéos (affichées avant les anciennes `{slug}-N.jpg`, 5 au total) ; `rang` = place dans la boutique (1 = le plus récent ; le tri « Nouveautés » est décroissant sur `created_at`, fixé à `ordre_depuis` moins `rang` minutes).
+- Images extraites des vidéos : `database/data/prepare_nouveaux_medias.py` (voir `docs/REALISATIONS.md`).
+- Décembre 2026 : trophée acrylique imprimé 25 000 (nouveau), trophée acrylique 15 000, enseignes extérieures 3D lumineuse, creusée et 3D non lumineuse (sur demande), enseigne drapeau 200 000, figurine 20 000 (nouveau), enseigne intérieure circulaire 60 cm 65 000, signalétique de direction à partir de 7 000, plaques professionnelles A4 20 000 et A3 30 000 (nouveau), trophée cristal 35 000.
+
 ## 5. Prix à valider par le client
 
 Le prix de 10 000 FCFA est un prix provisoire de l'import des annonces ; aucun nouveau prix n'a été inventé. Ces produits sont actifs avec `price_from = 1` (affichage « à partir de ») et une fiche technique « Tarif : sur devis, confirmé sur WhatsApp avant fabrication ». **57 produits sont concernés :**

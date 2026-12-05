@@ -46,7 +46,7 @@
     <meta name="twitter:image" content="{{ $seoImage }}">
 
     <link rel="icon" type="image/webp" href="{{ \App\Support\ResponsiveImage::url(IMG_FAVICON_PATH . ($allsettings['favicon'] ?? ''), 64) }}">
-    <link rel="apple-touch-icon" href="{{ asset(IMG_FAVICON_PATH . ($allsettings['favicon'] ?? '')) }}">
+    <link rel="apple-touch-icon" href="{{ asset('frontend/amerce/images/logo/apple-touch-icon.png') }}">
 
     {{-- Polices (DM Sans, icônes) auto-hébergées et préchargées ; CSS en un seul fichier minifié : voir `npm run build:front` --}}
     <link rel="preload" href="{{ asset('frontend/amerce/fonts/dm-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>

@@ -46,7 +46,7 @@
                 </div>
                 <div class="header-center">
                     <a href="{{ route('front') }}" class="logo-site" title="{{ $allsettings['app_title'] }}">
-                        <img width="150" height="48" src="{{ $logo }}" alt="{{ $allsettings['app_title'] }}" title="{{ $allsettings['app_title'] }}">
+                        <img width="50" height="56" src="{{ $logo }}" alt="{{ $allsettings['app_title'] }}" title="{{ $allsettings['app_title'] }}">
                     </a>
                 </div>
                 <div class="header-right">

@@ -284,6 +284,7 @@ La commande appelle `ProductionRolloutSeeder` : 14 étapes dans l'ordre des dép
 | # | Seeder | Effet |
 |---|---|---|
 | 12 | `AdjiaContentSeeder` | **remet** les réglages du site (nom, titres, téléphone d'appel, WhatsApp, e-mail, adresse, textes de newsletter, délai de livraison), la devise par défaut XOF (FCFA) en **supprimant les autres devises** (seules XOF, EUR et USD restent), les balises SEO des pages, les noms de menus et neuf FAQ. Crée aussi les formations et les 19 réalisations (13 vidéos, 6 photos) **absentes**, sans modifier les existantes (`FormationsSeeder`, `RealisationsSeeder`). |
+| 12 bis | `AdjiaLogoSeeder` | **remet** les réglages `main_logo`, `footer_logo` et `favicon` sur le nouveau logo (copie de `public/frontend/amerce/images/logo/` vers `public/uploaded_files/`) ; les icônes de la caisse, l'icône tactile et `favicon.ico` sont des fichiers statiques du dépôt |
 | 13 | `FrenchContentSyncSeeder` | recopie les colonnes `en_*` (le vrai texte français saisi par le client) vers `fr_*` pour les pages À propos, accueil, sliders, bannières et histoire de l'entreprise ; vide le texte arabe résiduel |
 | 14 | `AdjiaCatalogRebuildSeeder` | reconstruit le catalogue (catégories et produits) : **voir la section 7 bis, à faire valider par le client avant l'exécution** |
 
@@ -320,7 +321,7 @@ L'étape 14 (`AdjiaCatalogRebuildSeeder`) change **ce que les visiteurs voient d
 | Stock | | « fabrication sur commande » : quantité 999 sur les produits réécrits, pour ne jamais afficher « rupture » |
 | Étiquettes | 2 | `NEW` devient « Nouveau », `HOT` devient « Populaire » |
 
-**Résultat attendu :** 120 produits en base, **101 actifs** (au lieu de 10), 19 inactifs, 12 catégories actives.
+**Résultat attendu :** 123 produits en base, **104 actifs** (au lieu de 10), 19 inactifs, 12 catégories actives.
 
 **À valider avec le client avant d'appliquer :**
 
@@ -328,7 +329,7 @@ L'étape 14 (`AdjiaCatalogRebuildSeeder`) change **ce que les visiteurs voient d
 2. la liste des 19 doublons masqués (en comparant leurs photos dans l'administration) ;
 3. les titres et descriptions des 73 produits réactivés (échantillon, ou l'ensemble sur la copie locale) ;
 4. surtout les **prix** : les 57 « à partir de 10 000 FCFA » sont provisoires ;
-5. les 18 nouveaux produits ADJIA (prix indiqués dans `database/data/adjia_products.php`).
+5. les 21 nouveaux produits ADJIA (dont 3 « sur demande » à prix 0) (prix indiqués dans `database/data/adjia_products.php`).
 
 Pour montrer le résultat avant la production : charger la copie de la base de production sur un serveur de test, appliquer l'étape 14 et faire visiter la boutique. Pour restaurer **uniquement** le catalogue après coup, sauvegardez au préalable ces tables et réimportez-les en cas de refus :
 
@@ -381,12 +382,12 @@ Contenu à envoyer depuis le poste de développement (121 Mo au total) :
 
 | Dossier | Contenu | Remarque |
 |---|---|---|
-| `public/uploaded_files/product_image/` | 555 fichiers dont **63 nouveaux** nommés `<slug-du-produit>-N.jpg` (enseignes, trophées et nouvelles photos), plus le dossier `digital_items/` | **indispensable** : sans eux, 18 produits ADJIA n'ont pas de photo |
+| `public/uploaded_files/product_image/` | 555 fichiers dont **40 nouvelles images** `<slug-du-produit>-vN.jpg` extraites des vidéos et photos de décembre 2026 (en plus des `<slug-du-produit>-N.jpg`), plus le dossier `digital_items/` | **indispensable** : sans eux, 18 produits ADJIA n'ont pas de photo |
 | `public/uploaded_files/category/` | `categorie_adjia_01.jpg` à `categorie_adjia_08.jpg` | visuels des 12 catégories |
 | `public/uploaded_files/atelier/` | 6 photos `atelier-adjia-*.jpg` | page « Nos réalisations » et accueil |
-| `public/uploaded_files/atelier/videos/` | 13 vidéos `atelier-adjia-realisation-01` à `13` (`.mp4`, une `.mov`) | 45 Mo avec les photos |
-| `public/uploaded_files/atelier/videos/web/` | 13 versions web allégées (`.mp4`) | lues par la page « Nos réalisations » |
-| `public/uploaded_files/atelier/videos/posters/` | 13 affiches `.jpg` | image affichée avant la lecture |
+| `public/uploaded_files/atelier/videos/web/` | 42 versions web allégées `atelier-adjia-realisation-01` à `42` (`.mp4`, environ 75 Mo) | lues par la page « Nos réalisations » (les numéros 14 à 42 datent de décembre 2026) |
+| `public/uploaded_files/atelier/videos/posters/` | 42 affiches `.jpg` | image affichée avant la lecture |
+| `public/uploaded_files/atelier/videos/` (racine) | 13 originaux (`.mp4`, une `.mov`) | facultatifs : seules les versions `web/` sont lues |
 | `public/uploaded_files/formations/` et `realisations/` | dossiers vides à créer | ensuite alimentés par l'administration (images de formations, nouveaux médias de réalisations) |
 | autres sous-dossiers (`about_us_page`, `slider`, `banner`, `brand`, `blog`, `logo`, `favicon`, `testimonial`, `promotion`, `imgae_gallery`, `payment-gateway`, ...) | images du site actuel | déjà présentes sur le serveur de production actuel ; renvoyer seulement ce qui manque |
 

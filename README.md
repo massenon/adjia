@@ -17,9 +17,9 @@ Le site d'origine était un modèle de boutique générique. Cette **refonte** e
 outil sur mesure : une vitrine qui donne envie de demander un devis, une boutique qui encaisse en Mobile Money, et un
 back-office qui suit le client du premier message jusqu'à l'écriture comptable.
 
-- **101 produits actifs** dans **12 catégories**, fiches rédigées pour la vente et le référencement.
+- **104 produits actifs** dans **12 catégories**, fiches rédigées pour la vente et le référencement.
 - **Interface, adresses (`/boutique`, `/produit/{slug}`), e-mails, PDF et SEO en français**, avec redirections 301 depuis les anciennes adresses.
-- **810 tests automatisés** (9 099 assertions) et un contrôle de mise en production en une commande.
+- **815 tests automatisés** (9 205 assertions) et un contrôle de mise en production en une commande.
 
 ## Fonctionnalités
 

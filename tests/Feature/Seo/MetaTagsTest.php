@@ -40,6 +40,10 @@ class MetaTagsTest extends SeoTestCase
 
     public function test_les_pages_privees_sont_en_noindex()
     {
+        // Les balises SEO des pages sont des données (seeders) : on ne dépend pas de l'état de la base de test.
+        foreach (['cart', 'sign-in'] as $slug) {
+            \App\Models\SeoSetting::unguarded(fn () => \App\Models\SeoSetting::updateOrCreate(['slug' => $slug], ['title' => 'Page ' . $slug, 'description' => 'Description', 'keywords' => 'adjia']));
+        }
         foreach ([route('cart.content'), route('login'), route('category.search', ['search' => 'enseigne'])] as $url) {
             $this->get($url)->assertSee('name="robots" content="noindex', false);
         }

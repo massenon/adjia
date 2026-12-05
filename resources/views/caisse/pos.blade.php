@@ -8,6 +8,8 @@
     <meta name="theme-color" content="#986848">
     <title>Caisse | {{ $societe ?: config('app.name') }}</title>
     <link rel="manifest" href="{{ route('admin.caisse.manifest', [], false) }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('frontend/amerce/images/logo/favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('frontend/amerce/images/logo/apple-touch-icon.png') }}">
     <link rel="stylesheet" href="{{ asset('frontend/amerce/fonts/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('backend/css/caisse.css') }}">

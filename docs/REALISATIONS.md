@@ -15,6 +15,8 @@ Table `realisations` (migration `2026_11_20_000002`) : type photo|video, titre, 
 
 `php artisan db:seed --class=RealisationsSeeder` (appelé par `AdjiaContentSeeder`) importe 13 vidéos (versions web `uploaded_files/atelier/videos/web/*.mp4`, affiches `videos/posters`) et 6 photos d'atelier, titrées « Réalisation ADJIA : … ». Idempotent : un slug existant n'est jamais modifié. Les vidéos 01 et 09 sont deux prises du même sujet.
 
+`RealisationsNouveautesSeeder` ajoute les 29 vidéos de décembre 2026 (numéros 14 à 42, de la plus récente à la plus ancienne) **en tête** de la liste : les réalisations existantes sont décalées une seule fois. Titres sans nom de client. Fichiers, affiches et `database/data/nouveaux_medias.json` : `python database/data/prepare_nouveaux_medias.py <dossier_livraison> public/uploaded_files` (ffmpeg requis). Étape « référence » de `adjia:deployer-donnees` : relançable sans risque.
+
 Versions web : MP4 H.264, 720 px maximum, `faststart`, créées avec ffmpeg dans `public/uploaded_files/atelier/videos/web/` ; les originaux sont conservés.
 
 ## Administration (menu Contenu > Réalisations)

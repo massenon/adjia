@@ -71,16 +71,16 @@ class RolloutTest extends DeployTestCase
         $this->assertSame(['atelier', 'boutique'], DB::table('caisse_points_vente')->orderBy('code')->pluck('code')->all());
         $this->assertTrue(DB::table('compta_comptes')->count() > 100);
         $this->assertTrue(DB::table('permissions')->where('name', 'chat-list')->exists());
-        // 73 produits hérités + 10 actifs + 18 nouveaux (les 19 doublons n'existent que dans la base importée de production)
-        $this->assertSame(101, DB::table('products')->count());
-        $this->assertSame(101, DB::table('products')->where('Status', 1)->count());
+        // 73 produits hérités + 10 actifs + 21 nouveaux (les 19 doublons n'existent que dans la base importée de production)
+        $this->assertSame(104, DB::table('products')->count());
+        $this->assertSame(104, DB::table('products')->where('Status', 1)->count());
     }
 
     public function test_le_contenu_n_est_applique_qu_une_fois_sauf_demande()
     {
         DB::table('settings')->where('slug', ProductionRolloutSeeder::MEMOIRE)->delete();
         $this->assertNull(ProductionRolloutSeeder::contenuAppliqueLe());
-        $this->assertCount(14, array_filter((new ProductionRolloutSeeder())->plan(), function ($e) {
+        $this->assertCount(16, array_filter((new ProductionRolloutSeeder())->plan(), function ($e) {
             return $e['prevue'];
         }));
 
@@ -94,7 +94,7 @@ class RolloutTest extends DeployTestCase
         $this->rollout(false);
         $this->assertEquals(77777, DB::table('products')->where('id', $id)->value('Price'));
         $this->assertSame('+229 00 00 00 00', DB::table('settings')->where('slug', 'call_us')->value('value'));
-        $this->assertCount(11, array_filter((new ProductionRolloutSeeder())->plan(), function ($e) {
+        $this->assertCount(12, array_filter((new ProductionRolloutSeeder())->plan(), function ($e) {
             return $e['prevue'];
         }));
 

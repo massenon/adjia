@@ -3,7 +3,11 @@
 <div class="position-relative">
     <x-front.product-card :product="$wishlist->product" />
     <div class="d-grid gap-2 mt-12">
-        <button type="button" class="tf-btn animate-btn small js-add-to-cart" data-id="{{ $wishlist->product->id }}" aria-label="{{ __('Ajouter au panier') }} : {{ $pname }}">{{ __('Ajouter au panier') }}</button>
+        @if ($wishlist->product->isOnRequest())
+            <a href="{{ route('single.product', $wishlist->product->en_Product_Slug) }}" class="tf-btn animate-btn small" aria-label="{{ __('Demander un devis') }} : {{ $pname }}">{{ __('Demander un devis') }}</a>
+        @else
+            <button type="button" class="tf-btn animate-btn small js-add-to-cart" data-id="{{ $wishlist->product->id }}" aria-label="{{ __('Ajouter au panier') }} : {{ $pname }}">{{ __('Ajouter au panier') }}</button>
+        @endif
         <button type="button" class="tf-btn btn-stroke small js-list-remove" data-url="{{ route('wishlist.delete') }}" data-id="{{ $wishlist->id }}" aria-label="{{ __('Retirer des favoris') }} : {{ $pname }}">{{ __('Retirer des favoris') }}</button>
     </div>
 </div>

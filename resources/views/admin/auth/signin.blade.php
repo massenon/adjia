@@ -10,7 +10,7 @@
     <link rel="shortcut icon" href="{{asset(IMG_FAVICON_PATH.'favicon.png')}}" type="image/x-icon">
 
     <!-- Apple touch icon included -->
-    <link rel="apple-touch-icon" href="{{asset(IMG_FAVICON_PATH.'favicon.png')}}">
+    <link rel="apple-touch-icon" href="{{asset('frontend/amerce/images/logo/apple-touch-icon.png')}}">
 
     <!-- All CSS files included here -->
     <link rel="stylesheet" href="{{asset('admin/css/all.min.css')}}">
@@ -30,7 +30,7 @@
                 <div class="authentication__item">
                     <div class="authentication__item__logo">
                         <a href="{{route('front')}}">
-                            <img src="{{asset(IMG_LOGO_PATH.$allsettings['main_logo'])}}" alt="icon">
+                            <img src="{{asset(IMG_LOGO_PATH.$allsettings['main_logo'])}}" alt="{{ $allsettings['app_title'] }}" width="64" height="72">
                         </a>
                     </div>
                     <div class="authentication__item__title mb-30">

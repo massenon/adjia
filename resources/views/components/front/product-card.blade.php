@@ -45,9 +45,13 @@
             </div>
         @endif
         <div class="price-wrap">
+            @if ($product->isOnRequest())
+                <span class="price-new text-primary fw-semibold">{{ __('Sur demande') }}</span>
+            @else
             <span class="price-new text-primary fw-semibold">@if ($product->price_from)<span class="text-caption-01 cl-text-2 fw-normal">Dès </span>@endif{{ currencyConverter($product->Discount_Price ?: $product->Price) }}</span>
             @if ($hasDiscount)
                 <span class="price-old text-caption-01 cl-text-3">{{ currencyConverter($product->Price) }}</span>
+            @endif
             @endif
         </div>
     </div>

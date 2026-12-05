@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin\Caisse;
 use App\Http\Controllers\Controller;
 use App\Models\Caisse\PointVente;
 use App\Models\Caisse\Session;
-use App\Models\Setting;
 use App\Services\Caisse\CaisseSettings;
 use App\Services\Caisse\PinService;
 use App\Services\Facturation\Parametres;
@@ -79,8 +78,6 @@ class PosController extends Controller
 
     public function manifest()
     {
-        $favicon = (string) Setting::where('slug', 'favicon')->value('value');
-
         return response()->json([
             'name' => 'Caisse ' . ((string) app(Parametres::class)->get('raison_sociale') ?: config('app.name')),
             'short_name' => 'Caisse',
@@ -91,7 +88,11 @@ class PosController extends Controller
             'display_override' => ['fullscreen', 'standalone'],
             'background_color' => '#F7F7F7',
             'theme_color' => '#986848',
-            'icons' => $favicon !== '' ? [['src' => '/' . IMG_FAVICON_PATH . $favicon, 'sizes' => 'any', 'purpose' => 'any']] : [],
+            'icons' => [
+                ['src' => '/frontend/amerce/images/logo/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png', 'purpose' => 'any'],
+                ['src' => '/frontend/amerce/images/logo/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any'],
+                ['src' => '/frontend/amerce/images/logo/icon-maskable-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'maskable'],
+            ],
         ], 200, ['Content-Type' => 'application/manifest+json']);
     }
 

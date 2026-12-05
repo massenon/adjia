@@ -36,7 +36,7 @@
                         <td align="center" style="padding:8px 0 20px;">
                             <a href="{{ $brand->siteUrl }}" style="text-decoration:none;">
                                 @if ($brand->logoUrl)
-                                    <img src="{{ $brand->logoUrl }}" alt="{{ $brand->name }}" height="44" style="display:block;height:44px;width:auto;border:0;">
+                                    <img src="{{ $brand->logoUrl }}" alt="{{ $brand->name }}" height="72" style="display:block;height:72px;width:auto;border:0;">
                                 @else
                                     <span style="font:700 22px Arial,Helvetica,sans-serif;color:#986848;">{{ $brand->name }}</span>
                                 @endif

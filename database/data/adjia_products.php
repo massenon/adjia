@@ -6,25 +6,30 @@
  *
  * Champs :  slug, nom, cat (id catégorie), brand (clé de marque), prix, depuis (prix « à partir de »),
  *           accroche (A de AIDA), atouts [[caractéristique, bénéfice]], fiche [libellé => valeur],
- *           meta (≤ 155 car.), images (nb d'images), vedette (bool).
+ *           meta (≤ 155 car.), images (nb d'images anciennes {slug}-N.jpg), nouvelles (nb d'images {slug}-vN.jpg extraites des vidéos,
+ *           affichées avant les anciennes, 5 au total), rang (1 = produit le plus récent de la boutique), vedette (bool).
+ *           Prix 0 = « sur demande » : produit non achetable en ligne (devis et WhatsApp).
  */
 return [
+    // Date de référence du classement : le produit de rang 1 est créé à cette minute, le rang 2 une minute plus tôt, etc.
+    'ordre_depuis' => '2026-12-05 12:00:00',
+
     'nouveaux' => [
         [
             'slug' => 'enseigne-exterieure-creusee-lumineuse', 'nom' => 'Enseigne extérieure creusée lumineuse', 'cat' => 8, 'brand' => 'enseignes',
-            'prix' => 160000, 'depuis' => true, 'images' => 2, 'vedette' => true,
+            'prix' => 0, 'depuis' => false, 'images' => 2, 'nouvelles' => 2, 'rang' => 4, 'vedette' => true,
             'accroche' => "De nuit comme de jour, votre nom s'impose. Des lettres creusées et rétroéclairées qui transforment votre façade en point de repère.",
             'atouts' => [
                 ['Lettres creusées et lumineuses', 'un halo net qui attire le regard dès la tombée de la nuit'],
                 ['Fabrication sur mesure', 'votre logo, vos couleurs, vos proportions, sans compromis'],
                 ['Conçue pour l’extérieur', 'une enseigne pensée pour affronter soleil, poussière et pluie'],
             ],
-            'fiche' => ['Usage' => 'Extérieur', 'Éclairage' => 'Lumineuse (LED)', 'Finition' => 'Lettres creusées', 'Tarif' => 'À partir de 160 000 FCFA, selon les dimensions'],
-            'meta' => 'Enseigne extérieure creusée lumineuse sur mesure, fabriquée à Abomey-Calavi. À partir de 160 000 FCFA. Devis gratuit sur WhatsApp.',
+            'fiche' => ['Usage' => 'Extérieur', 'Éclairage' => 'Lumineuse (LED)', 'Finition' => 'Lettres creusées', 'Tarif' => 'Sur demande : devis gratuit selon vos dimensions'],
+            'meta' => 'Enseigne extérieure creusée lumineuse sur mesure, fabriquée à Abomey-Calavi. Prix sur demande, devis gratuit sur WhatsApp.',
         ],
         [
             'slug' => 'enseigne-interieure-circulaire-lumineuse-3d-60-cm', 'nom' => 'Enseigne intérieure circulaire lumineuse, incrustation 3D, 60 cm', 'cat' => 8, 'brand' => 'enseignes',
-            'prix' => 65000, 'depuis' => false, 'images' => 2, 'vedette' => false,
+            'prix' => 65000, 'depuis' => false, 'images' => 2, 'nouvelles' => 4, 'rang' => 8, 'vedette' => false,
             'accroche' => "Un cercle de lumière derrière votre logo : l'accueil de votre salon, cabinet ou boutique prend tout de suite une allure haut de gamme.",
             'atouts' => [
                 ['Format circulaire de 60 cm de diamètre', 'une présence élégante, idéale derrière un comptoir ou à l’accueil'],
@@ -59,16 +64,16 @@ return [
             'meta' => 'Enseigne intérieure 50 x 50 cm avec impression 3D, non lumineuse. 35 000 FCFA. Personnalisée avec votre logo par ADJIA.',
         ],
         [
-            'slug' => 'signaletique-porte-34x8-cm', 'nom' => 'Signalétique d’indication pour portes, 34 x 8 cm', 'cat' => 8, 'brand' => 'enseignes',
-            'prix' => 7000, 'depuis' => false, 'images' => 2, 'vedette' => false,
+            'slug' => 'signaletique-porte-34x8-cm', 'nom' => 'Signalétique de direction pour portes et bureaux', 'cat' => 8, 'brand' => 'enseignes',
+            'prix' => 7000, 'depuis' => true, 'images' => 2, 'nouvelles' => 5, 'rang' => 9, 'vedette' => false,
             'accroche' => "Fini les visiteurs perdus : une plaque claire sur chaque porte, pour orienter vos clients et valoriser vos locaux.",
             'atouts' => [
-                ['Format 34 x 8 cm', 'lisible de loin, discret sur la porte'],
-                ['Texte personnalisé', 'bureau, direction, salle de soins, toilettes : vous choisissez le message'],
-                ['Finition soignée', 'une signalétique cohérente d’un bout à l’autre de votre établissement'],
+                ['Plaques de direction en acrylique', 'bureau, direction, salle de soins, toilettes ou interdiction : vous choisissez le message'],
+                ['Couleurs et formats au choix', 'bleu, vert, rouge, noir ou transparent, du petit format de porte au grand panneau'],
+                ['Fixation soignée', 'une signalétique cohérente d’un bout à l’autre de votre établissement'],
             ],
-            'fiche' => ['Usage' => 'Intérieur', 'Dimensions' => '34 x 8 cm', 'Personnalisation' => 'Texte au choix', 'Prix' => '7 000 FCFA l’unité'],
-            'meta' => 'Plaque de signalétique pour portes 34 x 8 cm, texte personnalisé. 7 000 FCFA. Commandez par WhatsApp auprès d’ADJIA.',
+            'fiche' => ['Usage' => 'Intérieur', 'Matière' => 'Acrylique', 'Personnalisation' => 'Texte, couleur et format au choix', 'Prix' => 'À partir de 7 000 FCFA l’unité, selon le format'],
+            'meta' => 'Signalétique de direction pour portes et bureaux, texte et couleur au choix. À partir de 7 000 FCFA. Commandez par WhatsApp auprès d’ADJIA.',
         ],
         [
             'slug' => 'roll-up-85x200-cm', 'nom' => 'Roll-up 85 x 200 cm', 'cat' => 8, 'brand' => 'enseignes',
@@ -107,20 +112,32 @@ return [
             'meta' => 'Numéros de chambres d’hôtel personnalisés à partir de 5 000 FCFA : plusieurs styles, gravure nette. Devis par série chez ADJIA.',
         ],
         [
-            'slug' => 'plaque-professionnelle-impression-uv', 'nom' => 'Plaque professionnelle, impression UV', 'cat' => 8, 'brand' => 'enseignes',
-            'prix' => 20000, 'depuis' => true, 'images' => 2, 'vedette' => false,
+            'slug' => 'plaque-professionnelle-impression-uv', 'nom' => 'Plaque professionnelle A4, impression UV', 'cat' => 8, 'brand' => 'enseignes',
+            'prix' => 20000, 'depuis' => false, 'images' => 2, 'nouvelles' => 2, 'rang' => 10, 'vedette' => false,
             'accroche' => "Cabinet, étude, agence : une plaque à l'entrée, et votre sérieux est déjà établi avant même la poignée de main.",
             'atouts' => [
-                ['Impression UV', 'couleurs vives, texte net, résistance durable'],
-                ['Deux formats : A4 et A3', 'A4 : 20 000 FCFA · A3 : 30 000 FCFA'],
+                ['Format A4', 'une plaque lisible, idéale pour la porte d’un bureau, d’un cabinet ou d’une agence'],
+                ['Impression UV sur acrylique', 'couleurs vives, texte net, résistance durable'],
                 ['Contenu à votre image', 'logo, nom, titre, horaires, coordonnées : tout est personnalisable'],
             ],
-            'fiche' => ['Formats' => 'A4 (20 000 FCFA) · A3 (30 000 FCFA)', 'Impression' => 'UV', 'Usage' => 'Cabinets, études, entreprises'],
-            'meta' => 'Plaque professionnelle impression UV : A4 20 000 FCFA, A3 30 000 FCFA. Personnalisée avec votre logo et vos coordonnées. ADJIA.',
+            'fiche' => ['Format' => 'A4', 'Matière' => 'Acrylique transparent', 'Impression' => 'UV', 'Usage' => 'Cabinets, études, entreprises', 'Prix' => '20 000 FCFA'],
+            'meta' => 'Plaque professionnelle A4 en acrylique, impression UV, personnalisée avec votre logo et vos coordonnées. 20 000 FCFA. ADJIA.',
+        ],
+        [
+            'slug' => 'plaque-professionnelle-a3-impression-uv', 'nom' => 'Plaque professionnelle A3, impression UV', 'cat' => 8, 'brand' => 'enseignes',
+            'prix' => 30000, 'depuis' => false, 'images' => 0, 'nouvelles' => 2, 'rang' => 11, 'vedette' => false,
+            'accroche' => "Plus grande, plus visible : la plaque A3 qui affiche votre raison sociale à l'entrée de vos locaux, dès le premier regard.",
+            'atouts' => [
+                ['Format A3', 'une grande surface pour votre logo, vos activités et vos coordonnées'],
+                ['Impression UV sur acrylique', 'couleurs vives, texte net, résistance durable'],
+                ['Contenu à votre image', 'logo, nom, titre, horaires, coordonnées : tout est personnalisable'],
+            ],
+            'fiche' => ['Format' => 'A3', 'Matière' => 'Acrylique transparent', 'Impression' => 'UV', 'Usage' => 'Cabinets, études, entreprises', 'Prix' => '30 000 FCFA'],
+            'meta' => 'Plaque professionnelle A3 en acrylique, impression UV, personnalisée avec votre logo et vos coordonnées. 30 000 FCFA. ADJIA.',
         ],
         [
             'slug' => 'trophee-personnalise-cristal', 'nom' => 'Trophée personnalisé en cristal', 'cat' => 16, 'brand' => 'trophees',
-            'prix' => 35000, 'depuis' => false, 'images' => 4, 'vedette' => true,
+            'prix' => 35000, 'depuis' => false, 'images' => 4, 'nouvelles' => 2, 'rang' => 12, 'vedette' => true,
             'accroche' => "Un lauréat se souvient du trophée, pas du discours. Le cristal donne à votre remise de prix la noblesse qu'elle mérite.",
             'atouts' => [
                 ['Cristal transparent', 'un éclat prestigieux, une présence immédiate sur l’étagère'],
@@ -131,16 +148,40 @@ return [
             'meta' => 'Trophée en cristal personnalisé : gravure du nom, du titre et de la date. 35 000 FCFA l’unité. Formes disponibles sur demande, ADJIA.',
         ],
         [
+            'slug' => 'figurine-personnalisee-acrylique', 'nom' => 'Figurine personnalisée en acrylique, socle gravé', 'cat' => 1, 'brand' => 'perso',
+            'prix' => 20000, 'depuis' => false, 'images' => 0, 'nouvelles' => 4, 'rang' => 7, 'vedette' => false,
+            'accroche' => "Et si vous pouviez offrir la personne elle-même ? Votre photo découpée à sa silhouette, debout sur un socle à son nom.",
+            'atouts' => [
+                ['Photo découpée à la silhouette', 'un rendu fidèle, en couleur, sur acrylique transparent'],
+                ['Socle noir avec plaque dorée gravée', 'un nom, un titre ou un message, gravé pour durer'],
+                ['Idée cadeau', 'diplôme, anniversaire, mariage, remise de prix ou hommage'],
+            ],
+            'fiche' => ['Matière' => 'Acrylique imprimé', 'Socle' => 'Noir, plaque dorée gravée', 'Personnalisation' => 'Votre photo et votre texte', 'Prix' => '20 000 FCFA'],
+            'meta' => 'Figurine personnalisée en acrylique : votre photo découpée à la silhouette sur un socle gravé. 20 000 FCFA. Fabrication ADJIA.',
+        ],
+        [
             'slug' => 'trophee-acrylique-sur-mesure', 'nom' => 'Trophée acrylique sur mesure', 'cat' => 16, 'brand' => 'trophees',
-            'prix' => 15000, 'depuis' => true, 'images' => 5, 'vedette' => false,
+            'prix' => 15000, 'depuis' => false, 'images' => 5, 'nouvelles' => 4, 'rang' => 2, 'vedette' => false,
             'accroche' => "Votre événement mérite un trophée qui lui ressemble. En acrylique, toutes les formes et toutes les couleurs deviennent possibles.",
             'atouts' => [
                 ['Toutes formes disponibles', 'du modèle classique à la forme qui reprend votre logo'],
                 ['Couleurs personnalisables', 'aux teintes de votre marque ou de votre événement'],
                 ['Échantillons sur demande', 'touchez, comparez, choisissez avant de commander'],
             ],
-            'fiche' => ['Matière' => 'Acrylique', 'Formes' => 'Sur mesure, toutes formes', 'Couleurs' => 'Personnalisables', 'Tarif' => 'À partir de 15 000 FCFA'],
-            'meta' => 'Trophée acrylique sur mesure : toutes formes, couleurs au choix. À partir de 15 000 FCFA. Échantillons sur demande, ADJIA.',
+            'fiche' => ['Matière' => 'Acrylique', 'Formes' => 'Sur mesure, toutes formes', 'Couleurs' => 'Personnalisables', 'Prix' => '15 000 FCFA'],
+            'meta' => 'Trophée acrylique sur mesure : formes découpées, gravure sur socle. 15 000 FCFA. Échantillons sur demande, fabrication ADJIA.',
+        ],
+        [
+            'slug' => 'trophee-acrylique-imprime-couleur', 'nom' => 'Trophée acrylique imprimé en couleur, socle noir', 'cat' => 16, 'brand' => 'trophees',
+            'prix' => 25000, 'depuis' => false, 'images' => 0, 'nouvelles' => 5, 'rang' => 1, 'vedette' => true,
+            'accroche' => "Un trophée qui fait lever la salle. Votre thème, vos couleurs et votre emblème imprimés sur l'acrylique, posés sur un socle noir à plaque gravée.",
+            'atouts' => [
+                ['Impression couleur sur acrylique', 'drapeau, étoile, note de musique, logo : un visuel éclatant qui ne ternit pas'],
+                ['Plaque gravée au nom du lauréat', 'chaque trophée porte le nom, le titre et la date de la remise'],
+                ['Socle noir stable', 'une présentation sobre qui met la pièce en valeur sur n’importe quelle étagère'],
+            ],
+            'fiche' => ['Matière' => 'Acrylique imprimé en couleur', 'Socle' => 'Noir, plaque gravée', 'Personnalisation' => 'Visuel, texte et couleurs au choix', 'Prix' => '25 000 FCFA'],
+            'meta' => 'Trophée acrylique imprimé en couleur sur socle noir, plaque gravée au nom du lauréat. 25 000 FCFA. Fabrication ADJIA à Abomey-Calavi.',
         ],
         [
             'slug' => 'enseigne-3d-lumineuse-interieure', 'nom' => 'Enseigne 3D lumineuse intérieure', 'cat' => 8, 'brand' => 'enseignes',
@@ -168,15 +209,15 @@ return [
         ],
         [
             'slug' => 'enseigne-exterieure-3d-non-lumineuse', 'nom' => 'Enseigne extérieure en 3D non lumineuse', 'cat' => 8, 'brand' => 'enseignes',
-            'prix' => 150000, 'depuis' => true, 'images' => 2, 'vedette' => false,
+            'prix' => 0, 'depuis' => false, 'images' => 2, 'nouvelles' => 3, 'rang' => 5, 'vedette' => false,
             'accroche' => "Du volume, de la matière, de la présence : votre façade se lit de loin, sans une seule ampoule.",
             'atouts' => [
                 ['Lettres et logo en 3D', 'des ombres naturelles qui donnent du relief toute la journée'],
                 ['Construction extérieure', 'pensée pour résister au soleil et aux intempéries'],
                 ['Sans éclairage', 'moins de câblage, une enseigne sobre et durable'],
             ],
-            'fiche' => ['Usage' => 'Extérieur', 'Finition' => 'Relief 3D', 'Éclairage' => 'Non lumineuse', 'Tarif' => 'À partir de 150 000 FCFA, selon les dimensions'],
-            'meta' => 'Enseigne extérieure en 3D non lumineuse, lettres en relief pour façade. À partir de 150 000 FCFA. Fabrication ADJIA sur mesure.',
+            'fiche' => ['Usage' => 'Extérieur', 'Finition' => 'Relief 3D', 'Éclairage' => 'Non lumineuse', 'Tarif' => 'Sur demande : devis gratuit selon vos dimensions'],
+            'meta' => 'Enseigne extérieure en 3D non lumineuse, lettres en relief pour façade. Prix sur demande, devis gratuit. Fabrication ADJIA sur mesure.',
         ],
         [
             'slug' => 'enseigne-totem-double-face-lumineuse', 'nom' => 'Enseigne totem double face lumineuse', 'cat' => 8, 'brand' => 'enseignes',
@@ -192,15 +233,15 @@ return [
         ],
         [
             'slug' => 'enseigne-exterieure-lumineuse-3d', 'nom' => 'Enseigne extérieure lumineuse en 3D', 'cat' => 8, 'brand' => 'enseignes',
-            'prix' => 250000, 'depuis' => true, 'images' => 3, 'vedette' => true,
+            'prix' => 0, 'depuis' => false, 'images' => 3, 'nouvelles' => 3, 'rang' => 3, 'vedette' => true,
             'accroche' => "Quand la nuit tombe, votre enseigne s'allume. Des lettres 3D lumineuses qui font de votre façade une vitrine.",
             'atouts' => [
                 ['Lettres 3D lumineuses', 'visibilité maximale, de jour comme de nuit'],
                 ['Pour commerces, restaurants, agences', 'un signal fort pour attirer le passage'],
                 ['Sur mesure', 'police, couleurs et dimensions adaptées à votre façade'],
             ],
-            'fiche' => ['Usage' => 'Extérieur', 'Finition' => 'Lettres 3D', 'Éclairage' => 'Lumineuse', 'Tarif' => 'À partir de 250 000 FCFA, selon les dimensions'],
-            'meta' => 'Enseigne extérieure lumineuse en 3D pour façade de commerce. À partir de 250 000 FCFA. Fabrication sur mesure ADJIA.',
+            'fiche' => ['Usage' => 'Extérieur', 'Finition' => 'Lettres 3D', 'Éclairage' => 'Lumineuse', 'Tarif' => 'Sur demande : devis gratuit selon vos dimensions'],
+            'meta' => 'Enseigne extérieure lumineuse en 3D pour façade de commerce. Prix sur demande, devis gratuit. Fabrication sur mesure ADJIA.',
         ],
         [
             'slug' => 'enseigne-drapeau-circulaire-double-face-lumineuse-70-cm', 'nom' => 'Enseigne drapeau circulaire double face lumineuse, 70 cm', 'cat' => 8, 'brand' => 'enseignes',
@@ -216,7 +257,7 @@ return [
         ],
         [
             'slug' => 'enseigne-drapeau-double-face-lumineuse', 'nom' => 'Enseigne drapeau double face lumineuse', 'cat' => 8, 'brand' => 'enseignes',
-            'prix' => 200000, 'depuis' => false, 'images' => 2, 'vedette' => false,
+            'prix' => 200000, 'depuis' => false, 'images' => 2, 'nouvelles' => 3, 'rang' => 6, 'vedette' => false,
             'accroche' => "Pharmacie, clinique, agence, bureau : l'enseigne drapeau lumineuse qui vous rend visible bien avant la porte d'entrée.",
             'atouts' => [
                 ['Format drapeau double face', 'lisible des deux sens de circulation'],

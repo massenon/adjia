@@ -21,6 +21,9 @@ class CartController extends Controller
             $product = Product::with('colors', 'sizes',)
                 ->where('id', $request->product_id)
                 ->first();
+            if (! $product || $product->isOnRequest()) {
+                return response()->json(['message' => __('Ce produit est vendu sur devis : demandez un devis ou écrivez-nous sur WhatsApp.')], 422);
+            }
             $cd = Cart::content();
             $ta = 0;
             foreach (Cart::content() as $cart) {
@@ -91,9 +94,9 @@ class CartController extends Controller
         $content = Cart::content();
         $data['content'] = $content;
         $seo = SeoSetting::where('slug', 'cart')->first();
-        $data['title'] = $seo->title;
-        $data['description'] = $seo->description;
-        $data['keywords'] = $seo->keywords;
+        $data['title'] = $seo?->title;
+        $data['description'] = $seo?->description;
+        $data['keywords'] = $seo?->keywords;
         if ($content->count()) {
             return view('front.pages.cart.cart_content', $data);
         }

@@ -118,6 +118,12 @@ class CatalogDataTest extends TestCase
     }
 
     /** Lignes actives après reconstruction : [catégorie, identifiant, images]. */
+    /** 1..n, et aucun numéro pour n = 0 (range(1, 0) renverrait [1, 0]). */
+    private function numeros(int $n): array
+    {
+        return $n > 0 ? range(1, $n) : [];
+    }
+
     private function actifs(): array
     {
         $data = $this->data();
@@ -128,7 +134,11 @@ class CatalogDataTest extends TestCase
             $rows[] = [$cat, "h$id", $snap[$id]['images']];
         }
         foreach ($products['nouveaux'] as $p) {
-            $rows[] = [$p['cat'], $p['slug'], array_map(fn ($i) => "{$p['slug']}-$i.jpg", range(1, $p['images']))];
+            $images = array_merge(
+                array_map(fn ($i) => "{$p['slug']}-v$i.jpg", $this->numeros($p['nouvelles'] ?? 0)),
+                array_map(fn ($i) => "{$p['slug']}-$i.jpg", $this->numeros($p['images']))
+            );
+            $rows[] = [$p['cat'], $p['slug'], array_slice($images, 0, 5)];
         }
         foreach ($products['existants'] as $id => $p) {
             $rows[] = [ProductClassifier::classify($p['nom']), "e$id", $snap[$id]['images']];

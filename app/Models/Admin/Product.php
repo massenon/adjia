@@ -61,6 +61,14 @@ class Product extends Model
             ],
         ];
     }
+    /**
+     * Produit « sur demande » : prix à 0, non achetable en ligne. Seul le devis (ou WhatsApp) permet de le commander.
+     */
+    public function isOnRequest(): bool
+    {
+        return (float) $this->Price <= 0;
+    }
+
     public function category(){
         return $this->belongsTo(Category::class,'Category_Id');
     }

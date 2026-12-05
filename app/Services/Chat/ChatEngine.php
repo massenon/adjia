@@ -134,6 +134,10 @@ class ChatEngine
             return '';
         }
 
+        if ($extra['prix'] <= 0) {
+            return ' — prix sur demande (devis gratuit)';
+        }
+
         return ' — ' . ($extra['a_partir_de'] ? 'à partir de ' : 'prix : ') . number_format($extra['prix'], 0, ',', ' ') . ' FCFA';
     }
 
