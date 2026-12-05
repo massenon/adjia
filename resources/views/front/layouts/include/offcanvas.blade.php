@@ -18,6 +18,9 @@
             <p class="lh-26 cl-text-2 mb-4">{{ $allsettings['address'] }}, {{ $allsettings['state'] }}, {{ $allsettings['country'] }}</p>
             <a href="mailto:{{ $allsettings['email'] }}" class="cl-text-2 link mb-8">{{ $allsettings['email'] }}</a>
             <a href="tel:{{ preg_replace('/\s+/', '', $allsettings['call_us']) }}" class="cl-text-2 link">{{ $allsettings['call_us'] }}</a>
+            @if (trim((string) ($allsettings['call_us_2'] ?? '')) !== '')
+                <a href="tel:{{ preg_replace('/\s+/', '', $allsettings['call_us_2']) }}" class="cl-text-2 link">{{ $allsettings['call_us_2'] }}</a>
+            @endif
         </div>
     </div>
     <div class="canvas-footer">

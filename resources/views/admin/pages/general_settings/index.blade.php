@@ -58,6 +58,11 @@
                                                     value="{{ @$allsettings['call_us'] }}" required="">
                                             </div>
                                             <div class="input__group mb-25">
+                                                <label for="call_us_2">{{ __('Second numéro d’appel (facultatif)') }}</label>
+                                                <input type="text" class="form-control" id="call_us_2" name="call_us_2"
+                                                    value="{{ @$allsettings['call_us_2'] }}">
+                                            </div>
+                                            <div class="input__group mb-25">
                                                 <label for="title">{{ __('Email') }}</label>
                                                 <input type="text" class="form-control" id="email" name="email"
                                                     value="{{ @$allsettings['email'] }}" required="">

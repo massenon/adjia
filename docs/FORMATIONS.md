@@ -23,6 +23,8 @@ Le seeder `FormationsSeeder` (appelé par `AdjiaContentSeeder`) publie les **10 
 
 Rien n'est inventé au-delà du tableau : pas de programme jour par jour, pas d'effectif maximum, pas de liste de matériel, niveau « Tous niveaux ». Le lieu (atelier d'Abomey-Calavi) et l'attestation de fin de formation ADJIA (document interne, aucune certification officielle) étaient déjà annoncés sur le site. Programme détaillé, prérequis, image et sessions se complètent dans l'administration.
 
+**Deux numéros d'appel** : le tableau indique +229 01 92 68 68 68, le site affichait +229 01 63 77 87 79. Les deux sont conservés : le premier reste le réglage `call_us`, le second est le réglage `call_us_2` (Réglages généraux > « Second numéro d'appel », facultatif), créé par `FormationsSeeder` s'il manque et jamais écrasé. Ils s'affichent dans l'en-tête, le menu mobile, le pied de page et la page Contact.
+
 ### Mise en production
 
 `php artisan db:seed --class=FormationsSeeder --force` (après `php artisan migrate --force` : colonnes `duree_libelle` et `bonus`).

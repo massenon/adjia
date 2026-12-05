@@ -2,6 +2,7 @@
     $logo = asset(IMG_LOGO_PATH . $allsettings['main_logo']);
     $count = cartCountItem();
     $tel = preg_replace('/\s+/', '', $allsettings['call_us']);
+    $call2 = trim((string) ($allsettings['call_us_2'] ?? ''));
 @endphp
 <div class="tf-topbar topbar-s2 d-none d-md-flex bg-dark">
     <div class="container">
@@ -9,6 +10,7 @@
             <div class="col-6 col-xxl-3">
                 <div class="tf-list">
                     <a href="tel:{{ $tel }}" class="text-white link">{{ $allsettings['call_us'] }}</a>
+                    @if ($call2)<a href="tel:{{ preg_replace('/\s+/', '', $call2) }}" class="text-white link">{{ $call2 }}</a>@endif
                     <a href="{{ route('contact.us') }}" class="text-white link">{{ __('Contact') }}</a>
                 </div>
             </div>

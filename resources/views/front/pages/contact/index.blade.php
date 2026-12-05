@@ -46,7 +46,8 @@
                             @if ($phone)
                                 <div class="d-grid gap-8">
                                     <h3 class="h6">{{ __('Téléphone') }}</h3>
-                                    <p><a href="tel:{{ $tel }}" class="cl-text-2 link">{{ $phone }}</a></p>
+                                    <p><a href="tel:{{ $tel }}" class="cl-text-2 link">{{ $phone }}</a>
+                                    @if (trim((string) ($allsettings['call_us_2'] ?? '')) !== '')<br><a href="tel:{{ preg_replace('/[^0-9+]/', '', $allsettings['call_us_2']) }}" class="cl-text-2 link">{{ $allsettings['call_us_2'] }}</a>@endif</p>
                                 </div>
                             @endif
                             @if ($mail)

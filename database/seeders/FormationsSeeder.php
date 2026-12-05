@@ -36,8 +36,14 @@ class FormationsSeeder extends Seeder
         'Créer son propre business rentable',
     ];
 
+    /** Second numéro d'appel de l'atelier, indiqué sur le tableau officiel des formations. */
+    public const SECOND_NUMERO = '+229 01 92 68 68 68';
+
     public function run(): void
     {
+        // Créé s'il manque, jamais écrasé : l'administration peut le modifier ou le vider.
+        \App\Models\Setting::firstOrCreate(['slug' => 'call_us_2'], ['value' => self::SECOND_NUMERO]);
+
         Formation::whereIn('slug', self::ANCIENS_SLUGS)->where('publie', true)->update(['publie' => false]);
 
         foreach ($this->catalogue() as $i => $f) {

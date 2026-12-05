@@ -2,6 +2,7 @@
     $social = getSocialLink();
     $ext = fn ($u) => preg_match('#^https?://#i', $u) ? $u : 'https://' . ltrim($u, '/');
     $tel = preg_replace('/\s+/', '', $allsettings['call_us']);
+    $call2 = trim((string) ($allsettings['call_us_2'] ?? ''));
 @endphp
 <footer class="tf-footer footer-s5 type-2 bg-dark">
     <div class="position-relative">
@@ -14,7 +15,10 @@
                         <p class="footer-heading footer-heading-mobile text-white">{{ __('NOTRE ATELIER') }}</p>
                         <div class="tf-collapse-content">
                             <p class="cl-text-3 mb-4">{{ __('Appel & WhatsApp :') }}</p>
-                            <a href="tel:{{ $tel }}" class="text-white link h4 fw-medium mb-12">{{ $allsettings['call_us'] }}</a>
+                            <a href="tel:{{ $tel }}" class="text-white link h4 fw-medium {{ $call2 ? 'mb-4' : 'mb-12' }}">{{ $allsettings['call_us'] }}</a>
+                            @if ($call2)
+                                <a href="tel:{{ preg_replace('/\s+/', '', $call2) }}" class="text-white link h4 fw-medium mb-12 d-block">{{ $call2 }}</a>
+                            @endif
                             <p class="cl-text-3 mb-4">{{ $allsettings['address'] }}, {{ $allsettings['state'] }}, {{ $allsettings['country'] }}</p>
                             <a href="mailto:{{ $allsettings['email'] }}" class="cl-text-3 link">{{ $allsettings['email'] }}</a>
                             @if ($social)

@@ -76,6 +76,21 @@ class FormationsPublicTest extends SeoTestCase
         $this->assertCount(5, Formation::lignes($publiees->first()->bonus));
     }
 
+    public function test_les_deux_numeros_d_appel_sont_affiches_et_le_second_n_est_jamais_ecrase()
+    {
+        $this->seed(\Database\Seeders\FormationsSeeder::class);
+        // Les réglages sont partagés aux vues au démarrage de l'application : on les relit après le seeder.
+        view()->share('allsettings', allsetting());
+
+        $html = $this->get(route('formations.index'))->assertOk()->getContent();
+        $this->assertStringContainsString('+229 01 63 77 87 79', $html);
+        $this->assertStringContainsString('+229 01 92 68 68 68', $html);
+        $this->assertStringContainsString('tel:+2290192686868', $html);
+
+        \App\Models\Setting::where('slug', 'call_us_2')->update(['value' => '']);
+        $this->seed(\Database\Seeders\FormationsSeeder::class);
+        $this->assertSame('', \App\Models\Setting::where('slug', 'call_us_2')->value('value'));    }
+
     public function test_le_seeder_ne_touche_ni_a_la_publication_ni_a_l_ordre_d_une_formation_existante()
     {
         $this->seed(\Database\Seeders\FormationsSeeder::class);
