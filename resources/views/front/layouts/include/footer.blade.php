@@ -76,9 +76,6 @@
             </div>
         </div>
     </div>
-    <div class="footer-hero-text">
-        <div class="container-full"><img src="{{ asset('frontend/amerce/images/logo/logo-adjia-480.webp') }}" alt="ADJIA" title="ADJIA" class="footer-logo-adjia" width="480" height="537" loading="lazy" decoding="async"></div>
-    </div>
     <div class="footer-bottom position-relative">
         <div class="br-line fake-class top-0 bg-white_10"></div>
         <div class="container-full">

@@ -199,7 +199,7 @@
                                 </a>
                                 <div class="content">
                                     <div>
-                                        <h3 class="title h5 mb-8"><a href="{{ $phUrl }}" class="link text-line-clamp-2">{{ $phName }}</a></h3>
+                                        <h3 class="title h5 mb-8"><a href="{{ $phUrl }}" class="link text-line-clamp-3">{{ $phName }}</a></h3>
                                         <p class="text-body-1 cl-text-2 text-line-clamp-3">{{ \Illuminate\Support\Str::limit(strip_tags((string) langConverter($ph2->en_About, $ph2->fr_About)), 140) }}</p>
                                     </div>
                                     @if ($ph2->isOnRequest())

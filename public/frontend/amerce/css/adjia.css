@@ -173,10 +173,33 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 /* Espace sous le diaporama d'accueil, avant la rangée de catégories */
 .adjia-slideshow { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 
-/* Logo ADJIA du pied de page : texte noir et triangle jaune, sur pastille blanche car le fond du pied de page est sombre */
-.footer-hero-text .footer-logo-adjia{display:block;width:clamp(150px,18vw,220px);height:auto;margin:0 auto;padding:clamp(.75rem,1.5vw,1.25rem);background:#fff;border-radius:1.25rem}
-
-.footer-hero-text::after{display:none}
-
 /* Pagination : centrée, avec de l'air entre la grille de produits et le pied de page */
 .tf-page-pagination{justify-content:center;flex-wrap:wrap;margin:clamp(2rem,4vw,3.5rem) 0 clamp(2.5rem,5vw,4.5rem)}
+
+/* Créations phares (accueil) : carte de hauteur maîtrisée, visuel recadré au lieu d'étirer la carte à la hauteur de la photo */
+.plan-care-item { height: clamp(280px, 26vw, 360px); }
+.plan-care-item .img-style4 { display: block; position: relative; overflow: hidden; }
+.plan-care-item .img-style4 picture,
+.plan-care-item .img-style4 img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.plan-care-item .content { min-width: 0; padding: clamp(1rem, 2vw, 1.75rem); gap: 1rem; }
+.plan-care-item .title { overflow-wrap: anywhere; font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+@media (min-width: 1200px) { .plan-care-item .img-style4 { flex: 30%; } }
+@media (max-width: 575px) {
+  .plan-care-item { height: auto; }
+  .plan-care-item .img-style4 { height: clamp(200px, 55vw, 260px); flex: none; }
+}
+
+/* Bandeau « de l'idée à la pose » : trois colonnes de même hauteur sur grand écran, texte d'abord puis deux visuels côte à côte en dessous */
+.banner-countdown-v02 .banner-image { position: relative; overflow: hidden; }
+.banner-countdown-v02 .banner-image img { position: absolute; inset: 0; max-height: none; }
+.banner-countdown-v02 .banner-content { padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem); }
+.banner-countdown-v02 .title { letter-spacing: normal; font-size: clamp(1.5rem, 5.5vw, 2.5rem); overflow-wrap: anywhere; }
+@media (min-width: 1200px) {
+  .banner-countdown-v02 { min-height: clamp(420px, 32vw, 560px); }
+}
+@media (max-width: 1199px) {
+  .banner-countdown-v02 { grid-template-columns: 1fr 1fr; }
+  .banner-countdown-v02 .banner-content { grid-column: 1 / -1; grid-row: 1; }
+  .banner-countdown-v02 .banner-image { grid-row: 2; height: clamp(200px, 38vw, 340px); }
+}
+
