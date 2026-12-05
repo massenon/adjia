@@ -2,36 +2,42 @@
 
 La page publique `/formations` et les fiches `/formations/{slug}` lisent la table `formations`. Tout se gère depuis l'administration : **Contenu > Formations** (`/admin/formations`).
 
-## Contenu proposé par défaut
+## Contenu par défaut : le tableau officiel du client
 
-Le seeder `FormationsSeeder` (appelé par `AdjiaContentSeeder`) crée cinq formations **publiées** alignées sur les services d'ADJIA. Ce sont des **propositions indicatives à ajuster** : contenu, durées et prix n'ont pas été validés par le client.
+Le seeder `FormationsSeeder` (appelé par `AdjiaContentSeeder`) publie les **10 modules** du document « Formations professionnelles ADJIA » remis par le client (décembre 2026). Durées et prix sont ceux du document et **sont affichés sur le site** (liste, fiche, données structurées `Offer` en XOF, e-mail d'inscription).
 
-| Formation | Niveau | Durée | Prix indicatif |
+| Module | Contenu principal | Durée | Prix |
 |---|---|---|---|
-| Découpe et gravure laser CO2 | Initiation | 3 jours, 18 h | 85 000 FCFA |
-| Impression UV et grand format | Initiation | 2 jours, 12 h | 70 000 FCFA |
-| Découpe et fraisage CNC | Perfectionnement | 5 jours, 30 h | 180 000 FCFA |
-| Conception et fabrication d'enseignes | Perfectionnement | 5 jours, 35 h | 250 000 FCFA |
-| Personnalisation d'objets et trophées | Initiation | 2 jours, 12 h | 60 000 FCFA |
+| Enseigne extérieure | Lettres boîtiers, LED, aluminium, fabrication et pose chantier | 3 mois | 200 000 FCFA |
+| Enseigne intérieure | Plaques, signalétique, stickers, décoration murale pro | 1 mois | 150 000 FCFA |
+| Trophées personnalisés et photos de table | Découpe, gravure, finitions premium | 3 semaines | 120 000 FCFA |
+| Tableaux personnalisés | Impression, cadres, décoration murale artistique | 3 semaines | 120 000 FCFA |
+| Horloges murales personnalisées | Fabrication complète + mécanisme | 2 semaines | 100 000 FCFA |
+| Machine CNC | Découpe bois, MDF, acrylique | 1 mois | 200 000 FCFA |
+| Machine laser CO2 | Gravure et découpe plexiglas/bois | 3 semaines | 180 000 FCFA |
+| Imprimante UV | Impression directe et maintenance | 1 mois | 220 000 FCFA |
+| Formation complète ADJIA (tous les modules) | Programme global + pratique atelier + projets réels | 9 mois | 450 000 FCFA |
+| Stage pratique intensif | Immersion atelier professionnelle | 2 semaines | 90 000 FCFA |
 
-Hypothèses communes : 6 participants maximum, lieu « Atelier ADJIA, Abomey-Calavi », matériel et matières d'exercice fournis, **attestation de fin de formation ADJIA** (document interne : aucune certification ni diplôme officiel n'est revendiqué).
+**Bonus offerts pour tous les modules** : formation marketing digital, comment trouver des clients, comment fixer ses prix, vendre sur TikTok, Facebook et WhatsApp Business, créer son propre business rentable. Ils s'affichent sur la page `/formations` et sur chaque fiche.
 
-### Justification des prix (ordre de grandeur, marché béninois)
+Rien n'est inventé au-delà du tableau : pas de programme jour par jour, pas d'effectif maximum, pas de liste de matériel, niveau « Tous niveaux ». Le lieu (atelier d'Abomey-Calavi) et l'attestation de fin de formation ADJIA (document interne, aucune certification officielle) étaient déjà annoncés sur le site. Programme détaillé, prérequis, image et sessions se complètent dans l'administration.
 
-- Initiation (2 à 3 jours, 60 000 à 85 000 FCFA) : dans la fourchette 50 000 à 100 000 FCFA ; le prix augmente avec la durée et la consommation de matières (laser, impression UV).
-- Perfectionnement (5 jours, 180 000 à 250 000 FCFA) : dans la fourchette 150 000 à 300 000 FCFA ; temps machine plus long (CNC) et plus de matières et d'éclairage pour les enseignes.
-- Les prix couvrent le temps du formateur, l'usage des machines, les matières d'exercice et l'attestation. Aucune étude de marché n'a été réalisée : **à confronter à vos coûts et à vos concurrents avant diffusion**.
+### Mise en production
 
-Le seeder est idempotent : une formation dont le slug existe déjà n'est jamais modifiée ni republiée. Pour revenir aux textes d'origine, supprimez la formation puis relancez `php artisan db:seed --class=FormationsSeeder`.
+`php artisan db:seed --class=FormationsSeeder --force` (après `php artisan migrate --force` : colonnes `duree_libelle` et `bonus`).
+
+- Les 10 modules sont créés, ou mis à jour (titre, contenu, durée, prix, bonus) s'ils existent déjà ; publication, ordre, image, sessions et FAQ saisis dans l'administration sont conservés.
+- Les cinq anciennes formations indicatives (`decoupe-gravure-laser-co2`, `impression-uv-grand-format`, `decoupe-fraisage-cnc`, `conception-fabrication-enseignes`, `personnalisation-objets-trophees`) sont **dépubliées** (jamais supprimées) : leurs anciennes adresses renvoient une erreur 404 et leurs demandes d'inscription restent dans le CRM.
 
 ## Gérer une formation
 
 Droits requis : mêmes permissions que le reste du contenu (`cms-list` pour voir, `cms-create` pour créer ou dupliquer, `cms-edit` pour modifier, publier et ordonner, `cms-delete` pour supprimer). Le rôle Super Admin les possède.
 
-- **Créer / modifier** : titre, adresse (slug, générée si vide), résumé, objectifs, public visé, prérequis, niveau (initiation / perfectionnement), programme détaillé, durée en jours et en heures, effectif maximum, lieu, matériel fourni, livrable, prix indicatif en FCFA, image, ordre d'affichage.
+- **Créer / modifier** : titre, adresse (slug, générée si vide), résumé, objectifs, public visé, prérequis, niveau (initiation / perfectionnement), programme détaillé, durée affichée (« 3 mois ») ou en jours et heures, bonus offerts, effectif maximum, lieu, matériel fourni, livrable, prix en FCFA, image, ordre d'affichage.
   - Objectifs, programme et matériel : **une ligne = un élément** (un jour ou un module par ligne pour le programme).
   - Image : JPG, PNG ou WebP, 2 Mo maximum ; elle est ré-encodée en JPEG et limitée à 1280 px de large (dossier `public/uploaded_files/formations`). Le champ image est facultatif.
-  - Prix vide : aucun prix n'est affiché.
+  - Prix vide ou 0 : le site affiche « Sur demande » et n'émet aucune offre structurée.
   - **Sessions** : n'ajoutez que des dates réellement programmées (date de début, places, statut ouverte / complète / annulée). Seules les sessions ouvertes et à venir sont proposées dans le formulaire d'inscription ; sans session, le formulaire invite le visiteur à demander une date.
   - **FAQ** : questions et réponses propres à la formation (affichées en accordéon, avec le balisage JSON-LD FAQPage).
 - **Publier / dépublier** : bouton dans la liste. Une formation non publiée n'apparaît ni sur `/formations`, ni dans le sitemap, et sa fiche renvoie une erreur 404.
@@ -48,7 +54,7 @@ Chaque fiche contient un formulaire (nom, téléphone / WhatsApp, e-mail, sessio
 À chaque demande valide :
 
 1. le client du CRM est retrouvé par e-mail ou par téléphone normalisé, sinon créé (source « site », statut « prospect », étiquette « formation ») : **jamais de doublon** ;
-2. une opportunité « Formation: <titre> » est créée à l'étape « Nouveau », avec le prix indicatif comme montant ;
+2. une opportunité « Formation: <titre> » est créée à l'étape « Nouveau », avec le prix de la formation comme montant ;
 3. une relance WhatsApp est planifiée le lendemain (CRM > Relances) ;
 4. une interaction est ajoutée à la fiche client ;
 5. un e-mail d'accusé de réception (`FormationInscriptionMail`, modèle `emails/inscription-formation`) est envoyé au candidat.
@@ -58,7 +64,7 @@ Une seconde demande du même client pour la même formation ne crée ni opportun
 ## SEO
 
 - Réglages `seo_settings` de slug `formations` (titre, description, mots-clés) modifiables dans Marketing et SEO.
-- JSON-LD : `Course` (avec `Offer` en XOF et `CourseInstance` pour les sessions ouvertes) pour chaque formation publiée ; sinon `WebPage`. Toujours un `BreadcrumbList` et un `FAQPage`.
+- JSON-LD : `Course` (avec `Offer` en XOF quand un prix est renseigné, et `CourseInstance` pour les sessions ouvertes) pour chaque formation publiée ; sinon `WebPage`. Toujours un `BreadcrumbList` et un `FAQPage`.
 - `/formations` et chaque fiche publiée figurent dans le sitemap (cache d'une heure).
 
 ## Tests
@@ -67,7 +73,3 @@ Une seconde demande du même client pour la même formation ne crée ni opportun
 php vendor/bin/phpunit tests/Feature/Formations
 ```
 
-
-## Prix
-
-Le site n'affiche **aucun prix** de formation : chaque fiche, la liste, les données structurées et l'e-mail d'inscription indiquent « Sur demande ». Le champ « Prix interne » de l'administration reste disponible pour votre usage, mais il n'est jamais publié. Les montants du tableau ci-dessus sont des repères internes.

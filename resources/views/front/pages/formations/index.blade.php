@@ -17,9 +17,9 @@
     $faqItems = [
         [__('Comment m’inscrire ?'), __('Ouvrez la formation qui vous intéresse et remplissez le formulaire d’inscription, ou écrivez-nous sur WhatsApp. Nous confirmons ensuite la date et les modalités.')],
         [__('Où ont lieu les formations ?'), __('Dans notre atelier d’Abomey-Calavi, sur les machines utilisées au quotidien pour fabriquer les commandes.')],
-        [__('Faut-il apporter du matériel ?'), __('Non. Le matériel et les matières d’exercice sont fournis ; vous pouvez emporter les pièces réalisées.')],
+        [__('Faut-il apporter du matériel ?'), __('Les modalités pratiques de chaque module (matériel, matières d’exercice) sont précisées lors de l’inscription. Écrivez-nous sur WhatsApp pour les connaître avant de vous décider.')],
         [__('Reçoit-on un diplôme ?'), __('Vous recevez une attestation de fin de formation ADJIA. Il ne s’agit pas d’un diplôme ou d’une certification officielle.')],
-        [__('Quel est le prix d’une formation ?'), __('Le prix est communiqué sur demande, selon le thème, la durée et le nombre de participants. Contactez-nous pour une formation en groupe, pour votre équipe ou sur mesure.')],
+        [__('Quel est le prix d’une formation ?'), __('Le prix de chaque module est indiqué en FCFA sur sa fiche et dans la liste ci-dessus. Contactez-nous pour une formation en groupe, pour votre équipe ou sur mesure.')],
     ];
 @endphp
 
@@ -83,7 +83,7 @@
         <div class="container">
             <div class="sect-heading type-2 text-center">
                 <h2 class="s-title" id="themes-title">{{ __('Nos formations') }}</h2>
-                <p class="s-desc text-body-1 cl-text-2">{{ __('Cinq thèmes alignés sur les savoir-faire de l’atelier. Prix sur demande.') }}</p>
+                <p class="s-desc text-body-1 cl-text-2">{{ $formations->count() ? __('Modules de formation alignés sur les savoir-faire de l’atelier, avec durée et prix en FCFA.') : __('Cinq thèmes alignés sur les savoir-faire de l’atelier.') }}</p>
             </div>
             @if ($formations->count())
                 <div class="tf-grid-layout sm-col-2 lg-col-3 formation-grid">
@@ -101,7 +101,7 @@
                                 <ul class="formation-facts">
                                     @if ($f->duree())<li><i class="icon-CalendarBlank" aria-hidden="true"></i> {{ $f->duree() }}</li>@endif
                                     @if ($f->effectif_max)<li><i class="icon-Users" aria-hidden="true"></i> {{ __('Jusqu’à :n personnes', ['n' => $f->effectif_max]) }}</li>@endif
-                                    <li><i class="icon-Tag" aria-hidden="true"></i> {{ __('Prix :') }} {{ __('Sur demande') }}</li>
+                                    <li><i class="icon-Tag" aria-hidden="true"></i> {{ __('Prix :') }} <strong>{{ $f->prixAffiche() ?? __('Sur demande') }}</strong></li>
                                 </ul>
                                 <a href="{{ route('formations.show', $f->slug) }}" class="tf-btn btn-stroke" title="{{ __('Programme de la formation :t', ['t' => $f->titre]) }}">{{ __('Voir le programme') }}</a>
                             </div>
@@ -129,6 +129,19 @@
             @endif
         </div>
     </section>
+
+    {{-- Bonus offerts avec tous les modules (lus sur les formations publiées) --}}
+    @php($bonusCommun = \App\Models\Formation::lignes($formations->first(fn ($f) => trim((string) $f->bonus) !== '')?->bonus))
+    @if ($bonusCommun)
+        <section class="flat-spacing pt-0" aria-labelledby="bonus-title">
+            <div class="container">
+                <div class="cs-cta cs-cta-lg">
+                    <h2 class="h4 mb-16" id="bonus-title">{{ __('Bonus offerts pour tous les modules') }}</h2>
+                    <ul class="adjia-checks mb-0">@foreach ($bonusCommun as $b)<li>{{ $b }}</li>@endforeach</ul>
+                </div>
+            </div>
+        </section>
+    @endif
 
     {{-- Pourquoi un vrai atelier --}}
     <section class="flat-spacing pt-0" aria-labelledby="why-title">

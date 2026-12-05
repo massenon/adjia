@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 /** Formation proposée par l'atelier. Visible sur /formations uniquement si `publie` est vrai. */
 class Formation extends Model
 {
-    public const NIVEAUX = ['initiation' => 'Initiation', 'perfectionnement' => 'Perfectionnement'];
+    public const NIVEAUX = ['initiation' => 'Initiation', 'perfectionnement' => 'Perfectionnement', 'tous' => 'Tous niveaux'];
 
     protected $guarded = [];
 
@@ -54,8 +54,17 @@ class Formation extends Model
         return array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $texte))));
     }
 
+    /** Prix public en FCFA (« 200 000 FCFA »), ou null si aucun prix n'est renseigné (affiché « Sur demande »). */
+    public function prixAffiche(): ?string
+    {
+        return $this->prix > 0 ? number_format($this->prix, 0, ',', "\u{00A0}") . "\u{00A0}FCFA" : null;
+    }
+
     public function duree(): ?string
     {
+        if (trim((string) $this->duree_libelle) !== '') {
+            return trim($this->duree_libelle);
+        }
         $parts = [];
         if ($this->duree_jours) {
             $parts[] = $this->duree_jours . ' ' . ($this->duree_jours > 1 ? 'jours' : 'jour');

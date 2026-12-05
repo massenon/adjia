@@ -29,6 +29,8 @@ class FormationRequest extends FormRequest
             'programme' => 'nullable|string|max:8000',
             'duree_jours' => 'nullable|integer|min:1|max:365',
             'duree_heures' => 'nullable|integer|min:1|max:2000',
+            'duree_libelle' => 'nullable|string|max:60',
+            'bonus' => 'nullable|string|max:2000',
             'effectif_max' => 'nullable|integer|min:1|max:500',
             'lieu' => 'nullable|string|max:190',
             'materiel_fourni' => 'nullable|string|max:2000',

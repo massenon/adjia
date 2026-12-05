@@ -45,6 +45,11 @@
                 <p class="small text-muted" id="aide-prog">Un module ou un jour par ligne (ex. « Jour 1 : sécurité et préparation des fichiers »).</p>
             </div>
             <div class="input__group mb-25">
+                <label for="bonus">Bonus offerts</label>
+                <textarea id="bonus" name="bonus" rows="4" maxlength="2000" aria-describedby="aide-bonus">{{ $v('bonus') }}</textarea>
+                <p class="small text-muted" id="aide-bonus">Un bonus par ligne (ex. « Formation marketing digital »).</p>
+            </div>
+            <div class="input__group mb-25">
                 <label for="materiel_fourni">Matériel fourni</label>
                 <textarea id="materiel_fourni" name="materiel_fourni" rows="4" aria-describedby="aide-mat">{{ $v('materiel_fourni') }}</textarea>
                 <p class="small text-muted" id="aide-mat">Un élément par ligne.</p>
@@ -105,13 +110,14 @@
                 <label for="niveau">Niveau</label>
                 <select id="niveau" name="niveau">@foreach (\App\Models\Formation::NIVEAUX as $k => $l)<option value="{{ $k }}" @selected($v('niveau', 'initiation') === $k)>{{ $l }}</option>@endforeach</select>
             </div>
+            <div class="input__group mb-25"><label for="duree_libelle">Durée affichée</label><input type="text" id="duree_libelle" name="duree_libelle" value="{{ $v('duree_libelle') }}" maxlength="60" aria-describedby="aide-dur"><p class="small text-muted" id="aide-dur">Ex. « 3 mois » ou « 2 semaines ». Si elle est vide, le site utilise les jours et heures ci-dessous.</p>@error('duree_libelle')<p class="text-danger small" role="alert">{{ $message }}</p>@enderror</div>
             <div class="row">
                 <div class="col-6 input__group mb-25"><label for="duree_jours">Durée (jours)</label><input type="number" min="1" id="duree_jours" name="duree_jours" value="{{ $v('duree_jours') }}"></div>
                 <div class="col-6 input__group mb-25"><label for="duree_heures">Durée (heures)</label><input type="number" min="1" id="duree_heures" name="duree_heures" value="{{ $v('duree_heures') }}"></div>
             </div>
             <div class="input__group mb-25"><label for="effectif_max">Effectif maximum</label><input type="number" min="1" id="effectif_max" name="effectif_max" value="{{ $v('effectif_max') }}"></div>
             <div class="input__group mb-25"><label for="lieu">Lieu</label><input type="text" id="lieu" name="lieu" value="{{ $v('lieu') }}" maxlength="190"></div>
-            <div class="input__group mb-25"><label for="prix">Prix interne (FCFA, jamais affiché : le site indique « Sur demande »)</label><input type="number" min="0" id="prix" name="prix" value="{{ $v('prix') }}"></div>
+            <div class="input__group mb-25"><label for="prix">Prix (FCFA, affiché sur le site ; vide ou 0 : « Sur demande »)</label><input type="number" min="0" id="prix" name="prix" value="{{ $v('prix') }}"></div>
             <div class="input__group mb-25"><label for="livrable">Livrable</label><input type="text" id="livrable" name="livrable" value="{{ $v('livrable') }}" maxlength="255" aria-describedby="aide-liv"><p class="small text-muted" id="aide-liv">Ex. attestation de fin de formation. Ne mentionnez pas de certification officielle.</p></div>
             @foreach (['duree_jours', 'duree_heures', 'effectif_max', 'prix', 'niveau'] as $k)
                 @error($k)<p class="text-danger small" role="alert">{{ $message }}</p>@enderror

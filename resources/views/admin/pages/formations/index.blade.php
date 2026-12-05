@@ -21,7 +21,7 @@
 
     <div class="bg-style p-3 mb-30">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <p class="text-muted mb-0">Seules les formations publiées apparaissent sur la page /formations du site. Le site affiche « Sur demande » à la place du prix.</p>
+            <p class="text-muted mb-0">Seules les formations publiées apparaissent sur la page /formations du site. Le prix saisi est affiché sur le site ; sans prix, le site indique « Sur demande ».</p>
             @can('cms-create')
                 <a href="{{ route('admin.formations.create') }}" class="btn btn-primary">Nouvelle formation</a>
             @endcan

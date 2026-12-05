@@ -127,7 +127,7 @@ class FormationController extends Controller
     {
         $data = $request->safe()->only([
             'titre', 'slug', 'resume', 'objectifs', 'public_vise', 'prerequis', 'niveau', 'programme', 'duree_jours', 'duree_heures',
-            'effectif_max', 'lieu', 'materiel_fourni', 'livrable', 'prix',
+            'duree_libelle', 'bonus', 'effectif_max', 'lieu', 'materiel_fourni', 'livrable', 'prix',
         ]);
         $data['slug'] = ($data['slug'] ?? null) ?: null;
         $data['publie'] = $request->boolean('publie');

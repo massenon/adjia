@@ -15,6 +15,9 @@
         'inLanguage' => 'fr',
         'provider' => ['@id' => url('/') . '#organization'],
     ];
+    if ($formation->prix > 0) {
+        $course['offers'] = ['@type' => 'Offer', 'price' => (string) $formation->prix, 'priceCurrency' => 'XOF', 'category' => 'Paid', 'url' => route('formations.show', $formation->slug)];
+    }
     if ($instances) {
         $course['hasCourseInstance'] = $instances;
     }

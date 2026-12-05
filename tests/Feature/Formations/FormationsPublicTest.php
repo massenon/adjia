@@ -32,17 +32,62 @@ class FormationsPublicTest extends SeoTestCase
         $this->assertSame(1, substr_count($html, '<h1'));
     }
 
-    public function test_aucun_prix_n_est_affiche_meme_si_un_prix_interne_existe()
+    public function test_le_prix_la_duree_en_toutes_lettres_et_les_bonus_sont_affiches()
     {
-        $f = $this->formation(['prix' => 70000]);
+        $f = $this->formation(['prix' => 200000, 'duree_libelle' => '3 mois', 'bonus' => "Bonus un\nBonus deux"]);
+
+        foreach ([route('formations.index'), route('formations.show', $f->slug)] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertStringContainsString("200\u{00A0}000\u{00A0}FCFA", $html);
+            $this->assertStringContainsString('3 mois', $html);
+            $this->assertStringNotContainsString('2 jours', $html);
+            $this->assertStringContainsString('Bonus deux', $html);
+            $this->assertStringNotContainsString('Sur demande', strip_tags(explode('id="formations"', $html)[1] ?? ''));
+        }
+        $course = collect($this->jsonLd($this->get(route('formations.show', $f->slug))->getContent()))->firstWhere('@type', 'Course');
+        $this->assertSame('200000', $course['offers']['price']);
+        $this->assertSame('XOF', $course['offers']['priceCurrency']);
+    }
+
+    public function test_sans_prix_la_formation_est_sur_demande_et_sans_offre()
+    {
+        $f = $this->formation(['prix' => null]);
 
         foreach ([route('formations.index'), route('formations.show', $f->slug)] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
             $this->assertStringContainsString('Sur demande', $html);
-            $this->assertStringNotContainsString('70 000', $html);
-            $this->assertStringNotContainsString('70000', $html);
             $this->assertStringNotContainsString('"offers"', $html);
         }
+    }
+
+    public function test_le_seeder_publie_les_dix_modules_du_tableau_et_depublie_les_anciennes_formations()
+    {
+        $ancienne = $this->formation(['titre' => 'Ancienne', 'slug' => 'decoupe-fraisage-cnc', 'publie' => true]);
+
+        $this->seed(\Database\Seeders\FormationsSeeder::class);
+        $this->seed(\Database\Seeders\FormationsSeeder::class); // relançable sans doublon
+
+        $this->assertFalse($ancienne->fresh()->publie);
+        $publiees = Formation::publiees()->get();
+        $this->assertCount(10, $publiees);
+        $this->assertSame([200000, 150000, 120000, 120000, 100000, 200000, 180000, 220000, 450000, 90000], $publiees->pluck('prix')->all());
+        $this->assertSame(['3 mois', '1 mois', '3 semaines', '3 semaines', '2 semaines', '1 mois', '3 semaines', '1 mois', '9 mois', '2 semaines'], $publiees->map->duree()->all());
+        $this->assertCount(3, Formation::where('slug', 'formation-complete-adjia')->first()->faqs);
+        $this->assertCount(5, Formation::lignes($publiees->first()->bonus));
+    }
+
+    public function test_le_seeder_ne_touche_ni_a_la_publication_ni_a_l_ordre_d_une_formation_existante()
+    {
+        $this->seed(\Database\Seeders\FormationsSeeder::class);
+        $f = Formation::where('slug', 'formation-machine-cnc')->first();
+        $f->update(['publie' => false, 'ordre' => 99, 'prix' => 1]);
+
+        $this->seed(\Database\Seeders\FormationsSeeder::class);
+
+        $f->refresh();
+        $this->assertFalse($f->publie);
+        $this->assertSame(99, $f->ordre);
+        $this->assertSame(200000, $f->prix); // les champs du tableau officiel sont remis à jour
     }
 
     public function test_les_formations_publiees_sont_affichees_avec_json_ld_course()
@@ -56,7 +101,7 @@ class FormationsPublicTest extends SeoTestCase
         $this->assertStringNotContainsString('Autre brouillon', $html);
         $course = collect($this->jsonLd($html))->firstWhere('@type', 'Course');
         $this->assertSame('Découpe laser test', $course['name']);
-        $this->assertArrayNotHasKey('offers', $course);
+        $this->assertSame('70000', $course['offers']['price']);
         $this->assertStringContainsString(route('formations.show', $f->slug), $html);
     }
 

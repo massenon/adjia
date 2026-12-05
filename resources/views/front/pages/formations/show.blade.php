@@ -5,6 +5,7 @@
     $objectifs = Formation::lignes($formation->objectifs);
     $programme = Formation::lignes($formation->programme);
     $materiel = Formation::lignes($formation->materiel_fourni);
+    $bonus = Formation::lignes($formation->bonus);
     $sessions = $formation->sessionsOuvertes();
     $faqItems = $formation->faqs->map(fn ($q) => [$q->question, $q->reponse])->all();
     $hasImg = $formation->image && file_exists(public_path('uploaded_files/formations/' . $formation->image));
@@ -62,6 +63,11 @@
                         <ol class="formation-programme mb-32">@foreach ($programme as $p)<li>{{ $p }}</li>@endforeach</ol>
                     @endif
 
+                    @if ($bonus)
+                        <h2 class="h4 mb-16">{{ __('Bonus offerts') }}</h2>
+                        <ul class="adjia-checks mb-32">@foreach ($bonus as $b)<li>{{ $b }}</li>@endforeach</ul>
+                    @endif
+
                     @if ($materiel)
                         <h2 class="h4 mb-16">{{ __('Matériel fourni') }}</h2>
                         <ul class="adjia-checks mb-32">@foreach ($materiel as $m)<li>{{ $m }}</li>@endforeach</ul>
@@ -84,7 +90,7 @@
                             @if ($formation->effectif_max)<dt>{{ __('Effectif') }}</dt><dd>{{ __('Jusqu’à :n personnes', ['n' => $formation->effectif_max]) }}</dd>@endif
                             @if ($formation->lieu)<dt>{{ __('Lieu') }}</dt><dd>{{ $formation->lieu }}</dd>@endif
                             @if ($formation->livrable)<dt>{{ __('Livrable') }}</dt><dd>{{ $formation->livrable }}</dd>@endif
-                            <dt>{{ __('Prix') }}</dt><dd class="fw-semibold text-primary">{{ __('Sur demande') }}</dd>
+                            <dt>{{ __('Prix') }}</dt><dd class="fw-semibold text-primary">{{ $formation->prixAffiche() ?? __('Sur demande') }}</dd>
                         </dl>
                         <h3 class="h6 mb-8">{{ __('Prochaines sessions') }}</h3>
                         @if ($sessions->count())
@@ -117,6 +123,7 @@
                                 <p class="formation-badge">{{ Formation::NIVEAUX[$f->niveau] ?? ucfirst($f->niveau) }}</p>
                                 <h3 class="h5 mb-8"><a href="{{ route('formations.show', $f->slug) }}" class="link">{{ $f->titre }}</a></h3>
                                 <p class="cl-text-2">{{ $f->resume }}</p>
+                                <p class="fw-semibold text-primary mb-0">{{ $f->prixAffiche() ?? __('Sur demande') }}</p>
                             </div>
                         </article>
                     @endforeach
