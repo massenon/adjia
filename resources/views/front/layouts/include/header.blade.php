@@ -95,6 +95,9 @@
                         <li class="menu-item">
                             <a href="{{ route('about.us') }}" class="item-link {{ Route::is('about.us') ? 'active' : '' }}"><span class="text cus-text">{{ staticMenuName('about-us') }}</span></a>
                         </li>
+                        <li class="menu-item">
+                            <a href="{{ route('all.product') }}" class="item-link {{ Route::is('all.product*') ? 'active' : '' }}"><span class="text cus-text">{{ staticMenuName('shop') }}</span></a>
+                        </li>
                         @foreach ($all_menus as $menu)
                             @if ($menu->submenus->count() == 0)
                                 <li class="menu-item">
@@ -118,9 +121,6 @@
                                 </li>
                             @endif
                         @endforeach
-                        <li class="menu-item">
-                            <a href="{{ route('all.product') }}" class="item-link {{ Route::is('all.product*') ? 'active' : '' }}"><span class="text cus-text">{{ staticMenuName('shop') }}</span></a>
-                        </li>
                         <li class="menu-item">
                             <a href="{{ route('blog') }}" class="item-link {{ Route::is('blog*') ? 'active' : '' }}"><span class="text cus-text">{{ __('Blog') }}</span></a>
                         </li>
