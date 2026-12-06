@@ -203,3 +203,14 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
   .banner-countdown-v02 .banner-image { grid-row: 2; height: clamp(200px, 38vw, 340px); }
 }
 
+
+/* Section d'accueil « Ils nous ont fait confiance » */
+.adjia-clients { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 768px) { .adjia-clients { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+@media (min-width: 1200px) { .adjia-clients { grid-template-columns: repeat(6, 1fr); } }
+.adjia-client { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line, #e5e5e5); border-radius: 14px; overflow: hidden; background: #fff; text-decoration: none; color: inherit; transition: box-shadow .2s; }
+.adjia-client:hover, .adjia-client:focus-visible { box-shadow: 0 6px 20px rgba(0, 0, 0, .12); }
+.adjia-client-img { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #f3f3f3; }
+.adjia-client-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.adjia-client-name { display: block; padding: 10px 12px 0; font-size: 1rem; line-height: 1.3; }
+.adjia-client-cat { display: block; padding: 2px 12px 12px; font-size: .85rem; }

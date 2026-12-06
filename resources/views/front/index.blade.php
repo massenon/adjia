@@ -451,6 +451,32 @@
         </div>
     </section>
 
+    {{-- Ils nous ont fait confiance : clients dont le nom est renseigné sur une réalisation (administration > Réalisations) --}}
+    @if ($clients->isNotEmpty())
+        <section class="flat-spacing pt-0" aria-labelledby="clients-title">
+            <div class="container">
+                <div class="sect-heading type-2 text-center wow fadeInUp">
+                    <h2 class="s-title" id="clients-title">{{ __('Ils nous ont fait confiance') }}</h2>
+                    <p class="s-desc text-body-1 cl-text-2">{{ __('Enseignes, plaques et trophées fabriqués pour des entreprises, des commerces et des organisateurs d’événements.') }}</p>
+                </div>
+                <ul class="adjia-clients">
+                    @foreach ($clients as $c)
+                        <li>
+                            <a href="{{ route('realisations.index') }}#temoignages" class="adjia-client" title="{{ __('Voir la réalisation pour :c', ['c' => $c->client_nom]) }}">
+                                <span class="adjia-client-img">
+                                    <x-front.img :path="$c->affiche" :alt="__('Réalisation ADJIA pour :c', ['c' => $c->client_nom])" width="450" height="800" sizes="(min-width: 1200px) 15vw, (min-width: 768px) 25vw, 45vw" :widths="[320, 480]" />
+                                </span>
+                                <strong class="adjia-client-name">{{ $c->client_nom }}</strong>
+                                <span class="adjia-client-cat cl-text-2">{{ $c->libelleCategorie() }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+                <p class="text-center mt-24 mb-0"><a href="{{ route('realisations.index') }}#temoignages" class="tf-btn btn-stroke">{{ __('Voir toutes nos réalisations') }}</a></p>
+            </div>
+        </section>
+    @endif
+
     {{-- Bandeau « de l'idée à la pose » : visuels ADJIA, sans fausse promotion --}}
     <div class="banner-countdown-v02">
         <div class="banner-image">

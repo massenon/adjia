@@ -30,3 +30,14 @@ Hero avec photo d'atelier, bande de chiffres comptés en base (5 services, caté
 ## Tests
 
 `php vendor/bin/phpunit tests/Feature/Realisations tests/Feature/Services`
+
+## Clients affichés : « Ils nous ont fait confiance »
+
+La page d'accueil (juste avant le bandeau « De l'idée à la pose ») liste jusqu'à 18 clients, un visuel par client, avec lien vers `/nos-realisations#temoignages`. Elle lit le champ **Nom du client** des réalisations vidéo publiées ; sans aucun nom renseigné, la section n'apparaît pas. Ces mêmes réalisations passent aussi dans la section « Ils nous ont fait confiance » de la page Réalisations.
+
+`RealisationsClientsSeeder` renseigne 21 réalisations (17 clients distincts) avec le nom lu **sur l'enseigne, la plaque ou le trophée** : Urban Technology, Imane Délices, New Horizon, Queens Beauty, Koïnonia, Booda Company, Gbelidji Consulting, Kim'Ola Mode, Resto Canne à Sucre, Lys Coaching, AjeTEC Bohicon, Ets Baraka Global, Esther's Fashion, PRIMAC, Flore2Hans, HLAB Hydro Laboratoire, Lickotech, Eloria Mode (voir `RealisationsClientsSeeder::CLIENTS`).
+
+- Aucun nom de personne (les noms gravés sur les trophées sont ignorés), aucune citation, aucun logo inventé.
+- **À faire valider par ADJIA** : l'accord de chaque client pour être cité. Pour retirer un client : vider son « Nom du client » dans l'administration (le seeder ne remplit que les champs vides).
+- Étape « référence » de `adjia:deployer-donnees` (après le contenu) ; sur un site déjà en ligne : `php artisan db:seed --class=RealisationsClientsSeeder --force`.
+

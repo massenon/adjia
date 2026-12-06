@@ -89,4 +89,53 @@ class HomePageTest extends SeoTestCase
             $this->assertStringNotContainsString('autoplay', $video);
         }
     }
+
+    private function realisation(array $attrs = []): \App\Models\Realisation
+    {
+        static $n = 0;
+        $n++;
+
+        return \App\Models\Realisation::create($attrs + [
+            'type' => 'video', 'titre' => "Réalisation test $n", 'fichier' => "uploaded_files/atelier/videos/web/atelier-adjia-realisation-0$n.mp4",
+            'affiche' => "uploaded_files/atelier/videos/posters/atelier-adjia-realisation-0$n.jpg", 'categorie' => 'enseignes', 'publie' => true, 'ordre' => $n,
+        ]);
+    }
+
+    public function test_la_section_ils_nous_ont_fait_confiance_liste_les_clients_nommes_sans_doublon()
+    {
+        $this->realisation(['client_nom' => 'Imane Délices']);
+        $this->realisation(['client_nom' => 'Imane Délices']);
+        $this->realisation(['client_nom' => 'Queens Beauty']);
+        $this->realisation(['client_nom' => 'Brouillon SA', 'publie' => false]);
+        $this->realisation(); // sans nom de client : absent
+
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('Ils nous ont fait confiance', $html);
+        $this->assertSame(1, substr_count($html, 'adjia-client-name">Imane Délices'));
+        $this->assertStringContainsString('Queens Beauty', $html);
+        $this->assertStringNotContainsString('Brouillon SA', $html);
+        $this->assertSame(2, substr_count($html, 'class="adjia-client"'));
+        $this->assertStringContainsString('#temoignages', $html);
+    }
+
+    public function test_sans_client_nomme_la_section_n_apparait_pas()
+    {
+        $this->realisation();
+
+        $this->assertStringNotContainsString('Ils nous ont fait confiance', $this->get('/')->assertOk()->getContent());
+    }
+
+    public function test_le_seeder_des_clients_ne_remplit_que_les_champs_vides_et_ne_cite_aucune_personne()
+    {
+        $vide = \App\Models\Realisation::create(['type' => 'video', 'titre' => 'A', 'fichier' => 'uploaded_files/atelier/videos/web/atelier-adjia-realisation-02.mp4', 'categorie' => 'enseignes', 'publie' => true]);
+        $saisi = \App\Models\Realisation::create(['type' => 'video', 'titre' => 'B', 'fichier' => 'uploaded_files/atelier/videos/web/atelier-adjia-realisation-03.mp4', 'categorie' => 'enseignes', 'publie' => true, 'client_nom' => 'Nom saisi en admin']);
+
+        $this->seed(\Database\Seeders\RealisationsClientsSeeder::class);
+
+        $this->assertSame('Imane Délices', $vide->fresh()->client_nom);
+        $this->assertSame('Nom saisi en admin', $saisi->fresh()->client_nom);
+        $this->assertNull($vide->fresh()->citation);
+        $this->assertCount(21, \Database\Seeders\RealisationsClientsSeeder::CLIENTS);
+    }
 }

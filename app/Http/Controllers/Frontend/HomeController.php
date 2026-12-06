@@ -14,6 +14,7 @@ use App\Models\Admin\Testimonial;
 use App\Models\Banner;
 use App\Models\Faq;
 use App\Models\ProductReview;
+use App\Models\Realisation;
 use App\Models\Currency;
 use App\Models\Language;
 use App\Models\SeoSetting;
@@ -62,6 +63,9 @@ class HomeController extends Controller
             $data['tab_hearts'] = $completer($base()->where('Best_Selling', ACTIVE)->take(30)->get()->concat($base()->where('On_Sale', ACTIVE)->take(30)->get())->unique('id'));
             $data['tab_new'] = $nouveautes;
             $data['sign_products'] = $base()->where('en_Product_Slug', 'like', 'enseigne%')->take(4)->get();
+            // « Ils nous ont fait confiance » : réalisations dont le nom du client est renseigné (un seul visuel par client).
+            $data['clients'] = Realisation::publiees()->where('type', 'video')->whereNotNull('affiche')
+                ->whereRaw("TRIM(COALESCE(client_nom, '')) <> ''")->get()->unique('client_nom')->take(18)->values();
             $data['testimonial'] = Testimonial::get();
             // Avis publiés uniquement (modérés) : la section n'apparaît que s'il y en a.
             $data['reviews'] = ProductReview::approved()->with('product', 'user')->latest()->take(6)->get()->filter(fn ($r) => $r->product && $r->product->status == 1)->values();
