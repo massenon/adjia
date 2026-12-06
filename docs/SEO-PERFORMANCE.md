@@ -103,3 +103,14 @@ Le temps de réponse du document (1,2 à 1,5 s) domine : il correspond à la mes
 
 - Le score de performance mobile de l'accueil dépend du travail JavaScript du thème (jQuery, Bootstrap, Swiper, plusieurs carrousels) : un gain supplémentaire demanderait de remplacer ces bibliothèques ou de réduire le nombre de carrousels de la page.
 - La page `/services` utilisait une image du dossier `uploaded_files/about_us_page` absente de la base locale : elle est remplacée par une photo de l'atelier (`config/atelier.php`).
+
+## Rapport Lighthouse du 6 décembre 2026 (mobile, production) : corrections
+
+Mobile : performance 93, accessibilité 97, bonnes pratiques 96, SEO 100, navigation par agents 2/3.
+
+- **LCP 2,4 s (2,3 s de délai de chargement de l'image)** : l'image principale de l'accueil est maintenant préchargée dans le `<head>` (`rel="preload" as="image"` avec `imagesrcset`, une version mobile et une version bureau selon `media`), donc téléchargée en parallèle des feuilles de style. Le candidat 768 px (au lieu de 720) évite que Chrome choisisse la variante 960 px sur un écran de 412 px à densité 1,75 : image plus légère.
+- **Feuilles bloquantes** : `drift-basic.min.css` et `pages/shop.css` (utilisées bien plus bas dans la page : zoom du produit à la une, cartes produit) sont chargées sans bloquer l'affichage (`media="print"` puis `all`, avec repli `<noscript>`).
+- **Contraste** : `.text-primary` passe de `#986848` (4,45:1 sur `#f7f7f7`) à `#85583a` (5,6:1).
+- **Erreur console `PhotoSwipeLightbox is not defined`** : `zoom.js` ignore l'agrandissement quand PhotoSwipe n'est pas chargé (accueil).
+- **`llms.txt`** : fichier `public/llms.txt` (Markdown, titre H1, pages clés, contact) pour l'audit « navigation par agents ». Le domaine y est écrit en dur (`adjiacompany.com`) : à adapter si le domaine change.
+- **Non traité** (gains marginaux) : CSS et JS inutilisés (32 et 59 Ko), 148 éléments animés (effets d'apparition), une image desktop masquée téléchargée aussi sur mobile (variante 640 px). L'ancien logo PNG et ses 9,6 Ko d'économie disparaissent avec le nouveau logo (étape `AdjiaLogoSeeder`).

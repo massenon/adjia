@@ -60,7 +60,7 @@
                             <div class="sld-content">
                                 <div class="sld-image-abs d-md-none">
                                     <x-front.img class="scale-item" :path="$ph[$photoKey]['path']" :alt="$ph[$photoKey]['alt']" width="900" height="600"
-                                        sizes="100vw" :widths="[480, 960]" :priority="$i === 0" :lazy="$i > 0" />
+                                        sizes="100vw" :widths="[480, 768, 960]" :priority="$i === 0" :lazy="$i > 0" />
                                 </div>
                                 <div class="content-sld_wrap text-center mx-auto">
                                     <p class="h6 text-white mb-16 fade-item fade-item-1">{{ $i === 0 ? __('Fabriqué à Abomey-Calavi') : __('Sur mesure, de la conception à la pose') }}</p>
@@ -649,9 +649,21 @@
     @endif
 @endsection
 
+{{-- Image principale (LCP) : téléchargée dès l'analyse du HTML, en parallèle des feuilles de style ; une version par taille d'écran. --}}
+@push('head_preload')
+    @php $lcp = $ph[$heroSlides[0][0]]['path']; @endphp
+    <link rel="preload" as="image" fetchpriority="high" media="(max-width: 767.98px)" href="{{ \App\Support\ResponsiveImage::url($lcp, 768) }}" imagesrcset="{{ \App\Support\ResponsiveImage::srcset($lcp, [480, 768, 960]) }}" imagesizes="100vw">
+    <link rel="preload" as="image" fetchpriority="high" media="(min-width: 768px)" href="{{ \App\Support\ResponsiveImage::url($lcp, 640) }}" imagesrcset="{{ \App\Support\ResponsiveImage::srcset($lcp, [640, 960]) }}" imagesizes="50vw">
+@endpush
+
+{{-- Feuilles utiles seulement plus bas dans la page (zoom du produit à la une, cartes produit) : chargées sans bloquer l'affichage. --}}
 @push('head_css')
-    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/drift-basic.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/pages/shop.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/drift-basic.min.css') }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{ asset('frontend/amerce/css/pages/shop.css') }}" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="{{ asset('frontend/amerce/css/drift-basic.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('frontend/amerce/css/pages/shop.css') }}">
+    </noscript>
 @endpush
 
 @push('post_script')
