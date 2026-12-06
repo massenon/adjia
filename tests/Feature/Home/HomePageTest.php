@@ -136,6 +136,6 @@ class HomePageTest extends SeoTestCase
         $this->assertSame('Imane Délices', $vide->fresh()->client_nom);
         $this->assertSame('Nom saisi en admin', $saisi->fresh()->client_nom);
         $this->assertNull($vide->fresh()->citation);
-        $this->assertCount(21, \Database\Seeders\RealisationsClientsSeeder::CLIENTS);
+        $this->assertCount(24, \Database\Seeders\RealisationsClientsSeeder::CLIENTS);
     }
 }

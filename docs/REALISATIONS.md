@@ -13,7 +13,7 @@
 
 Table `realisations` (migration `2026_11_20_000002`) : type photo|video, titre, slug, description, fichier (chemin public ou URL https), affiche, largeur, hauteur, catégorie, client_nom, client_fonction, citation, publie, ordre. Modèle `App\Models\Realisation`.
 
-`php artisan db:seed --class=RealisationsSeeder` (appelé par `AdjiaContentSeeder`) importe 13 vidéos (versions web `uploaded_files/atelier/videos/web/*.mp4`, affiches `videos/posters`) et 6 photos d'atelier, titrées « Réalisation ADJIA : … ». Idempotent : un slug existant n'est jamais modifié. Les vidéos 01 et 09 sont deux prises du même sujet.
+`php artisan db:seed --class=RealisationsSeeder` (appelé par `AdjiaContentSeeder`) importe 13 vidéos (versions web `uploaded_files/atelier/videos/web/*.mp4`, affiches `videos/posters`) et 2 photos d'atelier (les 2 autres photos de la section viennent de `RealisationsAtelierSeeder`), titrées « Réalisation ADJIA : … ». Idempotent : un slug existant n'est jamais modifié. Les vidéos 01 et 09 sont deux prises du même sujet.
 
 `RealisationsNouveautesSeeder` ajoute les 29 vidéos de décembre 2026 (numéros 14 à 42, de la plus récente à la plus ancienne) **en tête** de la liste : les réalisations existantes sont décalées une seule fois. Titres sans nom de client. Fichiers, affiches et `database/data/nouveaux_medias.json` : `python database/data/prepare_nouveaux_medias.py <dossier_livraison> public/uploaded_files` (ffmpeg requis). Étape « référence » de `adjia:deployer-donnees` : relançable sans risque.
 
@@ -33,11 +33,18 @@ Hero avec photo d'atelier, bande de chiffres comptés en base (5 services, caté
 
 ## Clients affichés : « Ils nous ont fait confiance »
 
-La page d'accueil (juste avant le bandeau « De l'idée à la pose ») liste jusqu'à 18 clients, un visuel par client, avec lien vers `/nos-realisations#temoignages`. Elle lit le champ **Nom du client** des réalisations vidéo publiées ; sans aucun nom renseigné, la section n'apparaît pas. Ces mêmes réalisations passent aussi dans la section « Ils nous ont fait confiance » de la page Réalisations.
+La page d'accueil (juste avant le bandeau « De l'idée à la pose ») liste jusqu'à 24 clients, un visuel par client, avec lien vers `/nos-realisations#temoignages`. Elle lit le champ **Nom du client** des réalisations vidéo publiées ; sans aucun nom renseigné, la section n'apparaît pas. Ces mêmes réalisations passent aussi dans la section « Ils nous ont fait confiance » de la page Réalisations.
 
-`RealisationsClientsSeeder` renseigne 21 réalisations (17 clients distincts) avec le nom lu **sur l'enseigne, la plaque ou le trophée** : Urban Technology, Imane Délices, New Horizon, Queens Beauty, Koïnonia, Booda Company, Gbelidji Consulting, Kim'Ola Mode, Resto Canne à Sucre, Lys Coaching, AjeTEC Bohicon, Ets Baraka Global, Esther's Fashion, PRIMAC, Flore2Hans, HLAB Hydro Laboratoire, Lickotech, Eloria Mode (voir `RealisationsClientsSeeder::CLIENTS`).
+`RealisationsClientsSeeder` renseigne 24 réalisations (20 clients distincts) avec le nom lu **sur l'enseigne, la plaque ou le trophée** : Urban Technology, Imane Délices, New Horizon, Queens Beauty, Koïnonia, Booda Company, Gbelidji Consulting, Kim'Ola Mode, Resto Canne à Sucre, Lys Coaching, AjeTEC Bohicon, Ets Baraka Global, Esther's Fashion, PRIMAC, Flore2Hans, HLAB Hydro Laboratoire, Lickotech, Eloria Mode, Perfume House by Abeke 229, Fusion Studio (voir `RealisationsClientsSeeder::CLIENTS`).
 
 - Aucun nom de personne (les noms gravés sur les trophées sont ignorés), aucune citation, aucun logo inventé.
 - **À faire valider par ADJIA** : l'accord de chaque client pour être cité. Pour retirer un client : vider son « Nom du client » dans l'administration (le seeder ne remplit que les champs vides).
 - Étape « référence » de `adjia:deployer-donnees` (après le contenu) ; sur un site déjà en ligne : `php artisan db:seed --class=RealisationsClientsSeeder --force`.
+
+## Livraison « newatelier » (décembre 2026)
+
+- **Section « Photos de l'atelier et de nos fabrications » : 4 photos.** `RealisationsAtelierSeeder` retire les 4 dernières des 6 photos d'origine (équipe, sac à main 1, 2 et enseigne terminée) et ajoute 2 images extraites de vidéos (pose d'une enseigne imprimée, assemblage de lettres dorées), placées en premier. Les fichiers retirés restent sur le disque : d'autres pages les utilisent.
+- **4 vidéos de plus** (réalisations 43 à 46, en tête de « Nos réalisations en vidéo ») : enseigne imprimée HLAB, pose de nuit d'une enseigne lumineuse, enseigne circulaire dorée Perfume House, lettres lumineuses Fusion Studio. Seule la pose de nuit n'a pas de nom de client lisible.
+- Fichiers générés par `python database/data/prepare_nouveaux_medias.py <newsproduct> public/uploaded_files --livraison2` (dossier `newatelier` à côté de `newsproduct`) ; manifestes `nouveaux_medias.json` et `nouvelles_photos.json`.
+- Mise en ligne : envoyer `public/uploaded_files/atelier/` (2 photos `atelier-adjia-pose-enseigne-imprimee.jpg`, `atelier-adjia-assemblage-lettres-dorees.jpg`, vidéos `web/` et affiches `posters/` n° 43 à 46), puis `php artisan db:seed --class=RealisationsNouveautesSeeder --force`, `--class=RealisationsAtelierSeeder --force` et `--class=RealisationsClientsSeeder --force`.
 

@@ -37,6 +37,9 @@ class RealisationsClientsSeeder extends Seeder
         35 => 'HLAB Hydro Laboratoire',
         37 => 'Lickotech',
         38 => 'Eloria Mode',
+        43 => 'HLAB Hydro Laboratoire',
+        45 => 'Perfume House by Abeke 229',
+        46 => 'Fusion Studio',
     ];
 
     public function run(): void

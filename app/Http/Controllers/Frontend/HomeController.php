@@ -65,7 +65,7 @@ class HomeController extends Controller
             $data['sign_products'] = $base()->where('en_Product_Slug', 'like', 'enseigne%')->take(4)->get();
             // « Ils nous ont fait confiance » : réalisations dont le nom du client est renseigné (un seul visuel par client).
             $data['clients'] = Realisation::publiees()->where('type', 'video')->whereNotNull('affiche')
-                ->whereRaw("TRIM(COALESCE(client_nom, '')) <> ''")->get()->unique('client_nom')->take(18)->values();
+                ->whereRaw("TRIM(COALESCE(client_nom, '')) <> ''")->get()->unique('client_nom')->take(24)->values();
             $data['testimonial'] = Testimonial::get();
             // Avis publiés uniquement (modérés) : la section n'apparaît que s'il y en a.
             $data['reviews'] = ProductReview::approved()->with('product', 'user')->latest()->take(6)->get()->filter(fn ($r) => $r->product && $r->product->status == 1)->values();

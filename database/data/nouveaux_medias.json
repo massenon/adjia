@@ -1,5 +1,33 @@
 [
   {
+    "numero": 43,
+    "cle": "hlab_pose",
+    "largeur": 464,
+    "hauteur": 832,
+    "duree": 10.1
+  },
+  {
+    "numero": 44,
+    "cle": "pose_nuit",
+    "largeur": 576,
+    "hauteur": 1024,
+    "duree": 10.0
+  },
+  {
+    "numero": 45,
+    "cle": "perfume_house",
+    "largeur": 464,
+    "hauteur": 832,
+    "duree": 10.5
+  },
+  {
+    "numero": 46,
+    "cle": "fusion_studio",
+    "largeur": 576,
+    "hauteur": 1024,
+    "duree": 11.1
+  },
+  {
     "numero": 14,
     "cle": "t25_musique",
     "largeur": 576,

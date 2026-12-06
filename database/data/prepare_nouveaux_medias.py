@@ -7,7 +7,12 @@ Prépare les médias de la livraison de décembre 2026 (vidéos et photos de l'a
      public/uploaded_files/atelier/videos/{web,posters}/atelier-adjia-realisation-<NN>.{mp4,jpg}
   3. database/data/nouveaux_medias.json : numéro, dimensions et durée de chaque vidéo (lu par RealisationsNouveautesSeeder).
 
-Usage : python prepare_nouveaux_medias.py <dossier_newsproduct> <public/uploaded_files>
+Livraison 2 (décembre 2026, dossier frère « newatelier ») : 4 vidéos de plus (réalisations 43 à 46, placées en tête du manifeste)
+et 2 photos de l'atelier extraites de vidéos (database/data/nouvelles_photos.json).
+
+Usage : python prepare_nouveaux_medias.py <dossier_newsproduct> <public/uploaded_files> [--livraison2]
+  --livraison2 : ne traite que la livraison 2 et fusionne le manifeste existant (les 29 vidéos déjà encodées restent intactes).
+  Le dossier « newatelier » doit se trouver à côté de <dossier_newsproduct>.
 Prérequis : ffmpeg et ffprobe dans le PATH, Pillow. Idempotent : réécrit les fichiers à chaque exécution.
 
 Les doublons (même vidéo livrée dans plusieurs dossiers) sont écartés : seule la copie canonique est utilisée.
@@ -20,8 +25,23 @@ import sys
 from PIL import Image, ImageOps
 
 SRC, DEST = sys.argv[1], sys.argv[2]
+SEULEMENT_LIVRAISON_2 = '--livraison2' in sys.argv[3:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 OLD_WEB = os.path.join(DEST, 'atelier', 'videos', 'web')
+
+# Livraison 2 : numéros 43 à 46, affichés AVANT les précédentes (la plus récente d'abord).
+LIVRAISON_2 = '../newatelier/b1df45fd8bda47f388eb03a4dd46f1df/'
+VIDEOS_2 = [
+    ('hlab_pose', LIVRAISON_2 + '84a845c2-e0f0-45ee-9352-b4dcd75a76aa.MP4'),
+    ('pose_nuit', LIVRAISON_2 + '7818cb46-06a2-4328-b311-4cdee7562098.MP4'),
+    ('perfume_house', LIVRAISON_2 + 'a4367bdd-4f11-402c-bcf4-c0784f591790.MP4'),
+    ('fusion_studio', LIVRAISON_2 + 'b1df45fd-8bda-47f3-88eb-03a4dd46f1df.MP4'),
+]
+# Photos de l'atelier extraites de vidéos (non publiées comme vidéos) : nom de fichier, vidéo source, position (0 à 1).
+PHOTOS_2 = [
+    ('atelier-adjia-pose-enseigne-imprimee', LIVRAISON_2 + '6a23a28c-635a-4adc-b59d-f1a560442073.MP4', .4),
+    ('atelier-adjia-assemblage-lettres-dorees', LIVRAISON_2 + 'e0cd7bca-02cf-4c82-bb77-0b3fcf5aa22d.MP4', .12),
+]
 
 # Vidéos uniques, de la plus récente à la plus ancienne : le rang 1 reçoit le numéro 14 (après les 13 premières réalisations).
 # Clé courte => chemin relatif au dossier de livraison.
@@ -86,7 +106,7 @@ IMAGES_PHOTO = {
 def chemin_video(cle):
     if cle in ANCIENNES:
         return os.path.join(OLD_WEB, 'atelier-adjia-realisation-%s.mp4' % ANCIENNES[cle])
-    return os.path.join(SRC, dict(VIDEOS)[cle])
+    return os.path.join(SRC, dict(VIDEOS + VIDEOS_2)[cle])
 
 
 def sonde(chemin, champs):
@@ -114,32 +134,55 @@ def image_cle(cle, position, sortie):
     os.remove(temporaire)
 
 
+def encoder(cle, relatif, numero):
+    nom = 'atelier-adjia-realisation-%02d' % numero
+    web = os.path.join(OLD_WEB, nom + '.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(SRC, relatif), '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-crf', '28', '-preset', 'medium',
+                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', web], check=True)
+    image_cle(cle, 0.4, os.path.join(DEST, 'atelier', 'videos', 'posters', nom + '.jpg'))
+    flux = sonde(web, 'stream=width,height')['streams'][0]
+    print(nom, flux['width'], flux['height'])
+    return {'numero': numero, 'cle': cle, 'largeur': flux['width'], 'hauteur': flux['height'], 'duree': round(duree(web), 1)}
+
+
+def photos_2():
+    resultat = []
+    for nom, relatif, position in PHOTOS_2:
+        sortie = os.path.join(DEST, 'atelier', nom + '.jpg')
+        temporaire = sortie + '.png'
+        video = os.path.join(SRC, relatif)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % (duree(video) * position), '-i', video, '-frames:v', '1', temporaire], check=True)
+        with Image.open(temporaire) as im:
+            image_jpeg(im, sortie)
+        os.remove(temporaire)
+        with Image.open(sortie) as im:
+            resultat.append({'nom': nom, 'largeur': im.width, 'hauteur': im.height})
+    with open(os.path.join(HERE, 'nouvelles_photos.json'), 'w', encoding='utf-8') as f:
+        json.dump(resultat, f, ensure_ascii=False, indent=2)
+
+
 def main():
-    produits = os.path.join(DEST, 'product_image')
-    for slug, images in IMAGES_VIDEO.items():
-        for rang, (cle, position) in enumerate(images, 1):
-            image_cle(cle, position, os.path.join(produits, '%s-v%d.jpg' % (slug, rang)))
-    for slug, photos in IMAGES_PHOTO.items():
-        for rang, (dossier, fichier) in enumerate(photos, 1):
-            with Image.open(os.path.join(SRC, dossier, fichier)) as im:
-                image_jpeg(im, os.path.join(produits, '%s-v%d.jpg' % (slug, rang)))
+    manifeste_2 = [encoder(cle, relatif, 43 + rang) for rang, (cle, relatif) in enumerate(VIDEOS_2)]
+    photos_2()
+    chemin_manifeste = os.path.join(HERE, 'nouveaux_medias.json')
 
-    manifeste = []
-    for rang, (cle, relatif) in enumerate(VIDEOS):
-        numero = 14 + rang
-        nom = 'atelier-adjia-realisation-%02d' % numero
-        entree = os.path.join(SRC, relatif)
-        web = os.path.join(OLD_WEB, nom + '.mp4')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', entree, '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-crf', '28', '-preset', 'medium',
-                        '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', web], check=True)
-        affiche = os.path.join(DEST, 'atelier', 'videos', 'posters', nom + '.jpg')
-        image_cle(cle, 0.4, affiche)
-        flux = sonde(web, 'stream=width,height')['streams'][0]
-        manifeste.append({'numero': numero, 'cle': cle, 'largeur': flux['width'], 'hauteur': flux['height'], 'duree': round(duree(web), 1)})
-        print(nom, flux['width'], flux['height'])
+    if SEULEMENT_LIVRAISON_2:
+        with open(chemin_manifeste, encoding='utf-8') as f:
+            manifeste_1 = [m for m in json.load(f) if m['numero'] < 43]
+    else:
+        produits = os.path.join(DEST, 'product_image')
+        for slug, images in IMAGES_VIDEO.items():
+            for rang, (cle, position) in enumerate(images, 1):
+                image_cle(cle, position, os.path.join(produits, '%s-v%d.jpg' % (slug, rang)))
+        for slug, photos in IMAGES_PHOTO.items():
+            for rang, (dossier, fichier) in enumerate(photos, 1):
+                with Image.open(os.path.join(SRC, dossier, fichier)) as im:
+                    image_jpeg(im, os.path.join(produits, '%s-v%d.jpg' % (slug, rang)))
+        manifeste_1 = [encoder(cle, relatif, 14 + rang) for rang, (cle, relatif) in enumerate(VIDEOS)]
 
-    with open(os.path.join(HERE, 'nouveaux_medias.json'), 'w', encoding='utf-8') as f:
-        json.dump(manifeste, f, ensure_ascii=False, indent=2)
+    # Ordre d'affichage : la livraison la plus récente d'abord.
+    with open(chemin_manifeste, 'w', encoding='utf-8') as f:
+        json.dump(manifeste_2 + manifeste_1, f, ensure_ascii=False, indent=2)
 
 
 main()

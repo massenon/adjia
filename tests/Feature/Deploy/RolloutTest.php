@@ -80,7 +80,7 @@ class RolloutTest extends DeployTestCase
     {
         DB::table('settings')->where('slug', ProductionRolloutSeeder::MEMOIRE)->delete();
         $this->assertNull(ProductionRolloutSeeder::contenuAppliqueLe());
-        $this->assertCount(17, array_filter((new ProductionRolloutSeeder())->plan(), function ($e) {
+        $this->assertCount(18, array_filter((new ProductionRolloutSeeder())->plan(), function ($e) {
             return $e['prevue'];
         }));
 
@@ -94,7 +94,7 @@ class RolloutTest extends DeployTestCase
         $this->rollout(false);
         $this->assertEquals(77777, DB::table('products')->where('id', $id)->value('Price'));
         $this->assertSame('+229 00 00 00 00', DB::table('settings')->where('slug', 'call_us')->value('value'));
-        $this->assertCount(13, array_filter((new ProductionRolloutSeeder())->plan(), function ($e) {
+        $this->assertCount(14, array_filter((new ProductionRolloutSeeder())->plan(), function ($e) {
             return $e['prevue'];
         }));
 

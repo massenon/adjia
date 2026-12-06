@@ -19,7 +19,7 @@ back-office qui suit le client du premier message jusqu'à l'écriture comptable
 
 - **104 produits actifs** dans **12 catégories**, fiches rédigées pour la vente et le référencement.
 - **Interface, adresses (`/boutique`, `/produit/{slug}`), e-mails, PDF et SEO en français**, avec redirections 301 depuis les anciennes adresses.
-- **815 tests automatisés** (9 205 assertions) et un contrôle de mise en production en une commande.
+- **825 tests automatisés** (9 271 assertions) et un contrôle de mise en production en une commande.
 
 ## Fonctionnalités
 

@@ -6,15 +6,19 @@ use App\Models\Realisation;
 use Illuminate\Database\Seeder;
 
 /**
- * Importe les vidéos de la livraison de décembre 2026 (réalisations 14 à 42), de la plus récente à la plus ancienne.
+ * Importe les vidéos de la livraison de décembre 2026 (réalisations 14 à 46 : 43 à 46 en tête, puis 14 à 42), de la plus récente à la plus ancienne.
  * Fichiers et dimensions : database/data/prepare_nouveaux_medias.py et database/data/nouveaux_medias.json.
  * Les nouvelles vidéos prennent les premiers rangs (les réalisations existantes sont décalées d'autant, une seule fois).
  * Idempotent : une réalisation existante (même slug) n'est jamais modifiée, pour ne pas écraser les retouches de l'administration.
  */
 class RealisationsNouveautesSeeder extends Seeder
 {
-    /** clé du manifeste => [catégorie, titre]. Aucun nom de client : citation et client restent vides. */
+    /** clé du manifeste => [catégorie, titre]. Aucun nom de client ici (voir RealisationsClientsSeeder) : citation et client restent vides. */
     private const TITRES = [
+        'hlab_pose' => ['enseignes', 'Enseigne imprimée grand format, de l’atelier à la pose'],
+        'pose_nuit' => ['enseignes', 'Pose de nuit d’une enseigne lumineuse sur échafaudage'],
+        'perfume_house' => ['enseignes', 'Enseigne circulaire dorée rétroéclairée, installation en boutique'],
+        'fusion_studio' => ['enseignes', 'Lettres en relief lumineuses, assemblage à l’atelier'],
         't25_musique' => ['trophees', 'Trophée acrylique imprimé, note de musique et drapeau'],
         't25_globe' => ['trophees', 'Trophée acrylique imprimé, globe et étoile'],
         't25_etoile' => ['trophees', 'Trophée acrylique imprimé, étoile filante'],

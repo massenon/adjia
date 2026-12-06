@@ -18,13 +18,13 @@ class RealisationsPublicTest extends SeoTestCase
         ]);
     }
 
-    public function test_le_seeder_importe_13_videos_et_6_photos_sans_inventer_de_client_et_reste_idempotent()
+    public function test_le_seeder_importe_13_videos_et_2_photos_sans_inventer_de_client_et_reste_idempotent()
     {
         $this->seed(RealisationsSeeder::class);
         $this->seed(RealisationsSeeder::class);
 
         $this->assertSame(13, Realisation::where('type', 'video')->count());
-        $this->assertSame(6, Realisation::where('type', 'photo')->count());
+        $this->assertSame(2, Realisation::where('type', 'photo')->count());
         $this->assertSame(0, Realisation::whereNotNull('citation')->orWhereNotNull('client_nom')->orWhereNotNull('client_fonction')->count());
         foreach (Realisation::all() as $r) {
             $this->assertFileExists(public_path($r->fichier));

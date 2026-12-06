@@ -6,7 +6,7 @@ use App\Models\Realisation;
 use Illuminate\Database\Seeder;
 
 /**
- * Importe les 13 vidéos et 6 photos d'atelier fournies par le client comme « Réalisation ADJIA ».
+ * Importe les 13 vidéos et 2 photos d'atelier (les autres photos de la page Réalisations viennent de RealisationsAtelierSeeder) fournies par le client comme « Réalisation ADJIA ».
  * Aucune citation ni nom de client : ces champs restent vides et se complètent dans l'administration.
  * Idempotent : une réalisation existante (même slug) n'est jamais modifiée, pour ne pas écraser les retouches de l'admin.
  */
@@ -33,15 +33,12 @@ class RealisationsSeeder extends Seeder
     private const PHOTOS = [
         'lettres' => ['enseignes', 'Assemblage de lettres en acrylique'],
         'decoupe' => ['enseignes', 'Découpe et assemblage d’une enseigne lumineuse'],
-        'equipe' => ['autres', 'L’équipe ADJIA au travail sur une enseigne'],
-        'sac1' => ['decoration', 'Fabrication d’une enseigne décorée d’un sac à main (1)'],
-        'sac2' => ['decoration', 'Fabrication d’une enseigne décorée d’un sac à main (2)'],
-        'pose' => ['enseignes', 'Enseigne en forme de sac à main terminée'],
     ];
 
     public function run(): void
     {
-        $ordre = 0;
+        // Après les réalisations déjà en base (nouvelles vidéos placées en tête par RealisationsNouveautesSeeder).
+        $ordre = (int) Realisation::max('ordre');
         foreach (self::VIDEOS as $n => [$categorie, $titre, $description, $largeur, $hauteur]) {
             $config = config('atelier.videos.' . $n);
             $this->creer([
