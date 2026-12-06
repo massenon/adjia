@@ -472,7 +472,7 @@
                         </li>
                     @endforeach
                 </ul>
-                <p class="text-center mt-24 mb-0"><a href="{{ route('realisations.index') }}#temoignages" class="tf-btn btn-stroke">{{ __('Voir toutes nos réalisations') }}</a></p>
+                <p class="adjia-clients-more"><a href="{{ route('realisations.index') }}#temoignages" class="tf-btn btn-stroke">{{ __('Voir toutes nos réalisations') }}</a></p>
             </div>
         </section>
     @endif

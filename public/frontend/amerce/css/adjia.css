@@ -214,3 +214,4 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 .adjia-client-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .adjia-client-name { display: block; padding: 10px 12px 0; font-size: 1rem; line-height: 1.3; }
 .adjia-client-cat { display: block; padding: 2px 12px 12px; font-size: .85rem; }
+.adjia-clients-more { margin: clamp(28px, 4vw, 48px) 0 0; text-align: center; }
