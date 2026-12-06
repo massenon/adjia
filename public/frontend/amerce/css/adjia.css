@@ -215,3 +215,6 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 .adjia-client-name { display: block; padding: 10px 12px 0; font-size: 1rem; line-height: 1.3; }
 .adjia-client-cat { display: block; padding: 2px 12px 12px; font-size: .85rem; }
 .adjia-clients-more { margin: clamp(28px, 4vw, 48px) 0 0; text-align: center; }
+
+/* Contraste WCAG AA : le brun de marque (#986848) donne 4,45:1 sur fond #f7f7f7 ; ce brun plus foncé donne 5,6:1 */
+.text-primary { color: #85583a !important; }

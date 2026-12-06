@@ -331,6 +331,8 @@ if ($(".product-thumbs-slider").length > 0) {
     };
 
     var lightBoxSwiper = function () {
+        // PhotoSwipe n'est chargé que sur la fiche produit : sur l'accueil (produit à la une), on ignore l'agrandissement.
+        if (typeof PhotoSwipeLightbox === "undefined" || typeof PhotoSwipe === "undefined") { return; }
         const lightbox = new PhotoSwipeLightbox({
             gallery: "#gallery-swiper-started",
             children: "a",
@@ -375,6 +377,7 @@ if ($(".product-thumbs-slider").length > 0) {
     };
 
     var lightBox = function () {
+        if (typeof PhotoSwipeLightbox === "undefined" || typeof PhotoSwipe === "undefined") { return; }
         const lightbox = new PhotoSwipeLightbox({
             gallery: "#gallery-started",
             children: "a",
