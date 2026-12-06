@@ -12,7 +12,7 @@ class LlmsTxtTest extends TestCase
 
         $this->assertMatchesRegularExpression('/\A# \S/', $txt);
         $this->assertSame(1, preg_match_all('/^# /m', $txt));
-        foreach (['/boutique', '/nos-realisations', '/formations', '/contact-us'] as $chemin) {
+        foreach (['/boutique', '/nos-realisations', '/formations', '/contact'] as $chemin) {
             $this->assertStringContainsString('https://adjiacompany.com' . $chemin . ')', $txt);
         }
     }

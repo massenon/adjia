@@ -9,7 +9,7 @@
 - [Formations](https://adjiacompany.com/formations): modules de formation professionnelle avec durée et prix
 - [Nos services](https://adjiacompany.com/services): enseignes, trophées, plaques, impression, découpe, gravure
 - [À propos](https://adjiacompany.com/a-propos): présentation de l'atelier et de l'équipe
-- [Contact et devis gratuit](https://adjiacompany.com/contact-us): formulaire de demande de devis
+- [Contact et devis gratuit](https://adjiacompany.com/contact): formulaire de demande de devis
 - [Blog](https://adjiacompany.com/blog): conseils et actualités de l'atelier
 
 ## Contact
