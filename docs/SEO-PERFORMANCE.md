@@ -114,3 +114,13 @@ Mobile : performance 93, accessibilité 97, bonnes pratiques 96, SEO 100, naviga
 - **Erreur console `PhotoSwipeLightbox is not defined`** : `zoom.js` ignore l'agrandissement quand PhotoSwipe n'est pas chargé (accueil).
 - **`llms.txt`** : fichier `public/llms.txt` (Markdown, titre H1, pages clés, contact) pour l'audit « navigation par agents ». Le domaine y est écrit en dur (`adjiacompany.com`) : à adapter si le domaine change.
 - **Non traité** (gains marginaux) : CSS et JS inutilisés (32 et 59 Ko), 148 éléments animés (effets d'apparition), une image desktop masquée téléchargée aussi sur mobile (variante 640 px). L'ancien logo PNG et ses 9,6 Ko d'économie disparaissent avec le nouveau logo (étape `AdjiaLogoSeeder`).
+
+## Rapport Lighthouse du 6 décembre 2026 (page Nos réalisations) : corrections
+
+Bureau : performance 96, accessibilité 96, bonnes pratiques 100, SEO 100.
+
+- **Contraste** : les étiquettes de catégorie des cartes vidéo (`.video-card-tag`) passent de `#986848` à `#85583a` (5,4:1 sur leur fond teinté).
+- **LCP chargé en différé** : les 4 photos de la section « Photos de l'atelier » sont chargées immédiatement (la première en priorité haute) ; l'une d'elles, en `loading="lazy"`, était l'élément LCP.
+- **Liens identiques** : chaque lien « Télécharger la vidéo » a un nom accessible propre (`aria-label` avec le titre de la vidéo).
+- **Logo de l'en-tête** : affiché en 50×56 px, il pesait 37 Ko (fichier de 480 px) ; il est servi en WebP 112 et 224 px (`srcset`), environ 1 à 4 Ko.
+- **Non traité** : sous-titres des vidéos (pas de transcription disponible : ne pas ajouter de piste vide, ce serait un faux signal), `showcase.css` bloquant (70 ms), affiches vidéo légèrement trop grandes (13 Ko), CSS et JS inutilisés.

@@ -11,7 +11,7 @@
             @if ($r->largeur && $r->hauteur) width="{{ $r->largeur }}" height="{{ $r->hauteur }}" @endif
             aria-label="{{ $label }}" title="{{ $label }}">
             <source src="{{ $r->urlFichier() }}" type="{{ $r->typeMime() }}">
-            {{ __('Votre navigateur ne lit pas cette vidéo.') }} <a href="{{ $r->urlFichier() }}">{{ __('Télécharger la vidéo') }}</a>
+            {{ __('Votre navigateur ne lit pas cette vidéo.') }} <a href="{{ $r->urlFichier() }}" aria-label="{{ __('Télécharger la vidéo : :t', ['t' => $label]) }}">{{ __('Télécharger la vidéo') }}</a>
         </video>
     </div>
     <figcaption class="video-card-body">

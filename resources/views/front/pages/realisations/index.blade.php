@@ -67,7 +67,7 @@
                     @foreach ($photos as $p)
                         <li data-categorie="{{ $p->categorie }}">
                             <a href="{{ asset($p->fichier) }}" data-pswp-width="{{ $p->largeur }}" data-pswp-height="{{ $p->hauteur }}" title="{{ $p->titre }}" aria-label="{{ __('Agrandir : :label', ['label' => $p->titre]) }}">
-                                <x-front.img :path="$p->fichier" :alt="$p->description ?: $p->titre" :width="$p->largeur" :height="$p->hauteur" sizes="(min-width: 992px) 23vw, 48vw" :widths="[320, 480, 640]" :lazy="! $loop->first" :priority="$loop->first" />
+                                <x-front.img :path="$p->fichier" :alt="$p->description ?: $p->titre" :width="$p->largeur" :height="$p->hauteur" sizes="(min-width: 992px) 23vw, 48vw" :widths="[320, 480, 640]" :lazy="false" :priority="$loop->first" />
                                 <span class="adjia-gallery-cap" aria-hidden="true">{{ $p->titre }}</span>
                             </a>
                         </li>

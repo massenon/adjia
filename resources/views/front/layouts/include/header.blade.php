@@ -1,5 +1,8 @@
 @php
-    $logo = asset(IMG_LOGO_PATH . $allsettings['main_logo']);
+    $logoPath = IMG_LOGO_PATH . $allsettings['main_logo'];
+    // Affiché en 50×56 px : variantes WebP légères (2× et 4×) plutôt que le fichier d'origine de 480 px.
+    $logo = \App\Support\ResponsiveImage::url($logoPath, 112);
+    $logoSrcset = \App\Support\ResponsiveImage::srcset($logoPath, [112, 224]);
     $count = cartCountItem();
     $tel = preg_replace('/\s+/', '', $allsettings['call_us']);
     $call2 = trim((string) ($allsettings['call_us_2'] ?? ''));
@@ -48,7 +51,7 @@
                 </div>
                 <div class="header-center">
                     <a href="{{ route('front') }}" class="logo-site" title="{{ $allsettings['app_title'] }}">
-                        <img width="50" height="56" src="{{ $logo }}" alt="{{ $allsettings['app_title'] }}" title="{{ $allsettings['app_title'] }}">
+                        <img width="50" height="56" src="{{ $logo }}" srcset="{{ $logoSrcset }}" sizes="50px" alt="{{ $allsettings['app_title'] }}" title="{{ $allsettings['app_title'] }}">
                     </a>
                 </div>
                 <div class="header-right">
