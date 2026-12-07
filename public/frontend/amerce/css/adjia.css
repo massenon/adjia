@@ -218,3 +218,40 @@ button.icon-close-popup { border: 0; padding: 0; color: inherit; line-height: 1;
 
 /* Contraste WCAG AA : le brun de marque (#986848) donne 4,45:1 sur fond #f7f7f7 ; ce brun plus foncé donne 5,6:1 */
 .text-primary { color: #85583a !important; }
+
+/* Réserve la hauteur de la pagination du diaporama : pas de décalage quand Swiper la remplit */
+.adjia-slideshow .wrap-sw-line { min-height: 24px; }
+/* Logo de l'en-tête : boîte fixe 50×56 réservée avant le chargement de l'image (aucun décalage) */
+.tf-header .logo-site img { width: 50px; height: 56px; object-fit: contain; }
+
+/* Police de secours aux métriques de DM Sans : le passage à DM Sans (font-display: swap) ne déplace plus le texte (CLS). */
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 104.6%;
+  ascent-override: 94.8%;
+  descent-override: 29.6%;
+  line-gap-override: 0%;
+}
+body, .hover-tooltip .tooltip { font-family: "DM Sans", "DM Sans Fallback", sans-serif; }
+
+/* Bulle de l'assistant de chat : dans la feuille de style du <head> pour qu'elle ne se déplace pas au chargement (CLS). */
+.ac-launch{position:fixed;left:16px;bottom:20px;z-index:990;display:inline-flex;align-items:center;gap:8px;height:52px;min-width:52px;padding:0 14px;border:0;border-radius:26px;background:#85583a;color:#fff;font:600 15px/1 "DM Sans",system-ui,sans-serif;box-shadow:0 4px 18px rgba(16,16,16,.25);cursor:pointer}
+.ac-launch svg{width:24px;height:24px;flex:0 0 24px}
+.ac-launch:hover{background:#6b472e}
+.ac-launch:focus-visible{outline:3px solid #101010;outline-offset:3px}
+@media(max-width:1199px){.ac-launch{bottom:88px}.ac-launch .ac-launch-txt{display:none}.ac-launch{padding:0;width:52px;justify-content:center}}
+/* Barre mobile : hauteur réservée (padding 30 + icône 20 + écart 4 + libellé 16), indépendante du chargement de la police d'icônes. */
+.tf-toolbar-bottom { min-height: 70px; box-sizing: border-box; }
+.tf-toolbar-bottom .toolbar-icon { height: 20px; min-width: 20px; justify-content: center; }
+
+/* « Produit à la une » : la colonne de la grille ne s'élargit plus au contenu (débordement horizontal sur mobile, qui redimensionne la page au chargement). */
+.tf-product-info-list { grid-template-columns: minmax(0, 1fr); }
+.tf-product-info-list > * { min-width: 0; }
+.single-choose-option.d-grid { grid-template-columns: minmax(0, 1fr); }
+.single-choose-option > * { min-width: 0; }
+.product-order-row { flex-wrap: wrap; }
+.tf-product-total-quantity { grid-template-columns: minmax(0, 1fr); }
+.tf-product-total-quantity .product-order-row { flex-wrap: wrap; }
+.tf-product-total-quantity .product-order-row > .tf-btn { flex: 1 1 150px; min-width: 0; }
+@media (max-width: 575px) { .tf-product-total-quantity .product-order-row > .tf-btn { flex: 1 1 100%; } }
