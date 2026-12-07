@@ -17,6 +17,7 @@
     $unitPrice = $p->Discount_Price ?: $p->Price;
     $onRequest = $p->isOnRequest();
     $inStock = $p->Quantity > 0;
+    $shippingCharge = \App\Models\DeliveryCharge::where('country', 'Benin')->where('status', ACTIVE)->value('charge');
     $reviews = $p->product_reviews;
     $reviewCount = $reviews->count();
     $rating = $reviewCount ? round($reviews->avg('rating'), 1) : 0;
@@ -52,7 +53,7 @@
                 'url' => $productUrl,
                 'category' => $catName,
                 'brand' => $brandName ? ['@type' => 'Brand', 'name' => $brandName] : null,
-                'offers' => $onRequest ? null : [
+                'offers' => $onRequest ? null : array_filter([
                     '@type' => 'Offer',
                     'url' => $productUrl,
                     'priceCurrency' => 'XOF',
@@ -60,8 +61,29 @@
                     'availability' => 'https://schema.org/' . ($inStock ? 'InStock' : 'OutOfStock'),
                     'itemCondition' => 'https://schema.org/NewCondition',
                     'priceValidUntil' => now()->addYear()->toDateString(),
+                    'validFrom' => optional($p->created_at)->toDateString() ?: now()->toDateString(),
                     'seller' => ['@id' => url('/') . '#organization'],
-                ],
+                    // Politique de retour : 7 jours, frais de retour à la charge du client (à tenir aligné avec la page Livraison et retours).
+                    'hasMerchantReturnPolicy' => [
+                        '@type' => 'MerchantReturnPolicy',
+                        'applicableCountry' => 'BJ',
+                        'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                        'merchantReturnDays' => 7,
+                        'returnMethod' => 'https://schema.org/ReturnByMail',
+                        'returnFees' => 'https://schema.org/ReturnShippingFees',
+                    ],
+                    // Livraison au Bénin : tarif lu dans l'administration (pays « Benin »), 1 jour de préparation, 1 à 3 jours de transit.
+                    'shippingDetails' => $shippingCharge === null ? null : [
+                        '@type' => 'OfferShippingDetails',
+                        'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => (string) round($shippingCharge), 'currency' => 'XOF'],
+                        'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => 'BJ'],
+                        'deliveryTime' => [
+                            '@type' => 'ShippingDeliveryTime',
+                            'handlingTime' => ['@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 1, 'unitCode' => 'DAY'],
+                            'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => 1, 'maxValue' => 3, 'unitCode' => 'DAY'],
+                        ],
+                    ],
+                ]),
                 'aggregateRating' => $reviewCount ? [
                     '@type' => 'AggregateRating',
                     'ratingValue' => $rating,

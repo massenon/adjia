@@ -44,6 +44,7 @@ class JsonLdTest extends SeoTestCase
 
     public function test_fiche_produit_expose_product_offer_xof_et_fil_d_ariane()
     {
+        \App\Models\DeliveryCharge::updateOrCreate(['country' => 'Benin'], ['charge' => 2000, 'status' => ACTIVE]);
         $produit = $this->makeProduct(['Price' => 25000, 'Quantity' => 3]);
         $nodes = $this->nodes($this->get(route('single.product', $produit->en_Product_Slug))->assertOk()->getContent());
         $types = $this->types($nodes);
@@ -54,6 +55,11 @@ class JsonLdTest extends SeoTestCase
         $this->assertSame('XOF', $product['offers']['priceCurrency']);
         $this->assertSame('25000', $product['offers']['price']);
         $this->assertSame('https://schema.org/InStock', $product['offers']['availability']);
+        $this->assertNotEmpty($product['offers']['validFrom']);
+        $this->assertSame(7, $product['offers']['hasMerchantReturnPolicy']['merchantReturnDays']);
+        $this->assertSame('BJ', $product['offers']['hasMerchantReturnPolicy']['applicableCountry']);
+        $this->assertSame('XOF', $product['offers']['shippingDetails']['shippingRate']['currency']);
+        $this->assertSame('2000', $product['offers']['shippingDetails']['shippingRate']['value']);
     }
 
     public function test_catalogue_expose_itemlist_et_fil_d_ariane()
