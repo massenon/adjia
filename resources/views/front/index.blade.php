@@ -59,8 +59,8 @@
                         <div class="slider-wrap_4">
                             <div class="sld-content">
                                 <div class="sld-image-abs d-md-none">
-                                    <x-front.img class="scale-item" :path="$ph[$photoKey]['path']" :alt="$ph[$photoKey]['alt']" width="900" height="600"
-                                        sizes="100vw" :widths="[480, 768, 960]" :priority="$i === 0" :lazy="$i > 0" />
+                                    <x-front.img class="scale-item" :path="$ph[$photoKey]['path']" :alt="$ph[$photoKey]['alt']" width="640" height="853"
+                                        sizes="(min-width: 768px) 1px, min(100vw, 360px)" :widths="[640, 960]" :priority="$i === 0" :lazy="$i > 0" />
                                 </div>
                                 <div class="content-sld_wrap text-center mx-auto">
                                     <p class="h6 text-white mb-16 fade-item fade-item-1">{{ $i === 0 ? __('Fabriqué à Abomey-Calavi') : __('Sur mesure, de la conception à la pose') }}</p>
@@ -73,8 +73,8 @@
                                 </div>
                             </div>
                             <div class="sld-image overflow-hidden">
-                                <x-front.img class="scale-item" :path="$ph[$photoKey]['path']" :alt="$ph[$photoKey]['alt']" width="960" height="1000"
-                                    sizes="(min-width: 768px) 50vw, 0px" :widths="[640, 960]" :priority="$i === 0" :lazy="$i > 0" />
+                                <x-front.img class="scale-item" :path="$ph[$photoKey]['path']" :alt="$ph[$photoKey]['alt']" width="640" height="853"
+                                    sizes="(min-width: 768px) min(50vw, 640px), 1px" :widths="[640, 960]" :priority="$i === 0" :lazy="$i > 0" />
                             </div>
                         </div>
                     </div>
@@ -652,8 +652,8 @@
 {{-- Image principale (LCP) : téléchargée dès l'analyse du HTML, en parallèle des feuilles de style ; une version par taille d'écran. --}}
 @push('head_preload')
     @php $lcp = $ph[$heroSlides[0][0]]['path']; @endphp
-    <link rel="preload" as="image" fetchpriority="high" media="(max-width: 767.98px)" href="{{ \App\Support\ResponsiveImage::url($lcp, 768) }}" imagesrcset="{{ \App\Support\ResponsiveImage::srcset($lcp, [480, 768, 960]) }}" imagesizes="100vw">
-    <link rel="preload" as="image" fetchpriority="high" media="(min-width: 768px)" href="{{ \App\Support\ResponsiveImage::url($lcp, 640) }}" imagesrcset="{{ \App\Support\ResponsiveImage::srcset($lcp, [640, 960]) }}" imagesizes="50vw">
+    <link rel="preload" as="image" fetchpriority="high" media="(max-width: 767.98px)" href="{{ \App\Support\ResponsiveImage::url($lcp, 640) }}" imagesrcset="{{ \App\Support\ResponsiveImage::srcset($lcp, [640, 960]) }}" imagesizes="min(100vw, 360px)">
+    <link rel="preload" as="image" fetchpriority="high" media="(min-width: 768px)" href="{{ \App\Support\ResponsiveImage::url($lcp, 640) }}" imagesrcset="{{ \App\Support\ResponsiveImage::srcset($lcp, [640, 960]) }}" imagesizes="min(50vw, 640px)">
 @endpush
 
 {{-- Feuilles utiles seulement plus bas dans la page (zoom du produit à la une, cartes produit) : chargées sans bloquer l'affichage. --}}

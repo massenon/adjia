@@ -1,8 +1,8 @@
 @php
     $logoPath = IMG_LOGO_PATH . $allsettings['main_logo'];
-    // Affiché en 50×56 px : variantes WebP légères (2× et 4×) plutôt que le fichier d'origine de 480 px.
-    $logo = \App\Support\ResponsiveImage::url($logoPath, 112);
-    $logoSrcset = \App\Support\ResponsiveImage::srcset($logoPath, [112, 224]);
+    // Affiché en 50×56 px : variantes WebP légères (64 et 160 px) plutôt que le fichier d'origine de 480 px.
+    $logo = \App\Support\ResponsiveImage::url($logoPath, 64);
+    $logoSrcset = \App\Support\ResponsiveImage::srcset($logoPath, [64, 160]);
     $count = cartCountItem();
     $tel = preg_replace('/\s+/', '', $allsettings['call_us']);
     $call2 = trim((string) ($allsettings['call_us_2'] ?? ''));

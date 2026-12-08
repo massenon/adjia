@@ -4,7 +4,11 @@
     $link = route('single.product', $product->en_Product_Slug);
     $img = ProductImage() . $product->Primary_Image;
     $hover = $product->Image2 ? ProductImage() . $product->Image2 : $img;
-    $sizes = '(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw';
+    // Largeurs réellement affichées : ~276 px (bureau), 33vw (tablette), 2 colonnes moins marges (mobile, ~166 px à 412 px).
+    $sizes = '(min-width: 1200px) 21vw, (min-width: 768px) 30vw, calc(50vw - 40px)';
+    // Pixel transparent : sur écran tactile (sans survol), l'image de survol n'est jamais téléchargée.
+    $noHover = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    $hoverSrcset = \App\Support\ResponsiveImage::srcset($hover, [320, 480, 640]);
     $rating = (int) round(\App\Models\ProductReview::approved()->where('product_id', $product->id)->avg('rating'));
     $hasDiscount = $product->Discount_Price && $product->Price && $product->Discount_Price < $product->Price;
 @endphp
@@ -12,7 +16,11 @@
     <div class="card-product_wrapper square">
         <a href="{{ $link }}" class="product-img" title="{{ $name }}">
             <x-front.img class="img-product" :path="$img" :alt="$name" width="330" height="330" :sizes="$sizes" :widths="[320, 480, 640]" :lazy="$lazy" />
-            <x-front.img class="img-hover" :path="$hover" :alt="$name . ' — vue 2'" width="330" height="330" :sizes="$sizes" :widths="[320, 480, 640]" />
+            <picture>
+                <source media="(hover: none)" srcset="{{ $noHover }}">
+                <img class="img-hover" src="{{ \App\Support\ResponsiveImage::url($hover, 480) }}" srcset="{{ $hoverSrcset }}" sizes="{{ $sizes }}"
+                    width="330" height="330" alt="{{ $name . ' — vue 2' }}" title="{{ $name . ' — vue 2' }}" decoding="async" loading="lazy">
+            </picture>
         </a>
         @if ($product->ItemTag || $hasDiscount)
             <ul class="product-badge_list">

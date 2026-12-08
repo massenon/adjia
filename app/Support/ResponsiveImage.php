@@ -61,7 +61,8 @@ class ResponsiveImage
                 return null;
             }
             $scaled = imagescale($image, min($width, imagesx($image)), -1, IMG_BICUBIC);
-            imagewebp($scaled, $target, 72);
+            // Vignettes (cartes, catégories) un peu plus compressées ; grandes images (bandeau, fiches) à 72.
+            imagewebp($scaled, $target, $width <= 640 ? 66 : 72);
         }
 
         return $target;
