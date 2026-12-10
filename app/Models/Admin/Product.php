@@ -20,6 +20,8 @@ class Product extends Model
         'Price',
         'Discount',
         'Discount_Price',
+        'price_from',
+        'prix_a_partir_de',
         'Quantity',
         'Sold',
         'Primary_Image',
@@ -67,6 +69,43 @@ class Product extends Model
     public function isOnRequest(): bool
     {
         return (float) $this->Price <= 0;
+    }
+
+    /** Produit sur demande avec un prix de départ affichable (« À partir de N FCFA »). */
+    public function hasStartingPrice(): bool
+    {
+        return (int) $this->prix_a_partir_de > 0;
+    }
+
+    /** « À partir de 200 000 FCFA », ou null si aucun prix de départ n'est renseigné. */
+    public function startingPriceLabel(): ?string
+    {
+        return $this->hasStartingPrice() ? __('À partir de') . ' ' . currencyConverter($this->prix_a_partir_de) : null;
+    }
+
+    /** Offre JSON-LD pour un prix de départ (AggregateOffer : prix minimum, sans prix ferme). Null sans prix de départ. */
+    public function startingPriceOffer(): ?array
+    {
+        return $this->hasStartingPrice()
+            ? ['@type' => 'AggregateOffer', 'lowPrice' => (string) (int) $this->prix_a_partir_de, 'priceCurrency' => 'XOF', 'offerCount' => 1]
+            : null;
+    }
+
+    /** Une enseigne : catégorie « Enseigne… » ou adresse commençant par « enseigne ». */
+    public function isEnseigne(): bool
+    {
+        $categorie = $this->category ? \Illuminate\Support\Str::ascii(mb_strtolower((string) $this->category->fr_Category_Name)) : '';
+
+        return str_contains($categorie, 'enseigne') || str_starts_with((string) $this->en_Product_Slug, 'enseigne');
+    }
+
+    /**
+     * Délai de livraison annoncé : enseignes 7 à 14 jours (fabrication sur mesure), trophées et tous les autres produits 2 à 5 jours.
+     * Remplace le réglage global « estimating_delivery », conservé comme repli côté administration.
+     */
+    public function deliveryEstimate(): string
+    {
+        return $this->isEnseigne() ? __('7 à 14 jours') : __('2 à 5 jours');
     }
 
     public function category(){

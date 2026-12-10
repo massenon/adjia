@@ -128,7 +128,7 @@ Route::group(['middleware' => ['is_user']], function () {
         Route::get('favoris/ajouter', [WishlistController::class, 'add'])->name('wishlist.add')->middleware(['isDemo']);
     });
 
-    Route::group(['prefix' => 'panier'], function () {
+    Route::group(['prefix' => 'panier', 'middleware' => 'cart.enabled'], function () {
         Route::post('ajouter', [CartController::class, 'addToCart'])->name('add.to.cart');
         Route::get('/contenu', [CartController::class, 'cartContent'])->name('cart.content');
         Route::get('/tiroir', [CartController::class, 'drawer'])->name('cart.drawer');
@@ -136,7 +136,7 @@ Route::group(['middleware' => ['is_user']], function () {
         Route::get('/diminuer', [CartController::class, 'cartDecrease'])->name('cart.decrease');
         Route::get('/augmenter', [CartController::class, 'cartIncrease'])->name('cart.increase');
     });
-    Route::post('acheter-maintenant', [BuyNowController::class, 'buyNow'])->name('buy.now');
+    Route::post('acheter-maintenant', [BuyNowController::class, 'buyNow'])->name('buy.now')->middleware('cart.enabled');
 
     Route::group(['prefix' => ''], function () {
         Route::get('produit/{slug}', [ProductController::class, 'singleProduct'])->name('single.product');
@@ -163,14 +163,15 @@ Route::group(['middleware' => ['is_user']], function () {
     });
 
     Route::group(['prefix' => 'commande'], function () {
-        Route::get('', [CheckoutController::class, 'checkoutPage'])->name('checkout');
-        Route::post('valider', [CheckoutController::class, 'checkoutOrder'])->name('checkout.order');
-        Route::post('valider-invite', [CheckoutController::class, 'guestCheckoutOrder'])->name('guest.checkout.order');
-        Route::post('calcul-taxes', [CheckoutController::class, 'getTaxAmount'])->name('checkout.get_tax_amount');
+        Route::get('', [CheckoutController::class, 'checkoutPage'])->name('checkout')->middleware('cart.enabled');
+        Route::post('valider', [CheckoutController::class, 'checkoutOrder'])->name('checkout.order')->middleware('cart.enabled');
+        Route::post('valider-invite', [CheckoutController::class, 'guestCheckoutOrder'])->name('guest.checkout.order')->middleware('cart.enabled');
+        Route::post('calcul-taxes', [CheckoutController::class, 'getTaxAmount'])->name('checkout.get_tax_amount')->middleware('cart.enabled');
+        // « merci » reste accessible : une commande déjà payée doit toujours afficher sa confirmation.
         Route::get('merci', [CheckoutController::class, 'thankyouPage'])->name('checkout.thankyou_page');
     });
     Route::group(['prefix' => 'coupon'], function () {
-        Route::post('appliquer', [CouponController::class, 'couponApply'])->name('apply.coupon');
+        Route::post('appliquer', [CouponController::class, 'couponApply'])->name('apply.coupon')->middleware('cart.enabled');
     });
 
     Route::get('/page/{slug}', [PageController::class, 'singlePage'])->name('page.single');

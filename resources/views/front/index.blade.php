@@ -29,6 +29,7 @@
         $signProducts = $sign_products->count() ? $sign_products->values() : $pool->values();
         $trend = $featured_products->count() ? $featured_products : $pool;
         $ph = config('atelier.photos');
+        $cartOn = cartEnabled();
         $wa = app(\App\Http\Services\WhatsappOrderService::class);
         $waLink = $wa->number() ? $wa->link(__('Bonjour ADJIA, je souhaite un devis pour mon projet.')) : null;
         // Slides du haut : photos réelles de l'atelier, textes de vente ADJIA (AIDA / StoryBrand)
@@ -204,7 +205,11 @@
                                     </div>
                                     @if ($ph2->isOnRequest())
                                         <a href="{{ $phUrl }}" class="tf-btn animate-btn small-2" title="{{ $phName }}">
-                                            <span class="text-caption-01">{{ __('Sur demande') }}</span>
+                                            <span class="text-caption-01">{{ $ph2->startingPriceLabel() ?? __('Sur demande') }}</span>
+                                        </a>
+                                    @elseif (! $cartOn)
+                                        <a href="{{ $phUrl }}" class="tf-btn animate-btn small-2" title="{{ $phName }}">
+                                            <span class="text-caption-01">{{ __('Voir le produit') }} — @if ($ph2->price_from){{ __('dès') }} @endif{{ currencyConverter($phPrice) }}</span>
                                         </a>
                                     @else
                                     <button type="button" class="tf-btn animate-btn small-2 js-add-to-cart" data-id="{{ $ph2->id }}" data-redirect="{{ route('checkout') }}">
@@ -401,6 +406,7 @@
                                     <div class="tf-product-variant mb-4">
                                         <div class="tf-product-total-quantity">
                                             <p>{{ __('Quantité :') }}</p>
+                                            @if ($cartOn)
                                             <div class="group-action">
                                                 <div class="wg-quantity">
                                                     <button type="button" class="btn-quantity btn-decrease" aria-label="{{ __('Diminuer la quantité') }}"><i class="icon icon-minus"></i></button>
@@ -409,8 +415,11 @@
                                                 </div>
                                                 <button type="button" class="btn-action-price js-add-to-cart tf-btn type-xl animate-btn w-100" data-id="{{ $bp->id }}" data-qty-input="#bpQty">{{ __('Ajouter au panier') }}</button>
                                             </div>
+                                            @endif
                                             <div class="product-order-row">
+                                                @if ($cartOn)
                                                 <button type="button" class="js-add-to-cart tf-btn type-xl btn-primary animate-btn" data-id="{{ $bp->id }}" data-qty-input="#bpQty" data-redirect="{{ route('checkout') }}">{{ __('Commander') }}</button>
+                                                @endif
                                                 @if ($bpWa)
                                                     <a href="{{ $bpWa }}" target="_blank" rel="noopener" class="tf-btn type-xl btn-whatsapp" title="{{ __('Commander via WhatsApp') }}"><i class="icon-whatsapp-brand" aria-hidden="true"></i>{{ __('Commander via WhatsApp') }}</a>
                                                 @endif

@@ -23,6 +23,7 @@ abstract class PaymentsTestCase extends TestCase
     {
         parent::setUp();
         (new LocalPaymentPlatformsSeeder())->run();
+        Setting::updateOrCreate(['slug' => 'cart_enabled'], ['value' => '1']); // le panier est désactivé par défaut : ces tests le réactivent
         Setting::updateOrCreate(['slug' => 'whatsapp'], ['value' => '+229 63 77 87 79']);
     }
 

@@ -31,7 +31,7 @@ abstract class SeoTestCase extends TestCase
             'app_title' => 'ADJIA Company', 'call_us' => '+229 01 63 77 87 79', 'email' => 'contact@example.test',
             'address' => 'Atelier ADJIA', 'state' => 'Abomey-Calavi', 'country' => 'Bénin', 'main_logo' => 'logo.png',
             'favicon' => 'favicon.png', 'meta_description' => 'Impression, découpe laser et gravure.',
-            'news_letter' => 'Newsletter', 'estimating_delivery' => '3 à 5 jours', 'shipping_charge' => '0', 'shipping_free_text' => 'Livraison offerte', 'footer_title' => 'ADJIA', 'default_currency' => 'XOF',
+            'news_letter' => 'Newsletter', 'estimating_delivery' => '3 à 5 jours', 'shipping_charge' => '0', 'shipping_free_text' => 'Livraison offerte', 'footer_title' => 'ADJIA', 'default_currency' => 'XOF', 'cart_enabled' => '1',
         ];
         foreach ($settings as $slug => $value) {
             Setting::updateOrCreate(['slug' => $slug], ['value' => $value]);

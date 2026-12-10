@@ -16,6 +16,8 @@
     $hasDiscount = $p->Discount_Price && $p->Price && $p->Discount_Price < $p->Price;
     $unitPrice = $p->Discount_Price ?: $p->Price;
     $onRequest = $p->isOnRequest();
+    // Panier désactivable depuis l'administration : sans lui, seuls WhatsApp et le devis restent proposés.
+    $cartOn = cartEnabled();
     $inStock = $p->Quantity > 0;
     $shippingCharge = \App\Models\DeliveryCharge::where('country', 'Benin')->where('status', ACTIVE)->value('charge');
     $reviews = $p->product_reviews;
@@ -53,7 +55,7 @@
                 'url' => $productUrl,
                 'category' => $catName,
                 'brand' => $brandName ? ['@type' => 'Brand', 'name' => $brandName] : null,
-                'offers' => $onRequest ? null : array_filter([
+                'offers' => $onRequest ? $p->startingPriceOffer() : array_filter([
                     '@type' => 'Offer',
                     'url' => $productUrl,
                     'priceCurrency' => 'XOF',
@@ -195,7 +197,7 @@
                                     @endif
                                 </div>
                                 <div class="product-infor-price mb-12">
-                                    <p class="product-price-now">@if ($onRequest){{ __('Sur demande') }}@else @if ($p->price_from)<span class="text-caption-01 cl-text-2 fw-normal">À partir de </span>@endif{{ currencyConverter($unitPrice) }}@endif</p>
+                                    <p class="product-price-now">@if ($onRequest)<x-front.product-price :product="$p" class="" />@else @if ($p->price_from)<span class="text-caption-01 cl-text-2 fw-normal">À partir de </span>@endif{{ currencyConverter($unitPrice) }}@endif</p>
                                     @if ($hasDiscount && ! $onRequest)
                                         <div class="br-line type-vertical"></div>
                                         <p class="cl-text-3 text-decoration-line-through">{{ currencyConverter($p->Price) }}</p>
@@ -247,7 +249,7 @@
                                     </div>
                                 @endif
                                 <div class="tf-product-total-quantity">
-                                    @unless ($onRequest)
+                                    @if (! $onRequest && $cartOn)
                                     <p>{{ __('Quantité :') }}</p>
                                     <div class="group-action">
                                         <div class="wg-quantity">
@@ -260,14 +262,14 @@
                                             {{ __('Ajouter au panier') }}
                                         </button>
                                     </div>
-                                    @endunless
+                                    @endif
                                     <div class="product-order-row">
-                                        @unless ($onRequest)
+                                        @if (! $onRequest && $cartOn)
                                         <button type="button" class="js-add-to-cart tf-btn type-xl btn-primary animate-btn"
                                             data-id="{{ $p->id }}" data-qty-input="#productQty" data-redirect="{{ route('checkout') }}" {{ !$inStock ? 'disabled' : '' }}>
                                             {{ __('Commander') }}
                                         </button>
-                                        @endunless
+                                        @endif
                                         @if ($waNumber)
                                             <a href="https://wa.me/{{ $waNumber }}?text={{ $waText }}" target="_blank" rel="noopener"
                                                 class="tf-btn type-xl btn-whatsapp" title="{{ __('Commander via WhatsApp') }}"><i class="icon-whatsapp-brand" aria-hidden="true"></i>
@@ -289,7 +291,7 @@
                             <div class="tf-product-delivery-return">
                                 <div class="product-delivery">
                                     <i class="icon icon-Timer" aria-hidden="true"></i>
-                                    <p>{{ __('Livraison estimée :') }} <span class="fw-semibold">{{ allsetting()['estimating_delivery'] }}</span></p>
+                                    <p>{{ __('Livraison estimée :') }} <span class="fw-semibold">{{ $p->deliveryEstimate() }}</span></p>
                                 </div>
                                 <div class="product-delivery return">
                                     <i class="icon icon-Truck" aria-hidden="true"></i>
@@ -326,12 +328,12 @@
                         </div>
                         <div class="prd_info d-none d-lg-grid">
                             <p class="name__prd fw-medium lh-24">{{ $name }}</p>
-                            <p class="price__prd fw-semibold">{{ $onRequest ? __('Sur demande') : currencyConverter($unitPrice) }}</p>
+                            <p class="price__prd fw-semibold">@if ($onRequest)<x-front.product-price :product="$p" class="" />@else{{ currencyConverter($unitPrice) }}@endif</p>
                         </div>
                     </div>
                 </div>
                 <div class="tf-sticky-atc-infos">
-                    @if ($onRequest)
+                    @if ($onRequest || ! $cartOn)
                         <a href="{{ route('contact.us') }}#contact-form" class="tf-btn animate-btn btn-add-to-cart" data-quote-open data-quote-service="autre" data-quote-product="{{ $name }}">{{ __('Demander un devis') }}</a>
                     @else
                         <button type="button" class="tf-btn animate-btn btn-add-to-cart js-add-to-cart"

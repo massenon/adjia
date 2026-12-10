@@ -76,5 +76,6 @@ class Kernel extends HttpKernel
         'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
         'admin.locale' => \App\Http\Middleware\SetAdminLocale::class,
         'isDemo' => \App\Http\Middleware\IsDemo::class,
+        'cart.enabled' => \App\Http\Middleware\CartEnabled::class,
     ];
 }

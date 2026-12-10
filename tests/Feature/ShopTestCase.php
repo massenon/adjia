@@ -28,6 +28,7 @@ abstract class ShopTestCase extends TestCase
         parent::setUp();
         $this->assertStringEndsWith('_test', DB::connection()->getDatabaseName(), 'Ces tests doivent utiliser une base *_test.');
         (new LocalPaymentPlatformsSeeder())->run();
+        Setting::updateOrCreate(['slug' => 'cart_enabled'], ['value' => '1']); // le panier est désactivé par défaut : ces tests le réactivent
         Setting::updateOrCreate(['slug' => 'whatsapp'], ['value' => '+229 63 77 87 79']);
         Setting::updateOrCreate(['slug' => 'app_title'], ['value' => 'ADJIA Company']);
         Setting::updateOrCreate(['slug' => 'address'], ['value' => 'Atelier ADJIA']);

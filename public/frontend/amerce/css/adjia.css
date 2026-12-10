@@ -255,3 +255,15 @@ body, .hover-tooltip .tooltip { font-family: "DM Sans", "DM Sans Fallback", sans
 .tf-product-total-quantity .product-order-row { flex-wrap: wrap; }
 .tf-product-total-quantity .product-order-row > .tf-btn { flex: 1 1 150px; min-width: 0; }
 @media (max-width: 575px) { .tf-product-total-quantity .product-order-row > .tf-btn { flex: 1 1 100%; } }
+
+/* Tiroir panier : marges latérales identiques à celles des articles, boutons pleine largeur de même hauteur, espacement constant. */
+.popup-shopping-cart .tf-mini-cart-bottom { padding: 16px 24px 24px; border-top: 1px solid var(--line); background: var(--white); }
+.popup-shopping-cart .tf-mini-cart-bottom .tf-cart-totals-discounts { align-items: baseline; gap: 12px; margin-bottom: 8px !important; }
+.popup-shopping-cart .tf-mini-cart-bottom .tf-cart-totals-discounts > * { margin: 0; }
+.popup-shopping-cart .tf-mini-cart-bottom > p { margin-bottom: 16px !important; }
+.popup-shopping-cart .tf-mini-cart-bottom .d-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px !important; }
+.popup-shopping-cart .tf-mini-cart-bottom .tf-btn { width: 100%; min-height: 52px; padding-block: 0; justify-content: center; text-align: center; box-sizing: border-box; }
+.popup-shopping-cart .tf-mini-cart-bottom .tf-btn.btn-whatsapp { gap: 8px; }
+@media (max-width: 767px) { .popup-shopping-cart .tf-mini-cart-bottom { padding: 16px 16px 20px; } }
+.popup-shopping-cart .wrap-empty_text { padding: 0 24px 24px; }
+@media (max-width: 767px) { .popup-shopping-cart .wrap-empty_text { padding: 0 16px 20px; } }

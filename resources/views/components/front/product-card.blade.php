@@ -42,7 +42,7 @@
             </li>
         </ul>
         <div class="product-action_bot">
-            <a href="{{ $link }}" class="tf-btn btn-white small w-100" title="{{ __('Commander') }} {{ $name }}">{{ __('Commander') }}</a>
+            <a href="{{ $link }}" class="tf-btn btn-white small w-100" title="{{ cartEnabled() ? __('Commander') : __('Voir le produit') }} {{ $name }}">{{ cartEnabled() ? __('Commander') : __('Voir le produit') }}</a>
         </div>
     </div>
     <div class="card-product_info">
@@ -53,14 +53,7 @@
             </div>
         @endif
         <div class="price-wrap">
-            @if ($product->isOnRequest())
-                <span class="price-new text-primary fw-semibold">{{ __('Sur demande') }}</span>
-            @else
-            <span class="price-new text-primary fw-semibold">@if ($product->price_from)<span class="text-caption-01 cl-text-2 fw-normal">Dès </span>@endif{{ currencyConverter($product->Discount_Price ?: $product->Price) }}</span>
-            @if ($hasDiscount)
-                <span class="price-old text-caption-01 cl-text-3">{{ currencyConverter($product->Price) }}</span>
-            @endif
-            @endif
+            <x-front.product-price :product="$product" />
         </div>
     </div>
 </div>

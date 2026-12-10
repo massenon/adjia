@@ -375,6 +375,16 @@ if (!function_exists('productBrandCount')) {
         return $count;
     }
 }
+if (!function_exists('cartEnabled')) {
+    /**
+     * Le panier et la commande en ligne se (dés)activent depuis l'administration (réglage « cart_enabled »).
+     * Sans réglage enregistré, le panier est désactivé : le site fonctionne alors par WhatsApp et demande de devis.
+     */
+    function cartEnabled(): bool
+    {
+        return (string) \App\Models\Setting::where('slug', 'cart_enabled')->value('value') === '1';
+    }
+}
 if (!function_exists('cartCountItem')) {
     function cartCountItem()
     {

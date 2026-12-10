@@ -63,6 +63,13 @@
                                                     value="{{ @$allsettings['call_us_2'] }}">
                                             </div>
                                             <div class="input__group mb-25">
+                                                <label for="cart_enabled">{{ __('Activer le panier et la commande en ligne') }}</label>
+                                                <select class="form-control" id="cart_enabled" name="cart_enabled">
+                                                    <option value="0" {{ (string) @$allsettings['cart_enabled'] !== '1' ? 'selected' : '' }}>{{ __('Non : commande par WhatsApp et demande de devis uniquement') }}</option>
+                                                    <option value="1" {{ (string) @$allsettings['cart_enabled'] === '1' ? 'selected' : '' }}>{{ __('Oui : panier, « Commander » et paiement en ligne actifs') }}</option>
+                                                </select>
+                                            </div>
+                                            <div class="input__group mb-25">
                                                 <label for="title">{{ __('Email') }}</label>
                                                 <input type="text" class="form-control" id="email" name="email"
                                                     value="{{ @$allsettings['email'] }}" required="">

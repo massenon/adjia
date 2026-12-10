@@ -75,6 +75,7 @@
                         <li class="d-none d-sm-block">
                             <a href="{{ route('wishlist') }}" class="nav-icon-item link" aria-label="{{ __('Favoris') }}" title="{{ __('Favoris') }}"><i class="icon icon-HeartStraight"></i></a>
                         </li>
+                        @if (cartEnabled())
                         <li>
                             <a href="#shoppingCart" data-bs-toggle="offcanvas" class="nav-icon-item link shop-cart" title="{{ __('Panier') }}">
                                 <i class="icon icon-Handbag" aria-hidden="true"></i>
@@ -82,6 +83,7 @@
                                 <span class="count js-cart-count">{{ $count }}</span>
                             </a>
                         </li>
+                        @endif
                     </ul>
                 </div>
             </div>

@@ -694,3 +694,9 @@ Cochez chaque case, dans l'ordre.
 - [ ] Caisse : ouverte en HTTPS, installée comme application, une vente hors ligne synchronisée
 - [ ] Sonde de disponibilité en place, sauvegarde quotidienne programmée
 - [ ] Plan de retour arrière relu par la personne qui déploie
+
+## Trois enseignes extérieures : prix de départ, délais, photos (décembre 2026)
+
+- Migration `add_prix_a_partir_de_to_products` : colonne `products.prix_a_partir_de` (entier, nul par défaut). Un produit sur demande (`Price = 0`) avec ce prix s'affiche « À partir de N FCFA » sans devenir achetable ; `Product::hasStartingPrice()`, `startingPriceLabel()` et `startingPriceOffer()` (AggregateOffer JSON-LD) l'exposent, le composant `<x-front.product-price :product="$p" />` l'affiche.
+- `php artisan db:seed --class=EnseignesModelesSeeder --force` : 200 000 / 170 000 / 150 000 FCFA (lumineuse 3D, creusée lumineuse, 3D non lumineuse) et galerie de 5 images (photos de réalisations en tête). Il copie les posters de `public/uploaded_files/atelier/videos/posters` vers `public/uploaded_files/product_image/*-modele-N.jpg` : ces dossiers ne sont pas versionnés, il faut donc avoir envoyé les posters sur le serveur avant.
+- Délai de livraison : `Product::deliveryEstimate()` renvoie « 7 à 14 jours » pour les enseignes (catégorie « Enseigne… » ou adresse commençant par `enseigne`) et « 2 à 5 jours » pour tout le reste. Le réglage `estimating_delivery` n'est plus utilisé par la fiche produit ; il reste un repli (chat, administration).

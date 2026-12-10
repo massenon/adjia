@@ -33,7 +33,8 @@
     </div>
 </div>
 
-{{-- Panier (rempli par adjia.js via /cart/drawer) --}}
+{{-- Panier (rempli par adjia.js via /cart/drawer) : absent quand le panier est désactivé dans l'administration --}}
+@if (cartEnabled())
 <div class="offcanvas offcanvas-end popup-shopping-cart" id="shoppingCart" tabindex="-1" aria-label="{{ __('Panier') }}">
     <div class="canvas-wrapper">
         <div class="popup-header">
@@ -47,6 +48,7 @@
         </div>
     </div>
 </div>
+@endif
 
 {{-- Recherche --}}
 <div class="modal modalCentered fade modal-search" id="search" tabindex="-1" aria-label="{{ __('Recherche') }}" aria-hidden="true">
