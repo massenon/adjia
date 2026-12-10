@@ -20,7 +20,7 @@ class ProductController extends Controller
     public function singleProduct($slug)
     {
         $product = Product::where('en_Product_Slug', $slug)->where('status', 1)
-            ->with('brand', 'category', 'colors', 'sizes', 'product_tags', 'product_reviews', 'product_reviews.user')
+            ->with('brand', 'category', 'colors', 'sizes', 'product_tags', 'product_reviews', 'product_reviews.user', 'realisations')
             ->firstOrFail();
 
         $data['similar_product'] = Product::where('status', 1)

@@ -74,3 +74,12 @@
 .svc-product { display: block; color: inherit; }
 .svc-product img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--bg, #f5f5f5); margin-bottom: 8px; }
 .svc-hero .cl-text-2 { color: #4a4f54 !important; }
+
+/* Fiche produit : réalisations vidéo liées. Colonnes de 260 px centrées (comme les CTA) ; sur mobile, défilement horizontal
+   par vignette pour ne pas allonger la fiche. */
+.product-realisations__grid { justify-content: center; grid-template-columns: repeat(auto-fill, 260px); }
+@media (max-width: 575px) {
+    .product-realisations__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(78%, 280px); justify-content: start; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+    .product-realisations__grid > .video-card { scroll-snap-align: start; }
+}
+.product-realisations__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }

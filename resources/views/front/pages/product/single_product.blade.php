@@ -27,6 +27,10 @@
     $waNumber = app(\App\Http\Services\WhatsappOrderService::class)->number();
     $waText = rawurlencode(__('Bonjour, je souhaite commander') . ' « ' . $name . ' » : ' . $productUrl);
 
+    // Réalisations vidéo liées à ce produit (relation chargée une seule fois par le contrôleur) : 4 au plus sur la fiche (une rangée), le reste sur la page Nos réalisations.
+    $realisationsLiees = $p->realisationsLiees();
+    $realisationsAffichees = $realisationsLiees->take(4);
+
     $crumbs = [[__('Accueil'), route('front')], [__('Boutique'), route('all.product')]];
     if ($catName) {
         $crumbs[] = [$catName, $catUrl];
@@ -111,12 +115,29 @@
         ],
     ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
     </script>
+    @foreach ($realisationsAffichees as $v)
+        <script type="application/ld+json">
+        {!! json_encode(array_filter([
+            '@' . 'context' => 'https://schema.org',
+            '@type' => 'VideoObject',
+            'name' => $v->titre,
+            'description' => $v->description ?: $v->titre,
+            'thumbnailUrl' => $v->affiche ? [asset($v->affiche)] : null,
+            'uploadDate' => $v->created_at->toIso8601String(),
+            'contentUrl' => $v->urlFichier(),
+            'publisher' => ['@id' => url('/') . '#organization'],
+        ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+        </script>
+    @endforeach
 @endsection
 
 @push('head_css')
     <link rel="stylesheet" href="{{ asset('frontend/amerce/css/drift-basic.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/amerce/css/photoswipe.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/amerce/css/pages/shop.css') }}">
+    @if ($realisationsAffichees->isNotEmpty())
+        <link rel="stylesheet" href="{{ asset('frontend/amerce/css/pages/showcase.css') }}?v={{ filemtime(public_path('frontend/amerce/css/pages/showcase.css')) }}">
+    @endif
 @endpush
 
 @section('content')
@@ -431,6 +452,26 @@
         </div>
     </section>
 
+    @if ($realisationsAffichees->isNotEmpty())
+        <section class="flat-spacing pt-0 product-realisations" id="realisations-produit" aria-labelledby="product-real-title">
+            <div class="container">
+                <div class="sect-heading type-2 text-center">
+                    <h2 class="s-title h3" id="product-real-title">{{ __('Nos réalisations') }}</h2>
+                    <p class="s-desc text-body-1 cl-text-2">{{ __('Des fabrications ADJIA qui vont de pair avec ce produit. Lancez la lecture au clic : aucune vidéo ne démarre toute seule.') }}</p>
+                </div>
+                <div class="video-grid product-realisations__grid">
+                    @foreach ($realisationsAffichees as $v)
+                        <x-front.video-card :realisation="$v" />
+                    @endforeach
+                </div>
+                <div class="product-realisations__cta">
+                    <a href="{{ route('realisations.index') }}" class="tf-btn btn-stroke">{{ __('Voir toutes nos réalisations') }}</a>
+                    <a href="{{ route('contact.us') }}#contact-form" class="tf-btn animate-btn" data-quote-open data-quote-service="autre" data-quote-product="{{ $name }}">{{ __('Demander un devis') }}</a>
+                </div>
+            </div>
+        </section>
+    @endif
+
     @if ($similar_product->isNotEmpty())
         <section class="flat-spacing related-products">
             <div class="container">
@@ -455,4 +496,7 @@
     <script src="{{ asset('frontend/amerce/js/plugin/photoswipe-lightbox.umd.min.js') }}"></script>
     <script src="{{ asset('frontend/amerce/js/plugin/photoswipe.umd.min.js') }}"></script>
     <script src="{{ asset('frontend/amerce/js/pages/product.js') }}" data-zoom="{{ asset('frontend/amerce/js/zoom.js') }}"></script>
+    @if ($realisationsAffichees->isNotEmpty())
+        <script src="{{ asset('frontend/amerce/js/pages/realisations.js') }}" defer></script>
+    @endif
 @endpush

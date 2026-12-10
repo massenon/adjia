@@ -119,6 +119,7 @@
                                                     @endforeach
                                                 </select>
                                             </div>
+                                            @include('admin.pages.product.partials.realisations_select', ['selected' => old('realisations', $product->realisations->pluck('id')->all())])
                                             <div class="input__group mb-25">
                                                 <label for="exampleInputEmail1">{{ __('Quantity') }}</label>
                                                 <input type="text" class="form-control" id="qty" name="qty"

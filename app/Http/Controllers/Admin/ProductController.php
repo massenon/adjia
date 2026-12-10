@@ -103,6 +103,7 @@ class ProductController extends Controller
         $data['category'] = Category::get();
         $data['tags'] = ProductTagList::get();
         $data['item_tags'] = ItemTag::get();
+        $data['realisationsDisponibles'] = $this->realisationsDisponibles();
         return view('admin.pages.product.create', $data);
     }
     public function physicalProductCreate()
@@ -112,6 +113,7 @@ class ProductController extends Controller
         $data['category'] = Category::get();
         $data['tags'] = ProductTagList::get();
         $data['item_tags'] = ItemTag::get();
+        $data['realisationsDisponibles'] = $this->realisationsDisponibles();
         return view('admin.pages.product.physical', $data);
     }
     public function digitalProductCreate()
@@ -297,6 +299,7 @@ class ProductController extends Controller
                 $sizeid = $data['size'];
                 $product->sizes()->sync($sizeid);
             }
+            $this->syncRealisations($product, $data);
 
             $result['success'] = true;
         }
@@ -493,6 +496,26 @@ class ProductController extends Controller
         return $result;
     }
 
+    /** Vidéos de réalisations publiées, proposées dans la liste « Réalisations associées ». */
+    private function realisationsDisponibles()
+    {
+        return \App\Models\Realisation::where('type', 'video')->where('publie', true)
+            ->orderBy('categorie')->orderBy('ordre')->orderBy('id')->get(['id', 'titre', 'categorie']);
+    }
+
+    /** Remplace les réalisations liées, seulement si le formulaire contenait la liste (jamais sur les autres types de produit). */
+    private function syncRealisations(Product $product, array $data): void
+    {
+        if (empty($data['realisations_submitted'])) {
+            return;
+        }
+        $soumis = collect((array) ($data['realisations'] ?? []))->map(fn ($id) => (int) $id)->unique()->values();
+        $valides = \App\Models\Realisation::whereIn('id', $soumis)->where('type', 'video')->pluck('id')->all();
+        // L'ordre de la liste soumise est conservé ; les identifiants inconnus et les photos sont ignorés.
+        $ids = $soumis->filter(fn ($id) => in_array($id, $valides, true))->values();
+        $product->realisations()->sync($ids->mapWithKeys(fn ($id, $i) => [$id => ['ordre' => $i + 1]])->all());
+    }
+
     public function productDelete($id)
     {
         $order_count = OrderDetails::where('Product_Id', $id)->count();
@@ -526,11 +549,12 @@ class ProductController extends Controller
     public function productEdit($product_type, $id)
     {
         $data['title'] = __('Product Edit');
-        $data['product'] = Product::with('brand', 'category', 'colors', 'sizes', 'product_tags')->where('id', $id)->first();
+        $data['product'] = Product::with('brand', 'category', 'colors', 'sizes', 'product_tags', 'realisations')->where('id', $id)->first();
         $data['colors'] = Color::latest()->get();
         $data['sizes'] = Size::latest()->get();
         $data['tags'] = ProductTagList::get();
         $data['item_tags'] = ItemTag::get();
+        $data['realisationsDisponibles'] = $this->realisationsDisponibles();
         if ($product_type == 'physical') {
             return $this->physicalProductEditView($data);
         } elseif ($product_type == 'digital') {
@@ -727,6 +751,7 @@ class ProductController extends Controller
                 $sizeid = $data['size'];
                 $pr->sizes()->syncWithoutDetaching($sizeid);
             }
+            $this->syncRealisations($pr, $data);
 
             $result['success'] = true;
         }

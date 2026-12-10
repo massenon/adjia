@@ -25,7 +25,7 @@ return [
                 ['Conçue pour l’extérieur', 'une enseigne pensée pour affronter soleil, poussière et pluie'],
             ],
             'fiche' => ['Usage' => 'Extérieur', 'Éclairage' => 'Lumineuse (LED)', 'Finition' => 'Lettres creusées', 'Tarif' => 'Sur demande : devis gratuit selon vos dimensions'],
-            'meta' => 'Enseigne extérieure creusée lumineuse sur mesure, fabriquée à Abomey-Calavi. Prix sur demande, devis gratuit sur WhatsApp.',
+            'meta' => 'Enseigne extérieure creusée lumineuse sur mesure, fabriquée à Abomey-Calavi. Prix de départ indiqué sur la fiche, devis gratuit sur WhatsApp.',
         ],
         [
             'slug' => 'enseigne-interieure-circulaire-lumineuse-3d-60-cm', 'nom' => 'Enseigne intérieure circulaire lumineuse, incrustation 3D, 60 cm', 'cat' => 8, 'brand' => 'enseignes',
@@ -217,7 +217,7 @@ return [
                 ['Sans éclairage', 'moins de câblage, une enseigne sobre et durable'],
             ],
             'fiche' => ['Usage' => 'Extérieur', 'Finition' => 'Relief 3D', 'Éclairage' => 'Non lumineuse', 'Tarif' => 'Sur demande : devis gratuit selon vos dimensions'],
-            'meta' => 'Enseigne extérieure en 3D non lumineuse, lettres en relief pour façade. Prix sur demande, devis gratuit. Fabrication ADJIA sur mesure.',
+            'meta' => 'Enseigne extérieure en 3D non lumineuse, lettres en relief pour façade, fabriquée sur mesure par ADJIA. Prix de départ indiqué sur la fiche, devis gratuit.',
         ],
         [
             'slug' => 'enseigne-totem-double-face-lumineuse', 'nom' => 'Enseigne totem double face lumineuse', 'cat' => 8, 'brand' => 'enseignes',
@@ -241,7 +241,7 @@ return [
                 ['Sur mesure', 'police, couleurs et dimensions adaptées à votre façade'],
             ],
             'fiche' => ['Usage' => 'Extérieur', 'Finition' => 'Lettres 3D', 'Éclairage' => 'Lumineuse', 'Tarif' => 'Sur demande : devis gratuit selon vos dimensions'],
-            'meta' => 'Enseigne extérieure lumineuse en 3D pour façade de commerce. Prix sur demande, devis gratuit. Fabrication sur mesure ADJIA.',
+            'meta' => 'Enseigne extérieure lumineuse en 3D pour façade de commerce, fabriquée sur mesure par ADJIA. Prix de départ sur la fiche, devis gratuit.',
         ],
         [
             'slug' => 'enseigne-drapeau-circulaire-double-face-lumineuse-70-cm', 'nom' => 'Enseigne drapeau circulaire double face lumineuse, 70 cm', 'cat' => 8, 'brand' => 'enseignes',

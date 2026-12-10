@@ -40,6 +40,12 @@ class Realisation extends Model
         });
     }
 
+    /** Produits de la boutique que cette réalisation illustre. */
+    public function produits()
+    {
+        return $this->belongsToMany(\App\Models\Admin\Product::class, 'product_realisation')->withPivot('ordre');
+    }
+
     public function scopePubliees($query)
     {
         return $query->where('publie', true)->orderBy('ordre')->orderBy('id');

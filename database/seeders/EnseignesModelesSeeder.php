@@ -30,6 +30,13 @@ class EnseignesModelesSeeder extends Seeder
         'enseigne-exterieure-3d-non-lumineuse' => [150000, ['30', '38', '06'], ['3d-non-lumineuse-1', '3d-non-lumineuse-2']],
     ];
 
+    /** Descriptions : le prix de départ est affiché à part (« À partir de N FCFA »), le texte ne dit plus « prix sur demande ». */
+    public const DESCRIPTIONS = [
+        'enseigne-exterieure-lumineuse-3d' => 'Enseigne extérieure lumineuse en 3D pour façade de commerce, fabriquée sur mesure par ADJIA. Prix de départ sur la fiche, devis gratuit.',
+        'enseigne-exterieure-creusee-lumineuse' => 'Enseigne extérieure creusée lumineuse sur mesure, fabriquée à Abomey-Calavi. Prix de départ indiqué sur la fiche, devis gratuit sur WhatsApp.',
+        'enseigne-exterieure-3d-non-lumineuse' => 'Enseigne extérieure en 3D non lumineuse, lettres en relief pour façade, fabriquée sur mesure par ADJIA. Prix de départ indiqué sur la fiche, devis gratuit.',
+    ];
+
     public function run(): void
     {
         foreach (self::PRODUITS as $slug => [$prix, $posters, $gardees]) {
@@ -39,6 +46,7 @@ class EnseignesModelesSeeder extends Seeder
             }
 
             $produit->prix_a_partir_de = $prix;
+            $produit->fr_About = $produit->en_About = self::DESCRIPTIONS[$slug];
 
             $nouvelles = [];
             foreach ($posters as $i => $numero) {

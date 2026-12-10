@@ -131,6 +131,7 @@
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
                                             </div>
+                                            @include('admin.pages.product.partials.realisations_select', ['selected' => old('realisations', [])])
                                             <div class="input__group mb-25">
                                                 <label for="qty">{{ __('Quantity') }}</label>
                                                 <input type="text" class="form-control" id="qty" name="qty"

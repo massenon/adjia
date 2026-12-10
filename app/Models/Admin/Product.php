@@ -71,6 +71,19 @@ class Product extends Model
         return (float) $this->Price <= 0;
     }
 
+    /** Réalisations liées à ce produit (toutes, publiées ou non), dans l'ordre choisi. */
+    public function realisations()
+    {
+        return $this->belongsToMany(\App\Models\Realisation::class, 'product_realisation')
+            ->withPivot('ordre')->orderBy('product_realisation.ordre')->orderBy('realisations.id');
+    }
+
+    /** Vidéos de réalisation publiées liées à ce produit : vide = aucune section sur la fiche. */
+    public function realisationsLiees()
+    {
+        return $this->realisations->filter(fn ($r) => $r->publie && $r->type === 'video')->values();
+    }
+
     /** Produit sur demande avec un prix de départ affichable (« À partir de N FCFA »). */
     public function hasStartingPrice(): bool
     {
