@@ -8,7 +8,15 @@
     "use strict";
 
     var $buttons = $(".js-add-to-cart");
-    if (!$buttons.length) { return; }
+    var zoomSrc = document.currentScript && document.currentScript.getAttribute("data-zoom");
+
+    // La galerie (zoom.js) doit se charger même quand le panier est désactivé et qu'aucun bouton d'achat n'existe.
+    function chargerGalerie() {
+        if (zoomSrc) {
+            $(window).on("load", function () { $.getScript(zoomSrc); });
+        }
+    }
+    if (!$buttons.length) { chargerGalerie(); return; }
 
     function select(key, id) {
         $buttons.data(key, id || "");
@@ -31,8 +39,5 @@
     select("color", $(".tf-product-variant .color-btn.active").data("color-id"));
     select("size", $(".tf-product-variant .size-btn.active").data("size-id"));
 
-    var zoomSrc = document.currentScript && document.currentScript.getAttribute("data-zoom");
-    if (zoomSrc) {
-        $(window).on("load", function () { $.getScript(zoomSrc); });
-    }
+    chargerGalerie();
 })(jQuery);

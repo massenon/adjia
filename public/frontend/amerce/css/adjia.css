@@ -267,3 +267,10 @@ body, .hover-tooltip .tooltip { font-family: "DM Sans", "DM Sans Fallback", sans
 @media (max-width: 767px) { .popup-shopping-cart .tf-mini-cart-bottom { padding: 16px 16px 20px; } }
 .popup-shopping-cart .wrap-empty_text { padding: 0 24px 24px; }
 @media (max-width: 767px) { .popup-shopping-cart .wrap-empty_text { padding: 0 16px 20px; } }
+
+/* Fiche produit (≥1200 px) : la colonne de miniatures verticale prend la hauteur de l'image principale, pour que toutes les miniatures soient visibles (sans hauteur, Swiper n'en montrait qu'une). */
+@media (min-width: 1200px) {
+    .product-thumbs-slider.style-row { align-items: stretch; }
+    .product-thumbs-slider.style-row .tf-product-media-thumbs { position: relative; max-height: none; }
+    .product-thumbs-slider.style-row .tf-product-media-thumbs .swiper-wrapper { position: absolute; inset: 0; width: 100%; }
+}
